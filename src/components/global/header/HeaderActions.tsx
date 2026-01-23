@@ -6,10 +6,10 @@ import Link from "next/link";
 import { cn, getRoleName } from "@/lib/utils";
 import NotificationPopover from "./NotificationPopover";
 import ProfilePopover from "./ProfilePopover";
-import { useSession } from "next-auth/react";
+import { useSession, signOut } from "next-auth/react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { usePathname } from "next/navigation";
-import { Clock } from "lucide-react";
+import { Clock, LogOut } from "lucide-react";
 
 export default function HeaderActions() {
   const { data: session, status } = useSession();
@@ -63,11 +63,22 @@ export default function HeaderActions() {
   // Show pending approval text if user is awaiting admin approval
   if (role_id && isPending) {
     return (
-      <div className="flex items-center gap-2 px-3 py-1.5 bg-orange-50 border border-orange-200 rounded-md">
-        <Clock className="w-4 h-4 text-orange-600" />
-        <span className="text-xs sm:text-sm text-orange-700 font-medium">
-          Account Pending Verification
-        </span>
+      <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 px-3 py-1.5 bg-orange-50 border border-orange-200 rounded-md">
+          <Clock className="w-4 h-4 text-orange-600" />
+          <span className="text-xs sm:text-sm text-orange-700 font-medium">
+            Account Pending Verification
+          </span>
+        </div>
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => signOut({ callbackUrl: "/" })}
+          className="text-xs sm:text-sm"
+        >
+          <LogOut className="w-4 h-4 mr-1" />
+          Logout
+        </Button>
       </div>
     );
   }
@@ -75,11 +86,22 @@ export default function HeaderActions() {
   // Show rejected status for rejected companies
   if (role_id && isRejected) {
     return (
-      <div className="flex items-center gap-2 px-3 py-1.5 bg-red-50 border border-red-200 rounded-md">
-        <Clock className="w-4 h-4 text-red-600" />
-        <span className="text-xs sm:text-sm text-red-700 font-medium">
-          Account Rejected
-        </span>
+      <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 px-3 py-1.5 bg-red-50 border border-red-200 rounded-md">
+          <Clock className="w-4 h-4 text-red-600" />
+          <span className="text-xs sm:text-sm text-red-700 font-medium">
+            Account Rejected
+          </span>
+        </div>
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => signOut({ callbackUrl: "/" })}
+          className="text-xs sm:text-sm"
+        >
+          <LogOut className="w-4 h-4 mr-1" />
+          Logout
+        </Button>
       </div>
     );
   }
