@@ -109,23 +109,25 @@ export function CompanyPost({ post, isViewing = false }: CompanyPostProps) {
             </div>
           )}
 
-          <div className="flex items-center gap-2 pt-2 border-t">
+          <div className="flex flex-wrap items-center gap-2 pt-2 border-t">
             <ReactionButton
               post_id={post.post_id}
               onShowReactionsModal={() => setShowReactionsModal(true)}
             />
 
-            <div className="ml-auto flex items-center gap-1">
+            <div className="ml-auto flex items-center gap-1 flex-wrap justify-end">
               <SavePostButton postId={post.post_id} />
               {!isViewing && (
                 <Button
                   className="text-xs text-skillmatch-muted-dark hover:text-foreground hover:bg-muted/50 transition-colors"
                   variant={"ghost"}
+                  size="sm"
                   asChild
                 >
                   <Link href={`/view/feed/${post.post_id}`}>
-                    <MousePointerClick />
-                    View Post
+                    <MousePointerClick className="h-4 w-4" />
+                    <span className="hidden sm:inline">View Post</span>
+                    <span className="sm:hidden">View</span>
                   </Link>
                 </Button>
               )}
@@ -133,9 +135,8 @@ export function CompanyPost({ post, isViewing = false }: CompanyPostProps) {
                 url={postUrl}
                 size="sm"
                 showIcon={true}
-                showText={true}
-                text="Copy Link"
-                className="gap-2 h-9 text-xs font-medium hover:bg-muted/50"
+                showText={false}
+                className="h-9 w-9 sm:w-auto sm:px-3 hover:bg-muted/50"
               />
             </div>
           </div>

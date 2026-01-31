@@ -18,10 +18,10 @@ export default async function FeedPage() {
   const status_id = session?.user?.status_id;
 
   return (
-    <MainLayout className="items-center pb-20" wrapperClassName="p-4 w-full">
-      <div className="flex gap-6 container max-w-7xl mt-4">
-        {/* Left Sidebar - Profile */}
-        <div className="flex-1">
+    <MainLayout className="items-center pb-20" wrapperClassName="p-2 sm:p-4 w-full">
+      <div className="flex flex-col lg:flex-row gap-4 lg:gap-6 container max-w-7xl mt-2 lg:mt-4">
+        {/* Left Sidebar - Profile (hidden on mobile) */}
+        <div className="hidden lg:block flex-1">
           <div className="sticky top-24 min-w-80 flex-shrink-0">
             {isAuthenticated && role_name === "Company" && status_id === 1 && (
               <div className="px-3">
@@ -45,8 +45,21 @@ export default async function FeedPage() {
           </div>
         </div>
 
+        {/* Mobile: Create Post Button */}
+        {isAuthenticated && role_name === "Company" && status_id === 1 && (
+          <div className="lg:hidden px-2">
+            <Link
+              href="/company/create-post"
+              className="border-2 p-3 rounded-md border-dashed flex items-center justify-center gap-2 cursor-pointer hover:bg-muted/50 transition-colors border-skillmatch-primary-blue text-skillmatch-primary-blue"
+            >
+              <PlusCircleIcon className="h-5 w-5" />
+              <p className="text-sm font-medium">Create new feed post</p>
+            </Link>
+          </div>
+        )}
+
         {/* Middle Section - Company Posts Feed */}
-        <div className="flex-2">
+        <div className="flex-1 lg:flex-2">
           <CompanyPostsFeed />
         </div>
       </div>

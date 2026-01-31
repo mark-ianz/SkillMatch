@@ -22,7 +22,7 @@ export default function Explore({}) {
   }, [params.exploreType, exploreType, setExploreType]);
 
   return (
-    <div className="flex-3 flex flex-col space-y-4">
+    <div className="flex-1 lg:flex-3 flex flex-col space-y-4 min-w-0">
       <JobExploreHeader />
 
       {/* Job List - Scrollable */}

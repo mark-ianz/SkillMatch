@@ -38,11 +38,11 @@ export function CompanyProfile({
   const companyUrl = `${baseUrl}/view/company/${company.company_id}`;
 
   return (
-    <Card className={cn("p-6 shadow-sm", className)}>
-      <div className="space-y-6">
-        <div className="flex items-start gap-6">
+    <Card className={cn("p-4 sm:p-6 shadow-sm", className)}>
+      <div className="space-y-4 sm:space-y-6">
+        <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-6">
           {/* Square Company Logo */}
-          <div className="relative w-24 h-24 rounded-xl overflow-hidden flex-shrink-0 bg-muted border border-border">
+          <div className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-xl overflow-hidden flex-shrink-0 bg-muted border border-border">
             {company?.company_image ? (
               <Image
                 src={company?.company_image}
@@ -56,35 +56,38 @@ export function CompanyProfile({
           </div>
 
           {/* Company Name and Actions */}
-          <div className="flex-1 min-w-0">
-            <div className="flex items-start justify-between gap-4 mb-4">
-              {!isFullView ? (
-                <LinkWithIcon
-                  path={"/view/company/" + company.company_id}
-                  text={company?.company_name}
-                />
-              ) : (
-                <h1 className="text-2xl font-bold">
-                  {company?.company_name}
-                </h1>
-              )}
+          <div className="flex-1 min-w-0 w-full text-center sm:text-left">
+            <div className="flex flex-col sm:flex-row items-center sm:items-start justify-between gap-2 sm:gap-4 mb-3 sm:mb-4">
+              <div className="min-w-0 flex-1">
+                {!isFullView ? (
+                  <LinkWithIcon
+                    path={"/view/company/" + company.company_id}
+                    text={company?.company_name}
+                    className="justify-center sm:justify-start"
+                  />
+                ) : (
+                  <h1 className="text-xl sm:text-2xl font-bold truncate">
+                    {company?.company_name}
+                  </h1>
+                )}
+              </div>
               <div className="flex gap-2 flex-shrink-0">
                 <SaveCompanyButton companyId={company?.company_id} />
                 <CopyLinkButton
                   url={companyUrl}
                   size="icon"
-                  className="h-9 w-9"
+                  className="h-8 w-8 sm:h-9 sm:w-9"
                 />
               </div>
             </div>
 
             {company?.industry && company?.industry.length > 0 && (
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap justify-center sm:justify-start gap-1.5 sm:gap-2">
                 {company?.industry.map((ind, idx) => (
                   <Badge
                     key={idx}
                     variant="secondary"
-                    className="text-sm font-medium px-3 py-1"
+                    className="text-xs sm:text-sm font-medium px-2 sm:px-3 py-0.5 sm:py-1"
                   >
                     {ind}
                   </Badge>

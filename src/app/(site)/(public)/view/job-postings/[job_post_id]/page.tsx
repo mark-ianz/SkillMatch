@@ -50,8 +50,8 @@ export default async function JobPostPage({ params }: JobPostPageProps) {
   );
 
   return (
-    <MainLayout className="items-center" wrapperClassName="w-full">
-      <div className="gap-10 flex flex-col items-center container max-w-5xl">
+    <MainLayout className="items-center" wrapperClassName="w-full px-2 sm:px-4">
+      <div className="gap-6 sm:gap-10 flex flex-col items-center container max-w-5xl">
         {/* Main Content */}
         <AnimatedJobContent>
           {/* Back Button */}
@@ -60,7 +60,7 @@ export default async function JobPostPage({ params }: JobPostPageProps) {
           {/* Job Post Full Info */}
           <JobPostFullInfo
             isFullView={true}
-            apply_button_classname="w-fit px-8 py-1 text-sm"
+            apply_button_classname="w-full sm:w-fit sm:px-8 py-1 text-sm"
             job={jobPost}
             className="w-full"
           />

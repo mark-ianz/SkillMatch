@@ -69,12 +69,12 @@ export default function CompanySettingsPage() {
   }
 
   return (
-    <div className="container py-8 max-w-7xl">
+    <div className="container py-4 sm:py-8 max-w-7xl">
       <motion.h1
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.3 }}
-        className="text-3xl font-bold mb-6"
+        className="text-2xl sm:text-3xl font-bold mb-4 sm:mb-6"
       >
         Company Settings
       </motion.h1>
@@ -85,12 +85,14 @@ export default function CompanySettingsPage() {
         transition={{ duration: 0.3, delay: 0.1 }}
       >
         <AnimatedTabsRoot defaultValue="profile" className="space-y-4">
-          <AnimatedTabsList className="grid w-full grid-cols-4">
-            <AnimatedTabsTrigger value="profile">Profile</AnimatedTabsTrigger>
-            <AnimatedTabsTrigger value="contact">Contact</AnimatedTabsTrigger>
-            <AnimatedTabsTrigger value="location">Location</AnimatedTabsTrigger>
-            <AnimatedTabsTrigger value="security">Security</AnimatedTabsTrigger>
-          </AnimatedTabsList>
+          <div className="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
+            <AnimatedTabsList className="inline-flex w-max sm:grid sm:w-full sm:grid-cols-4">
+              <AnimatedTabsTrigger value="profile" className="text-xs sm:text-sm px-3 sm:px-4">Profile</AnimatedTabsTrigger>
+              <AnimatedTabsTrigger value="contact" className="text-xs sm:text-sm px-3 sm:px-4">Contact</AnimatedTabsTrigger>
+              <AnimatedTabsTrigger value="location" className="text-xs sm:text-sm px-3 sm:px-4">Location</AnimatedTabsTrigger>
+              <AnimatedTabsTrigger value="security" className="text-xs sm:text-sm px-3 sm:px-4">Security</AnimatedTabsTrigger>
+            </AnimatedTabsList>
+          </div>
 
           <CompanyProfileTab />
           <CompanyContactTab />

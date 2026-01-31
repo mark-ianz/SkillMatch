@@ -143,6 +143,26 @@ export default function PrivacyPolicyPage() {
                   <li>Job posting details and requirements</li>
                 </ul>
               </div>
+
+              <div>
+                <h3 className="text-lg font-semibold text-foreground mb-3">
+                  1.4 Contact Form Information
+                </h3>
+                <p className="mb-2">
+                  When you submit a message through our Contact Us form, we collect:
+                </p>
+                <ul className="list-disc list-inside space-y-2 ml-4">
+                  <li>Your name and email address</li>
+                  <li>Phone number (optional)</li>
+                  <li>The subject and content of your message</li>
+                  <li>Your user type (guest, student, or company)</li>
+                </ul>
+                <p className="mt-3 text-sm">
+                  We use spam protection measures to filter automated submissions.
+                  Contact form data is stored securely and used solely to respond
+                  to your inquiry and improve our support services.
+                </p>
+              </div>
             </div>
           </Card>
 
@@ -183,6 +203,11 @@ export default function PrivacyPolicyPage() {
                 <li>
                   <strong className="text-foreground">Security:</strong> To
                   detect fraud, prevent abuse, and maintain platform security
+                </li>
+                <li>
+                  <strong className="text-foreground">Support:</strong> To
+                  respond to inquiries submitted through our Contact Us form
+                  and provide customer assistance
                 </li>
                 <li>
                   <strong className="text-foreground">Compliance:</strong> To
@@ -410,10 +435,10 @@ export default function PrivacyPolicyPage() {
               </p>
               <Link
                 className="mt-4 flex items-center gap-2 text-skillmatch-primary-green hover:underline"
-                href="mailto:skillmatch.qcu@gmail.com"
+                href="/contact"
               >
                 <Mail className="h-4 w-4 text-skillmatch-primary-green" />
-                skillmatch.qcu@gmail.com
+                Contact Us
               </Link>
             </div>
           </Card>
@@ -439,6 +464,12 @@ export default function PrivacyPolicyPage() {
                 className="text-sm text-skillmatch-primary-green hover:underline"
               >
                 About Us
+              </Link>
+              <Link
+                href="/contact"
+                className="text-sm text-skillmatch-primary-green hover:underline"
+              >
+                Contact Us
               </Link>
             </div>
           </div>

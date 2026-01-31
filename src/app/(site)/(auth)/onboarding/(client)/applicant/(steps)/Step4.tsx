@@ -96,13 +96,13 @@ export default function Step4() {
           Maximum of {MAXIMUM_SKILLS} skills. {skills.length}/{MAXIMUM_SKILLS}
         </p>
       </div>
-      <div className="flex items-center justify-end gap-2">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2">
         <SkipStep />
         <Button
           disabled={isPending}
           onClick={handleNextStep}
           type="button"
-          className="w-24"
+          className="w-full sm:w-24"
         >
           Next
         </Button>

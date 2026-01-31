@@ -145,7 +145,7 @@ export default function Step1() {
       <RowContainer>
         <SelectWithLabel
           required={true}
-          containerClassName="w-1/2"
+          containerClassName="w-full sm:w-1/2"
           selectTriggerClassName="w-full"
           id="gender"
           label="Gender"
@@ -159,7 +159,7 @@ export default function Step1() {
         />
         <InputWithLabel
           required={true}
-          containerClassName="w-1/2"
+          containerClassName="w-full sm:w-1/2"
           label="Birthdate"
           id="birthdate"
           type="date"
@@ -175,7 +175,7 @@ export default function Step1() {
       <Button
         disabled={isPending}
         type="button"
-        className="ml-auto w-24"
+        className="w-full sm:w-24 sm:ml-auto"
         onClick={handleNextStep}
       >
         Next

@@ -38,19 +38,19 @@ const shortcuts: Shortcut[] = [
 
 export default function CompanyShortcut() {
   return (
-    <div className="space-y-2">
+    <div className="space-y-1">
       {shortcuts.map((shortcut) => {
         const Icon = shortcut.icon;
         return (
           <Button
             key={shortcut.href}
             variant={shortcut.variant}
-            className="w-full justify-start gap-2"
+            className="w-full justify-start gap-3 h-9 text-sm font-normal text-muted-foreground hover:text-foreground hover:bg-skillmatch-muted-blue/30 transition-colors"
             size="sm"
             asChild
           >
             <Link href={shortcut.href}>
-              <Icon className="w-4 h-4" />
+              <Icon className="w-4 h-4 text-skillmatch-primary-blue" />
               <span>{shortcut.label}</span>
             </Link>
           </Button>

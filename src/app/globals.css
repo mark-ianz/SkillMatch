@@ -149,6 +149,20 @@
   }
 }
 
+/* Sonner toast z-index - lower than sheet/modal overlays */
+[data-sonner-toaster] {
+  z-index: 50 !important;
+}
+
+/* Hide scrollbar but allow scrolling */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
 html {
   scroll-behavior: smooth;
 }

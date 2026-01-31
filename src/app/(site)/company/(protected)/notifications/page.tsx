@@ -59,15 +59,15 @@ export default function CompanyNotificationsPage() {
 
   if (isLoading) {
     return (
-      <div className="container mx-auto px-4 py-8 max-w-4xl">
+      <div className="container mx-auto px-2 sm:px-4 py-4 sm:py-8 max-w-4xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3 }}
-          className="mb-6"
+          className="mb-4 sm:mb-6"
         >
-          <Skeleton className="h-9 w-48 mb-2" />
-          <Skeleton className="h-5 w-64" />
+          <Skeleton className="h-8 sm:h-9 w-40 sm:w-48 mb-2" />
+          <Skeleton className="h-4 sm:h-5 w-56 sm:w-64" />
         </motion.div>
 
         <div className="space-y-2">

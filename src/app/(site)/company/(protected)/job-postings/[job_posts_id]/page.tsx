@@ -190,15 +190,15 @@ export default function JobDetailsPage() {
   // Loading state
   if (isLoading || isLoadingJobPost) {
     return (
-      <div className="min-h-screen container max-w-5xl">
+      <div className="min-h-screen container max-w-5xl px-3 sm:px-4">
         <div className="border-b bg-white">
-          <div className="px-4 py-4">
+          <div className="py-4">
             <Skeleton className="h-10 w-32" />
           </div>
         </div>
-        <div className="px-4 py-8 space-y-6">
-          <Skeleton className="h-64 w-full" />
-          <Skeleton className="h-96 w-full" />
+        <div className="py-4 sm:py-8 space-y-4 sm:space-y-6">
+          <Skeleton className="h-48 sm:h-64 w-full" />
+          <Skeleton className="h-64 sm:h-96 w-full" />
         </div>
       </div>
     );
@@ -221,7 +221,7 @@ export default function JobDetailsPage() {
 
   return (
     <div className="min-h-screen bg-background">
-      <main className="container py-8 px-4 max-w-7xl">
+      <main className="container py-4 sm:py-8 px-3 sm:px-4 max-w-7xl">
         {/* Back Button */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}

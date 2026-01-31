@@ -50,14 +50,14 @@ export default function ApplicationDetailsPage() {
 
   if (isLoading) {
     return (
-      <div className="container max-w-4xl py-8">
+      <div className="container max-w-4xl py-4 sm:py-8 px-2 sm:px-4">
         {/* Back Button Skeleton */}
-        <div className="mb-6">
-          <Skeleton className="h-10 w-32" />
+        <div className="mb-4 sm:mb-6">
+          <Skeleton className="h-9 sm:h-10 w-28 sm:w-32" />
         </div>
 
         {/* Header Card Skeleton */}
-        <Card className="mb-6">
+        <Card className="mb-4 sm:mb-6">
           <CardHeader>
             <div className="flex items-start gap-4">
               <Skeleton className="h-12 w-12 rounded-full" />
@@ -139,15 +139,15 @@ export default function ApplicationDetailsPage() {
       <GoBackButton />
 
       {/* Header Card */}
-      <Card className="mb-6 mt-4">
-        <CardContent className="p-6">
-          <div className="flex flex-col md:flex-row gap-6">
-            <Avatar className="h-20 w-20 rounded-xl">
+      <Card className="mb-4 sm:mb-6 mt-4">
+        <CardContent className="p-4 sm:p-6">
+          <div className="flex flex-col md:flex-row gap-4 sm:gap-6">
+            <Avatar className="h-16 w-16 sm:h-20 sm:w-20 rounded-xl">
               <AvatarImage
                 src={application.company_image || undefined}
                 alt={application.company_name}
               />
-              <AvatarFallback className="rounded-xl bg-gradient-to-br from-green-600 to-emerald-600 text-white text-2xl">
+              <AvatarFallback className="rounded-xl bg-gradient-to-br from-green-600 to-emerald-600 text-white text-xl sm:text-2xl">
                 {application.company_name
                   .split(" ")
                   .map((n) => n[0])
@@ -525,7 +525,7 @@ export default function ApplicationDetailsPage() {
 
           <Separator />
 
-          <div className="grid grid-cols-2 gap-4 text-sm">
+          <div className="grid grid-cols-2 gap-4 text-sm max-sm:grid-cols-1">
             <div>
               <p className="text-muted-foreground mb-1">Application ID</p>
               <p className="font-mono">{application.application_id}</p>

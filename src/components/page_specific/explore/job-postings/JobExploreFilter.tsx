@@ -8,12 +8,13 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { Label } from "@/components/ui/label"
 import { Input } from "@/components/ui/input"
 import { ScrollArea } from "@/components/ui/scroll-area"
-import { Filter, X, Search } from "lucide-react"
+import { Filter, X, Search, ChevronDown, ChevronUp } from "lucide-react"
 import type { JobExploreFilters } from "@/types/job_explore.types"
 import { cn, getAllCourses, getAllIndustry, getAllJobCategories } from "@/lib/utils"
 import { Separator } from "@/components/ui/separator"
 import { useExploreStore } from "@/store/ExploreStore"
 import cityMunicipalityData from "@/data/city_municipality.json"
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 
 interface JobExploreFilterProps {
   className?: string
@@ -153,23 +154,121 @@ export default function JobExploreFilterV2({ className }: JobExploreFilterProps)
     filters.industries.length > 0 ||
     filters.jobCategories.length > 0
 
-  return (
-    <Card className={cn("p-6 w-full", className)}>
-      <div className="flex items-center justify-between mb-4">
-        <div className="flex items-center gap-2">
-          <Filter className="w-4 h-4" />
-          <h3 className="font-semibold">Filters</h3>
-        </div>
-        {hasActiveFilters && (
-          <Button variant="ghost" size="sm" onClick={handleReset} className="text-xs h-7">
-            <X className="w-3 h-3 mr-1" />
-            Reset
-          </Button>
-        )}
-      </div>
+  const activeFiltersCount = 
+    filters.courses.length +
+    filters.locations.length +
+    filters.workArrangement.length +
+    filters.industries.length +
+    filters.jobCategories.length
 
-      <div className="space-y-4">
-        {exploreType === "companies" ? (
+  const [isOpen, setIsOpen] = useState(false)
+
+  return (
+    <Card className={cn("p-3 sm:p-6 w-full", className)}>
+      {/* Mobile: Collapsible, Desktop: Always visible */}
+      <Collapsible open={isOpen} onOpenChange={setIsOpen} className="lg:hidden">
+        <div className="flex items-center justify-between">
+          <CollapsibleTrigger asChild>
+            <Button variant="ghost" className="flex items-center gap-2 p-0 h-auto hover:bg-transparent">
+              <Filter className="w-4 h-4" />
+              <h3 className="font-semibold">Filters</h3>
+              {activeFiltersCount > 0 && (
+                <span className="text-xs bg-primary text-primary-foreground px-2 py-0.5 rounded-full">
+                  {activeFiltersCount}
+                </span>
+              )}
+              {isOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+            </Button>
+          </CollapsibleTrigger>
+          {hasActiveFilters && (
+            <Button variant="ghost" size="sm" onClick={handleReset} className="text-xs h-7">
+              <X className="w-3 h-3 mr-1" />
+              Reset
+            </Button>
+          )}
+        </div>
+        <CollapsibleContent className="mt-4">
+          <FilterContent 
+            exploreType={exploreType} 
+            filters={filters} 
+            handleFilterChange={handleFilterChange} 
+          />
+        </CollapsibleContent>
+      </Collapsible>
+
+      {/* Desktop: Always visible */}
+      <div className="hidden lg:block">
+        <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center gap-2">
+            <Filter className="w-4 h-4" />
+            <h3 className="font-semibold">Filters</h3>
+          </div>
+          {hasActiveFilters && (
+            <Button variant="ghost" size="sm" onClick={handleReset} className="text-xs h-7">
+              <X className="w-3 h-3 mr-1" />
+              Reset
+            </Button>
+          )}
+        </div>
+        <FilterContent 
+          exploreType={exploreType} 
+          filters={filters} 
+          handleFilterChange={handleFilterChange} 
+        />
+      </div>
+    </Card>
+  )
+}
+
+interface FilterContentProps {
+  exploreType: "job-postings" | "companies"
+  filters: JobExploreFilters
+  handleFilterChange: (type: keyof JobExploreFilters, value: string) => void
+}
+
+function FilterContent({ exploreType, filters, handleFilterChange }: FilterContentProps) {
+  return (
+    <div className="space-y-4">
+      {exploreType === "companies" ? (
+        <FilterSection
+          title="Industry"
+          items={INDUSTRIES}
+          selectedItems={filters.industries}
+          onToggle={(value) => handleFilterChange("industries", value)}
+          searchable
+        />
+      ) : (
+        <>
+          <FilterSection
+            title="Courses"
+            items={COURSES}
+            selectedItems={filters.courses}
+            onToggle={(value) => handleFilterChange("courses", value)}
+            searchable
+            formatLabel={(course) => course.replace("Bachelor of Science in ", "BS ")}
+          />
+
+          <Separator />
+
+          <FilterSection
+            title="Location"
+            items={LOCATION_OPTIONS}
+            selectedItems={filters.locations}
+            onToggle={(value) => handleFilterChange("locations", value)}
+            searchable
+          />
+
+          <Separator />
+
+          <FilterSection
+            title="Work Arrangement"
+            items={WORK_ARRANGEMENT_OPTIONS}
+            selectedItems={filters.workArrangement}
+            onToggle={(value) => handleFilterChange("workArrangement", value)}
+          />
+
+          <Separator />
+
           <FilterSection
             title="Industry"
             items={INDUSTRIES}
@@ -177,58 +276,18 @@ export default function JobExploreFilterV2({ className }: JobExploreFilterProps)
             onToggle={(value) => handleFilterChange("industries", value)}
             searchable
           />
-        ) : (
-          <>
-            <FilterSection
-              title="Courses"
-              items={COURSES}
-              selectedItems={filters.courses}
-              onToggle={(value) => handleFilterChange("courses", value)}
-              searchable
-              formatLabel={(course) => course.replace("Bachelor of Science in ", "BS ")}
-            />
 
-            <Separator />
+          <Separator />
 
-            <FilterSection
-              title="Location"
-              items={LOCATION_OPTIONS}
-              selectedItems={filters.locations}
-              onToggle={(value) => handleFilterChange("locations", value)}
-              searchable
-            />
-
-            <Separator />
-
-            <FilterSection
-              title="Work Arrangement"
-              items={WORK_ARRANGEMENT_OPTIONS}
-              selectedItems={filters.workArrangement}
-              onToggle={(value) => handleFilterChange("workArrangement", value)}
-            />
-
-            <Separator />
-
-            <FilterSection
-              title="Industry"
-              items={INDUSTRIES}
-              selectedItems={filters.industries}
-              onToggle={(value) => handleFilterChange("industries", value)}
-              searchable
-            />
-
-            <Separator />
-
-            <FilterSection
-              title="Job Categories"
-              items={JOB_CATEGORIES}
-              selectedItems={filters.jobCategories}
-              onToggle={(value) => handleFilterChange("jobCategories", value)}
-              searchable
-            />
-          </>
-        )}
-      </div>
-    </Card>
+          <FilterSection
+            title="Job Categories"
+            items={JOB_CATEGORIES}
+            selectedItems={filters.jobCategories}
+            onToggle={(value) => handleFilterChange("jobCategories", value)}
+            searchable
+          />
+        </>
+      )}
+    </div>
   )
 }

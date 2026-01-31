@@ -312,9 +312,9 @@ export default function FAQsPage() {
                     size="lg"
                     className="flex text-sm bg-skillmatch-light text-skillmatch-dark hover:bg-skillmatch-light/90"
                   >
-                    <Link href="mailto:skillmatch.qcu@gmail.com">
+                    <Link href="/contact">
                       <Mail className="h-5 w-5" />
-                      Email Support
+                      Contact Us
                     </Link>
                   </Button>
                   <Button
@@ -356,6 +356,12 @@ export default function FAQsPage() {
                   className="text-sm text-skillmatch-primary-green hover:underline"
                 >
                   About Us
+                </Link>
+                <Link
+                  href="/contact"
+                  className="text-sm text-skillmatch-primary-green hover:underline"
+                >
+                  Contact Us
                 </Link>
               </div>
             </div>

@@ -79,9 +79,9 @@ export function ApplicantCard({
 
   return (
     <Card className="hover:shadow-md transition-shadow">
-      <CardContent className="p-5">
-        <div className="flex items-start gap-4">
-          <Avatar className="h-12 w-12">
+      <CardContent className="p-3 sm:p-5">
+        <div className="flex items-start gap-3 sm:gap-4">
+          <Avatar className="h-10 w-10 sm:h-12 sm:w-12 shrink-0">
             <AvatarImage src={undefined} alt={applicant.user_name} />
             <AvatarFallback className="bg-gradient-to-br from-green-600 to-emerald-600 text-white">
               {applicant.user_name
@@ -163,21 +163,21 @@ export function ApplicantCard({
               </DropdownMenu>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 text-sm">
-              <div className="flex items-center gap-1 text-muted-foreground">
-                <Mail className="h-3.5 w-3.5" />
-                <span>{applicant.user_email}</span>
+            <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-1 sm:gap-3 text-sm">
+              <div className="flex items-center gap-1 text-muted-foreground min-w-0">
+                <Mail className="h-3.5 w-3.5 shrink-0" />
+                <span className="truncate max-w-[180px] sm:max-w-none">{applicant.user_email}</span>
               </div>
               {applicant.phone_number && (
                 <div className="flex items-center gap-1 text-muted-foreground">
-                  <Phone className="h-3.5 w-3.5" />
+                  <Phone className="h-3.5 w-3.5 shrink-0" />
                   <span>{applicant.phone_number}</span>
                 </div>
               )}
               {applicant.address && (
-                <div className="flex items-center gap-1 text-muted-foreground">
-                  <MapPin className="h-3.5 w-3.5" />
-                  <span>{applicant.address}</span>
+                <div className="flex items-center gap-1 text-muted-foreground min-w-0 hidden sm:flex">
+                  <MapPin className="h-3.5 w-3.5 shrink-0" />
+                  <span className="truncate max-w-[200px]">{applicant.address}</span>
                 </div>
               )}
             </div>
@@ -225,7 +225,7 @@ export function ApplicantCard({
 
             {applicant.interview_date && (
               <div className="mt-2 p-2 bg-indigo-50 rounded-md border border-indigo-100">
-                <p className="text-xs font-medium text-indigo-900">
+                <p className="text-xs font-medium text-indigo-900 break-words">
                   Interview:{" "}
                   {new Date(applicant.interview_date).toLocaleDateString(
                     "en-US",
@@ -245,9 +245,10 @@ export function ApplicantCard({
                         href={applicant.interview_link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-xs text-indigo-600 hover:underline block"
+                        className="text-xs text-indigo-600 hover:underline block truncate"
                       >
-                        Join Google Meet
+                        <span className="sm:hidden">Join Meet</span>
+                        <span className="hidden sm:inline">Join Google Meet</span>
                       </a>
                       {applicant.interview_code && (
                         <p className="text-xs text-muted-foreground">

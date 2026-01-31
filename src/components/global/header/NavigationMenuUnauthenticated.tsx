@@ -77,6 +77,11 @@ export default function NavigationMenuUnauthenticated() {
             For {isCompanyRoute ? "Applicants" : "Companies"}
           </NavigationMenuLink>
         </NavigationMenuItem>
+        <NavigationMenuItem>
+          <NavigationMenuLink href="/contact" className="bg-transparent">
+            Contact
+          </NavigationMenuLink>
+        </NavigationMenuItem>
       </NavigationMenuList>
     </NavigationMenu>
   );

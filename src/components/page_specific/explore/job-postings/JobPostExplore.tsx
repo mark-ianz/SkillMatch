@@ -50,9 +50,10 @@ export default function JobPostExplore() {
     setIsJobPostsLoading(isLoading);
   }, [isLoading, setIsJobPostsLoading]);
 
-  // Set initial selected item when data loads
+  // Set initial selected item when data loads (only on desktop to prevent mobile Sheet from auto-opening)
   useEffect(() => {
-    if (job_posts && job_posts.length > 0 && selected_job_post === null) {
+    const isDesktop = window.innerWidth >= 1024;
+    if (job_posts && job_posts.length > 0 && selected_job_post === null && isDesktop) {
       console.log("Setting initial job post:", job_posts[0].job_title);
       setSelectedJobPost(job_posts[0]);
     } else if (job_posts && job_posts.length === 0) {

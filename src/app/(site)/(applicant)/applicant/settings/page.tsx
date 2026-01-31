@@ -73,13 +73,43 @@ export default function ApplicantSettingsPage() {
     return <SettingsSkeleton />;
   }
 
+  const fullName = [settings?.first_name, settings?.middle_name, settings?.last_name]
+    .filter(Boolean)
+    .join(" ") || "User";
+
   return (
     <>
+      {/* Mobile Profile Header */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.3 }}
+        className="flex flex-col items-center mb-6 sm:hidden"
+      >
+        <div className="relative h-24 w-24 mb-3">
+          {settings?.applicant_image_path ? (
+            <img
+              src={settings.applicant_image_path}
+              alt={fullName}
+              className="h-24 w-24 rounded-full object-cover border-4 border-skillmatch-primary-green"
+            />
+          ) : (
+            <div className="h-24 w-24 rounded-full border-4 border-skillmatch-primary-green bg-skillmatch-primary-green flex items-center justify-center">
+              <span className="text-white text-2xl font-semibold">
+                {fullName.charAt(0).toUpperCase()}
+              </span>
+            </div>
+          )}
+        </div>
+        <h2 className="text-lg font-semibold">{fullName}</h2>
+        <p className="text-sm text-muted-foreground">{settings?.email}</p>
+      </motion.div>
+
       <motion.h1
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.3 }}
-        className="text-3xl font-bold mb-6"
+        className="text-2xl sm:text-3xl font-bold mb-4 sm:mb-6"
       >
         Account Settings
       </motion.h1>
@@ -91,12 +121,14 @@ export default function ApplicantSettingsPage() {
         className="w-full"
       >
         <AnimatedTabsRoot defaultValue="personal" className="space-y-4 w-full">
-          <AnimatedTabsList className="grid w-full grid-cols-4 ">
-            <AnimatedTabsTrigger value="personal">Personal</AnimatedTabsTrigger>
-            <AnimatedTabsTrigger value="account">Account</AnimatedTabsTrigger>
-            <AnimatedTabsTrigger value="availability">Availability</AnimatedTabsTrigger>
-            <AnimatedTabsTrigger value="education">Education</AnimatedTabsTrigger>
-          </AnimatedTabsList>
+          <div className="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
+            <AnimatedTabsList className="inline-flex w-max sm:grid sm:w-full sm:grid-cols-4">
+              <AnimatedTabsTrigger value="personal" className="text-xs sm:text-sm px-3 sm:px-4">Personal</AnimatedTabsTrigger>
+              <AnimatedTabsTrigger value="account" className="text-xs sm:text-sm px-3 sm:px-4">Account</AnimatedTabsTrigger>
+              <AnimatedTabsTrigger value="availability" className="text-xs sm:text-sm px-3 sm:px-4">Availability</AnimatedTabsTrigger>
+              <AnimatedTabsTrigger value="education" className="text-xs sm:text-sm px-3 sm:px-4">Education</AnimatedTabsTrigger>
+            </AnimatedTabsList>
+          </div>
 
           <PersonalInfoTab />
           <AccountTab />

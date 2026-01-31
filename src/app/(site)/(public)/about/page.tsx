@@ -96,7 +96,7 @@ export default function AboutPage() {
       "@type": "ContactPoint",
       telephone: "+63-2-8806-3000",
       contactType: "Customer Support",
-      email: "support@skillmatch.com",
+      email: "skillmatch.qcu@gmail.com",
       availableLanguage: ["English", "Filipino"],
     },
     sameAs: [
@@ -430,6 +430,12 @@ export default function AboutPage() {
                   className="text-sm text-skillmatch-primary-green hover:underline"
                 >
                   FAQs
+                </Link>
+                <Link
+                  href="/contact"
+                  className="text-sm text-skillmatch-primary-green hover:underline"
+                >
+                  Contact Us
                 </Link>
               </div>
             </div>

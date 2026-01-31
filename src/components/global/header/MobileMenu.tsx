@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Menu } from "lucide-react";
+import { Menu, Home, Search, Briefcase, Building2, FileText, Bell, Info, Users, Rss, ClipboardList, Settings, Sparkles, Bookmark, LogOut, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -11,11 +11,15 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import Link from "next/link";
-import { useSession } from "next-auth/react";
+import { useSession, signOut } from "next-auth/react";
 import { usePathname } from "next/navigation";
 import { cn, getRoleName } from "@/lib/utils";
-import NotificationPopover from "./NotificationPopover";
-import ProfilePopover from "./ProfilePopover";
+import { useNotifications } from "@/hooks/query/useNotifications";
+import { useHeaderProfile } from "@/hooks/query/useProfile";
+import { Badge } from "@/components/ui/badge";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import Image from "next/image";
+import logo from "@/images/logo/SkillMatch.png";
 
 export default function MobileMenu() {
   const [open, setOpen] = useState(false);
@@ -25,7 +29,12 @@ export default function MobileMenu() {
   const status_id = session?.user?.status_id;
   const role = getRoleName(role_id);
   const isActive = status_id === 1 || role_id === 2;
-  const isAdmin = session?.user?.isAdmin;
+  const { data: notifications = [] } = useNotifications(20);
+  const unreadCount = notifications.filter((n) => !n.is_read).length;
+
+  // Get profile data for authenticated users
+  const profileType = role === "Applicant" ? "applicant" : role === "Company" ? "company" : null;
+  const { data: profile } = useHeaderProfile(profileType);
 
   // Determine user type based on current path
   const isCompanyPath = pathname?.startsWith("/company");
@@ -41,6 +50,28 @@ export default function MobileMenu() {
     setOpen(false);
   };
 
+  const NavLink = ({ href, icon: Icon, children, indent = false }: { href: string; icon: React.ElementType; children: React.ReactNode; indent?: boolean }) => (
+    <Link
+      href={href}
+      className={cn(
+        "flex items-center gap-3 px-4 py-2.5 text-sm font-medium rounded-lg transition-all",
+        "hover:bg-accent hover:text-accent-foreground",
+        pathname === href && "bg-accent text-accent-foreground",
+        indent && "ml-4"
+      )}
+      onClick={handleLinkClick}
+    >
+      <Icon className="h-4 w-4 text-muted-foreground" />
+      {children}
+    </Link>
+  );
+
+  const SectionLabel = ({ children }: { children: React.ReactNode }) => (
+    <div className="px-4 py-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider mt-2">
+      {children}
+    </div>
+  );
+
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
@@ -49,159 +80,172 @@ export default function MobileMenu() {
           <span className="sr-only">Toggle menu</span>
         </Button>
       </SheetTrigger>
-      <SheetContent side="right" className="w-[300px] sm:w-[400px]">
-        <SheetHeader>
-          <SheetTitle>Menu</SheetTitle>
-        </SheetHeader>
-        <div className="flex flex-col gap-4 mt-6">
-          {/* Navigation Links */}
+      <SheetContent side="right" className="w-[300px] sm:w-[340px] p-0 flex flex-col">
+        {/* Header with Logo */}
+        <div className={cn(
+          "p-4 border-b",
+          isCompany ? "bg-gradient-to-r from-skillmatch-primary-blue/10 to-transparent" : "bg-gradient-to-r from-skillmatch-primary-green/10 to-transparent"
+        )}>
+          <SheetHeader className="text-left">
+            <div className="flex items-center gap-3">
+              <Image src={logo} alt="SkillMatch" width={32} height={32} className="rounded-lg" />
+              <SheetTitle className="text-lg">SkillMatch</SheetTitle>
+            </div>
+          </SheetHeader>
+        </div>
+
+        {/* Scrollable Navigation */}
+        <div className="flex-1 overflow-y-auto py-4 px-2">
+          {/* Show pending status message when user is logged in but not active */}
+          {role_id && !isActive && (
+            <div className="flex flex-col items-center justify-center h-full px-4 text-center">
+              <div className={cn(
+                "w-16 h-16 rounded-full flex items-center justify-center mb-4",
+                isCompany ? "bg-skillmatch-primary-blue/10" : "bg-skillmatch-primary-green/10"
+              )}>
+                <Clock className={cn(
+                  "w-8 h-8",
+                  isCompany ? "text-skillmatch-primary-blue" : "text-skillmatch-primary-green"
+                )} />
+              </div>
+              <h3 className="text-lg font-semibold mb-2">Account Pending</h3>
+              <p className="text-sm text-muted-foreground">
+                Your account is currently under review. You&apos;ll have full access once approved.
+              </p>
+            </div>
+          )}
+          
           {showNavigation && (
-            <nav className="flex flex-col gap-2">
+            <nav className="space-y-1">
               {/* Unauthenticated Navigation */}
               {!role_id && (
                 <>
-                  <Link
-                    href={isCompanyPath ? "/company" : "/"}
-                    className="px-4 py-2 text-sm font-medium hover:bg-accent rounded-md transition-colors"
-                    onClick={handleLinkClick}
-                  >
+                  <NavLink href={isCompanyPath ? "/company" : "/"} icon={Home}>
                     Home
-                  </Link>
+                  </NavLink>
                   {!isCompanyPath && (
                     <>
-                      <div className="px-4 py-2 text-sm font-semibold text-muted-foreground">
-                        Explore
-                      </div>
-                      <Link
-                        href="/explore/job-postings"
-                        className="px-6 py-2 text-sm hover:bg-accent rounded-md transition-colors"
-                        onClick={handleLinkClick}
-                      >
-                        Jobs
-                      </Link>
-                      <Link
-                        href="/explore/companies"
-                        className="px-6 py-2 text-sm hover:bg-accent rounded-md transition-colors"
-                        onClick={handleLinkClick}
-                      >
+                      <SectionLabel>Explore</SectionLabel>
+                      <NavLink href="/explore/job-postings" icon={Search} indent>
+                        Browse Jobs
+                      </NavLink>
+                      <NavLink href="/explore/companies" icon={Building2} indent>
                         Companies
-                      </Link>
+                      </NavLink>
                     </>
                   )}
-                  <Link
-                    href="/about"
-                    className="px-4 py-2 text-sm font-medium hover:bg-accent rounded-md transition-colors"
-                    onClick={handleLinkClick}
-                  >
-                    About
-                  </Link>
+                  <NavLink href="/about" icon={Info}>
+                    About Us
+                  </NavLink>
                   {isCompanyPath && (
-                    <Link
-                      href="/company#benefits"
-                      className="px-4 py-2 text-sm font-medium hover:bg-accent rounded-md transition-colors"
-                      onClick={handleLinkClick}
-                    >
+                    <NavLink href="/company#benefits" icon={Sparkles}>
                       Benefits
-                    </Link>
+                    </NavLink>
                   )}
-                  <Link
-                    href={`${isCompanyPath ? "/company#how-it-works" : "/#how-it-works"}`}
-                    className="px-4 py-2 text-sm font-medium hover:bg-accent rounded-md transition-colors"
-                    onClick={handleLinkClick}
-                  >
+                  <NavLink href={isCompanyPath ? "/company#how-it-works" : "/#how-it-works"} icon={Info}>
                     How It Works
-                  </Link>
-                  <Link
-                    href={isCompanyPath ? "/" : "/company"}
-                    className="px-4 py-2 text-sm font-medium hover:bg-accent rounded-md transition-colors"
-                    onClick={handleLinkClick}
-                  >
+                  </NavLink>
+                  <NavLink href={isCompanyPath ? "/" : "/company"} icon={Users}>
                     For {isCompanyPath ? "Applicants" : "Companies"}
-                  </Link>
+                  </NavLink>
+                  <NavLink href="/contact" icon={FileText}>
+                    Contact Us
+                  </NavLink>
                 </>
               )}
 
               {/* Applicant Navigation */}
               {isApplicant && (
                 <>
-                  <Link
-                    href="/feed"
-                    className="px-4 py-2 text-sm font-medium hover:bg-accent rounded-md transition-colors"
-                    onClick={handleLinkClick}
-                  >
+                  <NavLink href="/feed" icon={Rss}>
                     Feed
-                  </Link>
-                  <div className="px-4 py-2 text-sm font-semibold text-muted-foreground">
-                    Explore
-                  </div>
-                  <Link
-                    href="/explore/job-postings"
-                    className="px-6 py-2 text-sm hover:bg-accent rounded-md transition-colors"
-                    onClick={handleLinkClick}
-                  >
-                    Jobs
-                  </Link>
-                  <Link
-                    href="/explore/companies"
-                    className="px-6 py-2 text-sm hover:bg-accent rounded-md transition-colors"
-                    onClick={handleLinkClick}
-                  >
+                  </NavLink>
+                  <SectionLabel>Explore</SectionLabel>
+                  <NavLink href="/explore/job-postings" icon={Search} indent>
+                    Browse Jobs
+                  </NavLink>
+                  <NavLink href="/explore/companies" icon={Building2} indent>
                     Companies
-                  </Link>
+                  </NavLink>
+                  <SectionLabel>My Activity</SectionLabel>
+                  <NavLink href="/applicant/application-tracker" icon={ClipboardList} indent>
+                    Applications
+                  </NavLink>
+                  <NavLink href="/applicant/saved" icon={Bookmark} indent>
+                    Saved Jobs
+                  </NavLink>
                   <Link
-                    href="/applicant/application-tracker"
-                    className="px-4 py-2 text-sm font-medium hover:bg-accent rounded-md transition-colors"
+                    href="/applicant/notifications"
+                    className={cn(
+                      "flex items-center gap-3 px-4 py-2.5 text-sm font-medium rounded-lg transition-all ml-4",
+                      "hover:bg-accent hover:text-accent-foreground",
+                      pathname === "/applicant/notifications" && "bg-accent text-accent-foreground"
+                    )}
                     onClick={handleLinkClick}
                   >
-                    Application Tracker
+                    <Bell className="h-4 w-4 text-muted-foreground" />
+                    Notifications
+                    {unreadCount > 0 && (
+                      <Badge variant="destructive" className="ml-auto h-5 min-w-5 rounded-full px-1.5 flex items-center justify-center text-xs">
+                        {unreadCount > 9 ? "9+" : unreadCount}
+                      </Badge>
+                    )}
                   </Link>
+                  <NavLink href="/applicant/settings" icon={Settings} indent>
+                    Settings
+                  </NavLink>
                 </>
               )}
 
               {/* Company Navigation */}
               {isCompany && (
                 <>
-                  <Link
-                    href="/feed"
-                    className="px-4 py-2 text-sm font-medium hover:bg-accent rounded-md transition-colors"
-                    onClick={handleLinkClick}
-                  >
+                  <NavLink href="/feed" icon={Rss}>
                     Feed
-                  </Link>
-                  <div className="px-4 py-2 text-sm font-semibold text-muted-foreground">
-                    Manage
-                  </div>
-                  <Link
-                    href="/company/job-postings"
-                    className="px-6 py-2 text-sm hover:bg-accent rounded-md transition-colors"
-                    onClick={handleLinkClick}
-                  >
+                  </NavLink>
+                  <SectionLabel>Manage</SectionLabel>
+                  <NavLink href="/company/job-postings" icon={Briefcase} indent>
                     Job Postings
-                  </Link>
+                  </NavLink>
+                  <NavLink href="/company/feed-posts" icon={FileText} indent>
+                    Feed Posts
+                  </NavLink>
                   <Link
-                    href="/company/feed-posts"
-                    className="px-6 py-2 text-sm hover:bg-accent rounded-md transition-colors"
+                    href="/company/notifications"
+                    className={cn(
+                      "flex items-center gap-3 px-4 py-2.5 text-sm font-medium rounded-lg transition-all ml-4",
+                      "hover:bg-accent hover:text-accent-foreground",
+                      pathname === "/company/notifications" && "bg-accent text-accent-foreground"
+                    )}
                     onClick={handleLinkClick}
                   >
-                    Feed Posts
+                    <Bell className="h-4 w-4 text-muted-foreground" />
+                    Notifications
+                    {unreadCount > 0 && (
+                      <Badge variant="destructive" className="ml-auto h-5 min-w-5 rounded-full px-1.5 flex items-center justify-center text-xs">
+                        {unreadCount > 9 ? "9+" : unreadCount}
+                      </Badge>
+                    )}
                   </Link>
+                  <NavLink href="/company/settings" icon={Settings} indent>
+                    Settings
+                  </NavLink>
                 </>
               )}
             </nav>
           )}
+        </div>
 
-          {/* Divider */}
-          <div className="border-t" />
-
-          {/* User Actions */}
+        {/* Footer Actions */}
+        <div className="border-t p-4 space-y-3">
           {status === "loading" ? (
-            <div className="px-4 py-2 text-sm text-muted-foreground">
+            <div className="text-sm text-muted-foreground text-center">
               Loading...
             </div>
           ) : (
-            <div className="flex flex-col gap-2">
+            <>
               {!role_id ? (
-                <>
+                <div className="space-y-2">
                   <Button asChild variant="outline" className="w-full">
                     <Link href={`/signin?type=${userType}`} onClick={handleLinkClick}>
                       Sign In
@@ -219,14 +263,70 @@ export default function MobileMenu() {
                       Get Started
                     </Link>
                   </Button>
-                </>
+                </div>
               ) : (
-                <div className="flex items-center gap-3 px-4">
-                  {!isAdmin && <NotificationPopover />}
-                  <ProfilePopover userType={role} />
+                <div className={cn(
+                  "rounded-lg p-3",
+                  isCompany ? "bg-skillmatch-primary-blue/5" : "bg-skillmatch-primary-green/5"
+                )}>
+                  {isActive ? (
+                    <Link 
+                      href={isCompany ? "/company/settings" : "/applicant/settings"}
+                      onClick={handleLinkClick}
+                      className="flex items-center gap-3 hover:opacity-80 transition-opacity"
+                    >
+                      <Avatar className={cn(
+                        "h-10 w-10 border-2",
+                        isCompany ? "border-skillmatch-primary-blue" : "border-skillmatch-primary-green"
+                      )}>
+                        <AvatarImage src={profile?.avatarUrl || ""} alt={profile?.name || "User"} />
+                        <AvatarFallback className={cn(
+                          "text-white font-medium",
+                          isCompany ? "bg-skillmatch-primary-blue" : "bg-skillmatch-primary-green"
+                        )}>
+                          {profile?.name?.charAt(0)?.toUpperCase() || "U"}
+                        </AvatarFallback>
+                      </Avatar>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-sm font-semibold truncate">{profile?.name || "User"}</p>
+                        <p className="text-xs text-muted-foreground truncate">{profile?.email}</p>
+                      </div>
+                    </Link>
+                  ) : (
+                    <div className="flex items-center gap-3">
+                      <Avatar className={cn(
+                        "h-10 w-10 border-2",
+                        isCompany ? "border-skillmatch-primary-blue" : "border-skillmatch-primary-green"
+                      )}>
+                        <AvatarImage src={profile?.avatarUrl || ""} alt={profile?.name || "User"} />
+                        <AvatarFallback className={cn(
+                          "text-white font-medium",
+                          isCompany ? "bg-skillmatch-primary-blue" : "bg-skillmatch-primary-green"
+                        )}>
+                          {profile?.name?.charAt(0)?.toUpperCase() || "U"}
+                        </AvatarFallback>
+                      </Avatar>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-sm font-semibold truncate">{profile?.name || "User"}</p>
+                        <p className="text-xs text-muted-foreground truncate">{profile?.email}</p>
+                      </div>
+                    </div>
+                  )}
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="w-full mt-3 text-muted-foreground hover:text-destructive"
+                    onClick={() => {
+                      setOpen(false);
+                      signOut({ callbackUrl: "/" });
+                    }}
+                  >
+                    <LogOut className="h-4 w-4 mr-2" />
+                    Sign Out
+                  </Button>
                 </div>
               )}
-            </div>
+            </>
           )}
         </div>
       </SheetContent>

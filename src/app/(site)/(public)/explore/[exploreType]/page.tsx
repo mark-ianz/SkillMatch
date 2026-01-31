@@ -7,10 +7,10 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 
 export default async function ExplorePage() {
   return (
-    <MainLayout className="items-center pb-20" wrapperClassName="p-4 w-full">
-      <div className="flex gap-6 mt-4 container max-w-7xl">
-        {/* Left Sidebar */}
-        <div className="flex-2 sticky top-24 h-fit">
+    <MainLayout className="items-center pb-20" wrapperClassName="p-2 sm:p-4 w-full">
+      <div className="flex flex-col lg:flex-row gap-4 lg:gap-6 mt-2 lg:mt-4 container max-w-7xl">
+        {/* Left Sidebar - Hidden on mobile, shown on large screens */}
+        <div className="hidden lg:block flex-2 sticky top-24 h-fit">
           <ScrollArea className="h-[calc(100vh-7rem)]">
             <div className="space-y-6 pr-3">
               <SidebarProfile />
@@ -19,7 +19,15 @@ export default async function ExplorePage() {
           </ScrollArea>
         </div>
 
+        {/* Mobile Filter - Shown only on smaller screens */}
+        <div className="lg:hidden">
+          <JobExploreFilter />
+        </div>
+
+        {/* Main content area */}
         <Explore />
+        
+        {/* Right panel - Hidden on mobile, shown as modal/sheet */}
         <ExploreFullInfo />
       </div>
     </MainLayout>

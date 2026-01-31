@@ -109,23 +109,24 @@ export default function NotificationsPage() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.3 }}
-        className="mb-6"
+        className="mb-4 sm:mb-6"
       >
-        <div className="flex items-center justify-between mb-2">
-          <h1 className="text-3xl font-bold">Notifications</h1>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-0 mb-2">
+          <h1 className="text-2xl sm:text-3xl font-bold">Notifications</h1>
           {unreadCount > 0 && (
             <Button
               variant="outline"
               size="sm"
               onClick={handleMarkAllAsRead}
               disabled={markAllAsReadMutation.isPending}
+              className="w-full sm:w-auto"
             >
               <CheckCheck className="h-4 w-4 mr-2" />
               Mark all as read
             </Button>
           )}
         </div>
-        <p className="text-muted-foreground">
+        <p className="text-sm sm:text-base text-muted-foreground">
           {unreadCount > 0
             ? `You have ${unreadCount} unread notification${unreadCount > 1 ? "s" : ""}`
             : "You're all caught up!"}

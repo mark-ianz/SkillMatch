@@ -186,6 +186,7 @@ export default function TermsOfServicePage() {
                   <li>Post and manage job listings (companies)</li>
                   <li>Review applications from students (companies)</li>
                   <li>Communicate with potential employers/candidates</li>
+                  <li>Submit inquiries through our Contact Us form</li>
                   <li>Manage your profile and account settings</li>
                 </ul>
               </div>
@@ -558,10 +559,10 @@ export default function TermsOfServicePage() {
               <p>If you have questions about these Terms, please contact us:</p>
               <Link
                 className="mt-4 flex items-center gap-2 text-skillmatch-primary-green hover:underline"
-                href="mailto:skillmatch.qcu@gmail.com"
+                href="/contact"
               >
                 <Mail className="h-4 w-4 text-skillmatch-primary-green" />
-                skillmatch.qcu@gmail.com
+                Contact Us
               </Link>
             </div>
           </Card>
@@ -599,6 +600,12 @@ export default function TermsOfServicePage() {
                 className="text-sm text-skillmatch-primary-green hover:underline"
               >
                 About Us
+              </Link>
+              <Link
+                href="/contact"
+                className="text-sm text-skillmatch-primary-green hover:underline"
+              >
+                Contact Us
               </Link>
             </div>
           </div>

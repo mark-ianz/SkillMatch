@@ -35,9 +35,9 @@ export default async function Layout({ children }: { children: ReactNode }) {
       <UniversalHeader role="Company"/>
       <MainLayout
         className="items-center"
-        wrapperClassName="items-center flex-col w-full py-0"
+        wrapperClassName="items-center flex-col w-full py-0 px-4 sm:px-6"
       >
-        <div className="container max-w-5xl py-10">
+        <div className="container max-w-5xl py-6 sm:py-10">
           {children}
         </div>
       </MainLayout>

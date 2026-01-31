@@ -4,7 +4,13 @@ import { useState } from "react";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Users, Target, TrendingUp } from "lucide-react";
 import { ApplicationWithUserDetails } from "@/types/application.types";
 import { JobPost } from "@/types/job_post.types";
@@ -15,6 +21,19 @@ import {
   getBestMatchingCandidates,
   calculateMatchPercentage,
 } from "@/lib/applicant-matching.utils";
+
+// Tab configuration for cleaner code
+const TAB_CONFIG: { value: StatusCategory; label: string }[] = [
+  { value: "ALL", label: "All Applicants" },
+  { value: "APPLIED", label: "Applied" },
+  { value: "SHORTLISTED", label: "Shortlisted" },
+  { value: "ON_HOLD", label: "On Hold" },
+  { value: "INTERVIEW_SCHEDULED", label: "Interview" },
+  { value: "SELECTED", label: "Selected" },
+  { value: "OFFER_ACCEPTED", label: "Accepted" },
+  { value: "OFFER_DECLINED", label: "Declined" },
+  { value: "REJECTED", label: "Rejected" },
+];
 
 interface ApplicantsManagementProps {
   applicants: ApplicationWithUserDetails[] | undefined;
@@ -36,6 +55,7 @@ export function ApplicantsManagement({
   onReject,
 }: ApplicantsManagementProps) {
   const [showBestCandidates, setShowBestCandidates] = useState(false);
+  const [activeTab, setActiveTab] = useState<StatusCategory>("ALL");
 
   const applicantsByStatus = organizeApplicantsByStatus(applicants);
   const bestCandidates = applicants
@@ -63,14 +83,14 @@ export function ApplicantsManagement({
 
   return (
     <Card>
-      <CardHeader>
-        <div className="flex items-center justify-between">
-          <CardTitle>Applicants Management</CardTitle>
+      <CardHeader className="pb-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <CardTitle className="text-lg sm:text-xl">Applicants Management</CardTitle>
           <Button
             variant={showBestCandidates ? "default" : "outline"}
             size="sm"
             onClick={() => setShowBestCandidates(!showBestCandidates)}
-            className="flex items-center gap-2"
+            className="flex items-center gap-2 w-full sm:w-auto"
           >
             <TrendingUp className="h-4 w-4" />
             {showBestCandidates ? "Show All" : "Show Best Matches"}
@@ -103,108 +123,77 @@ export function ApplicantsManagement({
             )}
           </div>
         ) : (
-          <Tabs defaultValue="ALL" className="w-full">
-            <TabsList className="h-auto w-full">
-              <TabsTrigger value="ALL" className="flex items-center gap-2">
-                All
-                <Badge variant="secondary" className="ml-1">
-                  {applicantsByStatus.ALL.length}
-                </Badge>
-              </TabsTrigger>
-              <TabsTrigger
-                value="APPLIED"
-                className="flex items-center gap-2"
+          <div className="w-full">
+            {/* Mobile: Select Dropdown */}
+            <div className="md:hidden mb-4">
+              <Select
+                value={activeTab}
+                onValueChange={(value) => setActiveTab(value as StatusCategory)}
               >
-                Applied
-                <Badge variant="secondary" className="ml-1">
-                  {applicantsByStatus.APPLIED.length}
-                </Badge>
-              </TabsTrigger>
-              <TabsTrigger
-                value="SHORTLISTED"
-                className="flex items-center gap-2"
-              >
-                Shortlisted
-                <Badge variant="secondary" className="ml-1">
-                  {applicantsByStatus.SHORTLISTED.length}
-                </Badge>
-              </TabsTrigger>
-              <TabsTrigger value="ON_HOLD" className="flex items-center gap-2">
-                On Hold
-                <Badge variant="secondary" className="ml-1">
-                  {applicantsByStatus.ON_HOLD.length}
-                </Badge>
-              </TabsTrigger>
-              <TabsTrigger
-                value="INTERVIEW_SCHEDULED"
-                className="flex items-center gap-2"
-              >
-                Interview
-                <Badge variant="secondary" className="ml-1">
-                  {applicantsByStatus.INTERVIEW_SCHEDULED.length}
-                </Badge>
-              </TabsTrigger>
-              <TabsTrigger
-                value="SELECTED"
-                className="flex items-center gap-2"
-              >
-                Selected
-                <Badge variant="secondary" className="ml-1">
-                  {applicantsByStatus.SELECTED.length}
-                </Badge>
-              </TabsTrigger>
-              <TabsTrigger
-                value="OFFER_ACCEPTED"
-                className="flex items-center gap-2"
-              >
-                Accepted
-                <Badge variant="secondary">
-                  {applicantsByStatus.OFFER_ACCEPTED.length}
-                </Badge>
-              </TabsTrigger>
-              <TabsTrigger
-                value="OFFER_DECLINED"
-                className="flex items-center gap-2"
-              >
-                Declined
-                <Badge variant="secondary" className="ml-1">
-                  {applicantsByStatus.OFFER_DECLINED.length}
-                </Badge>
-              </TabsTrigger>
-              <TabsTrigger
-                value="REJECTED"
-                className="flex items-center gap-2"
-              >
-                Rejected
-                <Badge variant="secondary" className="ml-1">
-                  {applicantsByStatus.REJECTED.length}
-                </Badge>
-              </TabsTrigger>
-            </TabsList>
+                <SelectTrigger className="w-full">
+                  <SelectValue>
+                    <span className="flex items-center gap-2">
+                      {TAB_CONFIG.find((t) => t.value === activeTab)?.label}
+                      <Badge variant="secondary" className="text-xs">
+                        {applicantsByStatus[activeTab].length}
+                      </Badge>
+                    </span>
+                  </SelectValue>
+                </SelectTrigger>
+                <SelectContent>
+                  {TAB_CONFIG.map((tab) => (
+                    <SelectItem key={tab.value} value={tab.value}>
+                      <span className="flex items-center justify-between gap-3 w-full">
+                        {tab.label}
+                        <Badge variant="secondary" className="text-xs">
+                          {applicantsByStatus[tab.value].length}
+                        </Badge>
+                      </span>
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
 
-            {(Object.keys(applicantsByStatus) as StatusCategory[]).map(
-              (status) => (
-                <TabsContent
-                  key={status}
-                  value={status}
-                  className="mt-6 space-y-4"
+            {/* Desktop: Tabs */}
+            <div className="hidden md:flex h-auto w-full flex-wrap gap-1 mb-6">
+              {TAB_CONFIG.map((tab) => (
+                <button
+                  key={tab.value}
+                  onClick={() => setActiveTab(tab.value)}
+                  className={`flex items-center gap-2 text-sm px-3 py-2 rounded-md transition-colors ${
+                    activeTab === tab.value
+                      ? "bg-primary text-primary-foreground"
+                      : "bg-muted hover:bg-muted/80"
+                  }`}
                 >
-                  {applicantsByStatus[status].length === 0 ? (
-                    <div className="text-center py-12">
-                      <Users className="h-12 w-12 text-muted-foreground/50 mx-auto mb-3" />
-                      <p className="text-muted-foreground">
-                        No applicants in this category
-                      </p>
-                    </div>
-                  ) : (
-                    applicantsByStatus[status].map((applicant) =>
-                      renderApplicantCard(applicant, false)
-                    )
-                  )}
-                </TabsContent>
-              )
-            )}
-          </Tabs>
+                  {tab.label}
+                  <Badge
+                    variant={activeTab === tab.value ? "outline" : "secondary"}
+                    className={`text-xs ${activeTab === tab.value ? "border-primary-foreground/30 text-primary-foreground" : ""}`}
+                  >
+                    {applicantsByStatus[tab.value].length}
+                  </Badge>
+                </button>
+              ))}
+            </div>
+
+            {/* Content - single rendering for both mobile and desktop */}
+            <div className="space-y-4">
+              {applicantsByStatus[activeTab].length === 0 ? (
+                <div className="text-center py-12">
+                  <Users className="h-12 w-12 text-muted-foreground/50 mx-auto mb-3" />
+                  <p className="text-muted-foreground">
+                    No applicants in this category
+                  </p>
+                </div>
+              ) : (
+                applicantsByStatus[activeTab].map((applicant) =>
+                  renderApplicantCard(applicant, false)
+                )
+              )}
+            </div>
+          </div>
         )}
       </CardContent>
     </Card>

@@ -45,20 +45,20 @@ export default function ApplicantCTA() {
               transition={{ duration: 0.5, delay: 0.4 }}
               className="flex flex-col sm:flex-row gap-4 justify-center"
             >
-            <Link href="/signup">
+            <Link href="/signup" className="w-full sm:w-auto">
               <Button
                 size="lg"
-                className="text-sm bg-skillmatch-light text-skillmatch-dark hover:bg-skillmatch-light/90"
+                className="w-full text-sm bg-skillmatch-light text-skillmatch-dark hover:bg-skillmatch-light/90"
               >
                 Sign Up Now
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
             </Link>
-            <Link href="/about">
+            <Link href="/about" className="w-full sm:w-auto">
               <Button
                 size="lg"
                 variant="outline"
-                className="text-sm bg-transparent hover:bg-skillmatch-light/10 hover:text-skillmatch-light"
+                className="w-full text-sm bg-transparent hover:bg-skillmatch-light/10 hover:text-skillmatch-light"
               >
                 Learn More
               </Button>

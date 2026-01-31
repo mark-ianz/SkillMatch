@@ -114,29 +114,30 @@ export default function CompanyJobPostsPage() {
     jobPosts?.reduce((sum, post) => sum + (Number(post.offer_accepted) || 0), 0) || 0;
 
   return (
-    <div className="container max-w-7xl py-8 px-4">
+    <div className="container max-w-7xl py-4 sm:py-8 px-2 sm:px-4">
       {/* Header */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.3 }}
-        className="flex items-center justify-between mb-8"
+        className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 sm:mb-8"
       >
         <div>
-          <h1 className="text-3xl font-bold mb-2">Job Postings</h1>
-          <p className="text-muted-foreground">
+          <h1 className="text-2xl sm:text-3xl font-bold mb-1 sm:mb-2">Job Postings</h1>
+          <p className="text-sm sm:text-base text-muted-foreground">
             Manage your job posts and track applications
           </p>
         </div>
-        <div className="flex gap-3">
+        <div className="flex gap-2 sm:gap-3">
           <JobPostsFilter
             selectedStatuses={selectedStatuses}
             onStatusChange={setSelectedStatuses}
           />
           <Link href="/company/post-job">
-            <Button size="lg" variant="default_employer">
-              <Plus className="mr-2 h-5 w-5" />
-              Create New Job Post
+            <Button size="default" className="sm:h-11" variant="default_employer">
+              <Plus className="mr-1 sm:mr-2 h-4 w-4 sm:h-5 sm:w-5" />
+              <span className="hidden sm:inline">Create New Job Post</span>
+              <span className="sm:hidden">New Post</span>
             </Button>
           </Link>
         </div>
@@ -147,67 +148,68 @@ export default function CompanyJobPostsPage() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.3, delay: 0.1 }}
-        className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 mb-8"
+        className="grid gap-3 sm:gap-6 grid-cols-2 lg:grid-cols-4 mb-6 sm:mb-8"
       >
         <Card>
-          <CardContent className="p-6">
+          <CardContent className="p-3 sm:p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-muted-foreground mb-1">
+                <p className="text-xs sm:text-sm font-medium text-muted-foreground mb-1">
                   Active Jobs
                 </p>
-                <p className="text-3xl font-bold">{activeJobs}</p>
+                <p className="text-2xl sm:text-3xl font-bold">{activeJobs}</p>
               </div>
-              <div className="h-12 w-12 rounded-lg bg-green-100 flex items-center justify-center">
-                <Briefcase className="h-6 w-6 text-green-600" />
+              <div className="h-10 w-10 sm:h-12 sm:w-12 rounded-lg bg-green-100 flex items-center justify-center">
+                <Briefcase className="h-5 w-5 sm:h-6 sm:w-6 text-green-600" />
               </div>
             </div>
           </CardContent>
         </Card>
 
         <Card>
-          <CardContent className="p-6">
+          <CardContent className="p-3 sm:p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-muted-foreground mb-1">
-                  Total Applications
+                <p className="text-xs sm:text-sm font-medium text-muted-foreground mb-1">
+                  <span className="hidden sm:inline">Total Applications</span>
+                  <span className="sm:hidden">Applications</span>
                 </p>
-                <p className="text-3xl font-bold">{totalApplications}</p>
+                <p className="text-2xl sm:text-3xl font-bold">{totalApplications}</p>
               </div>
-              <div className="h-12 w-12 rounded-lg bg-blue-100 flex items-center justify-center">
-                <Users className="h-6 w-6 text-blue-600" />
+              <div className="h-10 w-10 sm:h-12 sm:w-12 rounded-lg bg-blue-100 flex items-center justify-center">
+                <Users className="h-5 w-5 sm:h-6 sm:w-6 text-blue-600" />
               </div>
             </div>
           </CardContent>
         </Card>
 
         <Card>
-          <CardContent className="p-6">
+          <CardContent className="p-3 sm:p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-muted-foreground mb-1">
+                <p className="text-xs sm:text-sm font-medium text-muted-foreground mb-1">
                   Selected
                 </p>
-                <p className="text-3xl font-bold">{totalSelected}</p>
+                <p className="text-2xl sm:text-3xl font-bold">{totalSelected}</p>
               </div>
-              <div className="h-12 w-12 rounded-lg bg-orange-100 flex items-center justify-center">
-                <Send className="h-6 w-6 text-orange-600" />
+              <div className="h-10 w-10 sm:h-12 sm:w-12 rounded-lg bg-orange-100 flex items-center justify-center">
+                <Send className="h-5 w-5 sm:h-6 sm:w-6 text-orange-600" />
               </div>
             </div>
           </CardContent>
         </Card>
 
         <Card>
-          <CardContent className="p-6">
+          <CardContent className="p-3 sm:p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-muted-foreground mb-1">
+                <p className="text-xs sm:text-sm font-medium text-muted-foreground mb-1">
                   Accepted
                 </p>
-                <p className="text-3xl font-bold">{totalAccepted}</p>
+                <p className="text-2xl sm:text-3xl font-bold">{totalAccepted}</p>
               </div>
-              <div className="h-12 w-12 rounded-lg bg-purple-100 flex items-center justify-center">
-                <TrendingUp className="h-6 w-6 text-purple-600" />
+              <div className="h-10 w-10 sm:h-12 sm:w-12 rounded-lg bg-purple-100 flex items-center justify-center">
+                <TrendingUp className="h-5 w-5 sm:h-6 sm:w-6 text-purple-600" />
               </div>
             </div>
           </CardContent>
@@ -221,13 +223,13 @@ export default function CompanyJobPostsPage() {
         transition={{ duration: 0.3, delay: 0.2 }}
         className="space-y-4"
       >
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="text-xl font-semibold">All Job Posts</h2>
-          <div className="flex items-center gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <h2 className="text-lg sm:text-xl font-semibold">All Job Posts</h2>
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-4">
             {filteredJobPosts && filteredJobPosts.length > 0 && (
               <>
                 <Select value={sortBy} onValueChange={setSortBy}>
-                  <SelectTrigger className="w-[220px]">
+                  <SelectTrigger className="w-full sm:w-[220px]">
                     <ArrowUpDown className="mr-2 h-4 w-4" />
                     <SelectValue />
                   </SelectTrigger>
@@ -239,7 +241,7 @@ export default function CompanyJobPostsPage() {
                     <SelectItem value="title">Job Title (A-Z)</SelectItem>
                   </SelectContent>
                 </Select>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-xs sm:text-sm text-muted-foreground">
                   Showing {filteredJobPosts.length} of {jobPosts?.length || 0} posts
                 </p>
               </>

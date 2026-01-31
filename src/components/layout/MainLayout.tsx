@@ -13,7 +13,7 @@ export default function MainLayout({
 }) {
   return (
     <main className={cn(className, "min-h-[calc(100dvh-80px)] flex flex-col")}>
-      <PaddedWrapper className={cn("flex items-center justify-center py-20", wrapperClassName)}>
+      <PaddedWrapper className={cn("flex items-center justify-center py-10", wrapperClassName)}>
         {children}
       </PaddedWrapper>
     </main>

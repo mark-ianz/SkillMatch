@@ -19,7 +19,7 @@ export default async function AdminLayout({
     <div className="flex min-h-screen bg-background">
       <AdminSidebar />
       <main className="flex-1 overflow-y-auto">
-        <div className="container mx-auto px-4 py-8">{children}</div>
+        <div className="container mx-auto px-2 sm:px-4 py-4 sm:py-8">{children}</div>
       </main>
     </div>
   );

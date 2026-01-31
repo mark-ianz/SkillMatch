@@ -59,7 +59,7 @@ export default function Step5() {
           optional
         />
       </div>
-      <div className="flex items-center justify-end gap-2">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2">
         <SkipStep />
       </div>
     </StepContainer>

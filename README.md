@@ -2,7 +2,7 @@
 
 **SkillMatch** is a comprehensive web-based platform that connects OJT (On-the-Job Training) seekers with companies and employers. The platform enables students to create detailed profiles, showcase their skills, and apply for internship opportunities, while companies can post positions, manage applications, share updates, and conduct virtual interviews.
 
-> ✅ **Status:** Core functionality complete | 🚧 Mobile responsiveness in progress
+> ✅ **Status:** Core functionality complete | ✅ Mobile responsiveness complete | ✅ Contact Us feature added
 
 ---
 
@@ -40,6 +40,11 @@
   - Company feed posts
   - Post reactions (like, insightful, supportive, etc.)
   - Save companies and posts
+
+- **Contact & Support**
+  - Public contact form with spam protection (honeypot)
+  - Auto-fill for authenticated users
+  - Subject categorization by user type (Guest, Applicant, Company)
 
 ### For Companies (Employers)
 - **Account Management**
@@ -89,6 +94,13 @@
   - Company approval/rejection workflow
   - Rejection reason documentation
   - Account status management
+
+- **Contact Messages Management**
+  - View and manage contact form submissions
+  - Status tracking (Unread, Read, Replied, Resolved, Archived)
+  - Admin notes for internal communication
+  - Unread message count badge
+  - Filter by status and user type
 
 - **System Oversight**
   - Job posting moderation
@@ -275,27 +287,44 @@ SkillMatch/
 - **Input Validation:** Zod schemas for all forms
 - **SQL Injection Prevention:** Parameterized queries
 - **File Upload Security:** Controlled upload paths and validation
+- **Spam Protection:** Honeypot fields on public forms
 
 ---
 
 ## 📊 Database Schema
 
-The application uses 19 interconnected tables:
+The application uses 20 interconnected tables:
 - **User Management:** user, account, admin, qcu_db
 - **Profiles:** applicant_profile, company, onboarding
 - **Job System:** job_posts, applications, status, role
 - **Skills:** skill, soft_skill
 - **Social Features:** company_posts, company_post_reactions, notifications
 - **Saved Items:** saved_companies, saved_jobs, saved_posts
+- **Support:** contact_messages
 
 Full schema available in `docs/skillmatch_aiven.sql`
 
 ---
 
-## 🚧 Remaining Work
+## 🚧 Future Improvements
 
-- **Mobile Responsiveness:** Optimize layouts for mobile devices and tablets
-- **Additional Polish:** Minor UI/UX refinements
+### High Priority
+- **Password Reset:** Allow users to reset forgotten passwords via email verification
+- **Email Verification:** Verify user emails on registration
+- **Search & Filters:** Advanced search on explore pages (keyword, salary, location)
+- **Pagination:** Proper pagination on listings and tables
+
+### Medium Priority
+- **API Rate Limiting:** Protect endpoints from abuse using Upstash Redis
+- **Application Withdrawal:** Let applicants withdraw pending applications
+- **Saved Jobs Enhancements:** Better organization and notifications
+- **Profile Completeness Indicator:** Progress bar for profile completion
+
+### Nice to Have
+- **Dashboard Analytics:** Application success rates, profile views
+- **In-App Messaging:** Two-way communication between applicants and companies
+- **Job Alerts:** Email notifications for matching jobs
+- **Two-Factor Authentication (2FA):** Optional enhanced security
 
 ---
 
@@ -319,4 +348,4 @@ For questions or issues, please contact:
 
 ---
 
-**Last Updated:** December 11, 2025
+**Last Updated:** January 31, 2026

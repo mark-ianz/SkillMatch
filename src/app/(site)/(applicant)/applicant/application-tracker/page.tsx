@@ -66,10 +66,10 @@ export default function ApplicationTrackerPage() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.3 }}
-        className="mb-8"
+        className="mb-6 sm:mb-8"
       >
-        <h1 className="text-3xl font-bold mb-2">Application Tracker</h1>
-        <p className="text-muted-foreground">
+        <h1 className="text-2xl sm:text-3xl font-bold mb-1 sm:mb-2">Application Tracker</h1>
+        <p className="text-sm sm:text-base text-muted-foreground">
           Track the status of all your job applications
         </p>
       </motion.div>

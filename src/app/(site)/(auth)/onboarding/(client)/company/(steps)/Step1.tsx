@@ -183,7 +183,7 @@ export default function Step1() {
         onClick={handleNext}
         variant={"default_employer"}
         type="button"
-        className="ml-auto w-24"
+        className="w-full sm:w-24 sm:ml-auto"
       >
         Next
       </Button>
