@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Sansation } from "next/font/google";
+import { Geist, Geist_Mono, Sansation, Inter_Tight, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 import QueryClientProviderWrapper from "@/components/providers/QueryClientProviderWrapper";
@@ -7,6 +7,7 @@ import SessionProviderWrapper from "@/components/providers/SessionProviderWrappe
 import OnboardingReminder from "@/components/global/OnboardingReminder";
 import PendingApprovalReminder from "@/components/global/PendingApprovalReminder";
 import RejectedAccountReminder from "@/components/global/RejectedAccountReminder";
+import ThemeProviderWrapper from "@/components/providers/ThemeProviderWrapper";
 
 const geistSans = Geist({
   variable: "--font-geist",
@@ -33,13 +34,27 @@ const sansation = Sansation({
   display: "swap",
 });
 
+const interTight = Inter_Tight({
+  variable: "--font-inter-tight",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
+  subsets: ["latin"],
+  weight: "400",
+  style: ["italic"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: {
-    default: "SkillMatch - Connect QCU Students with Top Companies",
+    default: "SkillMatch — OJT matching for QCU students",
     template: "%s | SkillMatch",
   },
   description:
-    "SkillMatch connects Quezon City University students with top companies for internships and OJT opportunities. Find your perfect career match today.",
+    "SkillMatch is the OJT and internship board for Quezon City University students. See how each opening fits your course and skills, apply, and track every stage.",
   keywords: [
     "QCU",
     "Quezon City University",
@@ -68,9 +83,9 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     siteName: "SkillMatch",
-    title: "SkillMatch - Connect QCU Students with Top Companies",
+    title: "SkillMatch — OJT matching for QCU students",
     description:
-      "Connect with top companies partnered with Quezon City University. Find internships and OJT opportunities that match your skills.",
+      "OJT and internship openings for Quezon City University students, scored against your course and skills.",
     images: [
       {
         url: "/logo/SkillMatch.png",
@@ -82,9 +97,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "SkillMatch - QCU Student Job Platform",
+    title: "SkillMatch — OJT matching for QCU students",
     description:
-      "Find your perfect internship or OJT opportunity at QCU partner companies.",
+      "OJT and internship openings for Quezon City University students, scored against your course and skills.",
     images: ["/logo/SkillMatch.png"],
   },
   robots: {
@@ -105,10 +120,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${sansation.variable} antialiased overflow-y-scroll`}
+        className={`${geistSans.variable} ${geistMono.variable} ${sansation.variable} ${interTight.variable} ${instrumentSerif.variable} antialiased overflow-y-scroll`}
       >
+        <ThemeProviderWrapper>
         <SessionProviderWrapper>
           <QueryClientProviderWrapper>
             {children}
@@ -118,6 +134,7 @@ export default function RootLayout({
           </QueryClientProviderWrapper>
         </SessionProviderWrapper>
         <Toaster />
+        </ThemeProviderWrapper>
       </body>
     </html>
   );

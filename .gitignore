@@ -35,3 +35,6 @@ yarn-error.log*
 
 # Uploaded resumes (local storage)
 public/uploads
+
+# Playwright MCP artifacts
+.playwright-mcp

@@ -109,15 +109,17 @@ export default function HeaderActions() {
   if (!role_id) {
     return (
       <div className="flex gap-2">
-        <Button asChild variant="outline" size="sm" className="text-xs sm:text-sm px-2 sm:px-4">
-          <Link href={`/signin?type=${userType}`}>Sign In</Link>
+        <Button asChild variant="ghost" size="sm" className="px-3 text-sm">
+          <Link href={`/signin?type=${userType}`}>Sign in</Link>
         </Button>
         <Button
           asChild
           size="sm"
-          className={cn("bg-skillmatch-primary-green text-skillmatch-light hover:bg-skillmatch-primary-green/90 text-xs sm:text-sm px-2 sm:px-4", userType === "company" && "bg-skillmatch-primary-blue hover:bg-skillmatch-primary-blue/90")}
+          className={cn("bg-primary px-4 text-sm text-primary-foreground transition-colors hover:bg-brand hover:text-brand-foreground")}
         >
-          <Link href={`/signup?type=${userType}`}>Get Started</Link>
+          <Link href={`/signup?type=${userType}`}>
+            {userType === "company" ? "Register company" : "Create account"}
+          </Link>
         </Button>
       </div>
     );

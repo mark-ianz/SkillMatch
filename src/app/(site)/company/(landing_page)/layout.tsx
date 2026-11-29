@@ -1,23 +1,13 @@
+import { ReactNode } from "react";
 import Footer from "@/components/global/Footer";
 import UniversalHeader from "@/components/global/header/UniversalHeader";
-import MainLayout from "@/components/layout/MainLayout";
-import React from "react";
 
-export default function LayoutCompany({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function LayoutCompany({ children }: { children: ReactNode }) {
   return (
-    <>
-      <UniversalHeader role="Company"/>
-      <MainLayout
-        className="items-center"
-        wrapperClassName="items-center flex-col w-full p-0"
-      >
-        {children}
-      </MainLayout>
+    <div className="ledger min-h-dvh">
+      <UniversalHeader role="Company" />
+      <main id="top" className="w-full">{children}</main>
       <Footer />
-    </>
+    </div>
   );
 }

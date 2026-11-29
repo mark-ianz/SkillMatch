@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Menu, Home, Search, Briefcase, Building2, FileText, Bell, Info, Users, Rss, ClipboardList, Settings, Sparkles, Bookmark, LogOut, Clock } from "lucide-react";
+import { Menu, Home, Search, Briefcase, Building2, FileText, Bell, Info, Users, Rss, ClipboardList, Settings, Sparkles, Bookmark, LogOut, Clock, HelpCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -13,6 +13,7 @@ import {
 import Link from "next/link";
 import { useSession, signOut } from "next-auth/react";
 import { usePathname } from "next/navigation";
+import { isLedgerPath } from "@/lib/ledger";
 import { cn, getRoleName } from "@/lib/utils";
 import { useNotifications } from "@/hooks/query/useNotifications";
 import { useHeaderProfile } from "@/hooks/query/useProfile";
@@ -80,12 +81,9 @@ export default function MobileMenu() {
           <span className="sr-only">Toggle menu</span>
         </Button>
       </SheetTrigger>
-      <SheetContent side="right" className="w-[300px] sm:w-[340px] p-0 flex flex-col">
+      <SheetContent side="right" className={cn("w-[300px] sm:w-[340px] p-0 flex flex-col", isLedgerPath(pathname) && "ledger")}>
         {/* Header with Logo */}
-        <div className={cn(
-          "p-4 border-b",
-          isCompany ? "bg-gradient-to-r from-skillmatch-primary-blue/10 to-transparent" : "bg-gradient-to-r from-skillmatch-primary-green/10 to-transparent"
-        )}>
+        <div className="p-4 border-b border-border">
           <SheetHeader className="text-left">
             <div className="flex items-center gap-3">
               <Image src={logo} alt="SkillMatch" width={32} height={32} className="rounded-lg" />
@@ -135,7 +133,10 @@ export default function MobileMenu() {
                     </>
                   )}
                   <NavLink href="/about" icon={Info}>
-                    About Us
+                    About
+                  </NavLink>
+                  <NavLink href="/faqs" icon={HelpCircle}>
+                    FAQs
                   </NavLink>
                   {isCompanyPath && (
                     <NavLink href="/company#benefits" icon={Sparkles}>
@@ -248,19 +249,15 @@ export default function MobileMenu() {
                 <div className="space-y-2">
                   <Button asChild variant="outline" className="w-full">
                     <Link href={`/signin?type=${userType}`} onClick={handleLinkClick}>
-                      Sign In
+                      Sign in
                     </Link>
                   </Button>
                   <Button
                     asChild
-                    className={cn(
-                      "w-full bg-skillmatch-primary-green text-skillmatch-light hover:bg-skillmatch-primary-green/90",
-                      userType === "company" &&
-                        "bg-skillmatch-primary-blue hover:bg-skillmatch-primary-blue/90"
-                    )}
+                    className="w-full bg-primary text-primary-foreground transition-colors hover:bg-brand hover:text-brand-foreground"
                   >
                     <Link href={`/signup?type=${userType}`} onClick={handleLinkClick}>
-                      Get Started
+                      {userType === "company" ? "Register company" : "Create account"}
                     </Link>
                   </Button>
                 </div>
