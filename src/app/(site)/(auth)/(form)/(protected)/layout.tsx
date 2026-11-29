@@ -7,7 +7,6 @@ import signin_general from "@/images/auth/signin_general.jpg";
 import { usePathname, useSearchParams } from "next/navigation";
 /* import { Skeleton } from "@/components/ui/skeleton"; */
 import { motion, AnimatePresence } from "framer-motion";
-import { cn } from "@/lib/utils";
 import { Check, ChevronDown } from "lucide-react";
 
 export default function LayoutContent() {
@@ -21,85 +20,34 @@ export default function LayoutContent() {
   const imageSrc = isSignup ? signup_general : signin_general;
 
   const tagline = isApplicant
-    ? "Step Into the Workplace with Confidence and Purpose"
-    : "Connecting You to the Next Generation of Professionals";
+    ? "Find an OJT that fits your course and skills."
+    : "Meet QCU interns ranked by fit.";
   const description = isApplicant
-    ? "Seize opportunities, gain hands-on experience, and sharpen your skills to grow both personally and professionally."
-    : "Discover talented individuals willing to contribute, collaborate, and grow their skills while contributing to success.";
+    ? "Sign up with the email on your QCU student record."
+    : "For companies partnered with Quezon City University.";
 
   const benefits = isApplicant
     ? [
-        {
-          title: "Verified OJT Opportunities",
-          description: "Access exclusive internships from QCU-verified partner companies.",
-        },
-        {
-          title: "Streamlined Applications",
-          description: "Apply to multiple positions with one click using your profile.",
-        },
-        {
-          title: "Real-time Tracking",
-          description: "Monitor your application status and receive instant updates.",
-        },
-        {
-          title: "Skill Development",
-          description: "Gain hands-on experience that bridges classroom learning with industry practice.",
-        },
-        {
-          title: "Career Growth",
-          description: "Build your professional network and open doors to future opportunities.",
-        },
+        { title: "Match scores", description: "Each post shows how your course and skills line up." },
+        { title: "Filters that matter", description: "Course, location, work arrangement, industry and category." },
+        { title: "Application tracker", description: "See every stage, from Applied to Offer." },
+        { title: "Notifications", description: "Hear when a company updates your application." },
       ]
     : [
-        {
-          title: "Access to QCU Talent Pool",
-          description: "Connect with pre-screened students from diverse programs.",
-        },
-        {
-          title: "Efficient Hiring Process",
-          description: "Streamlined application management and candidate screening.",
-        },
-        {
-          title: "Verified Candidates",
-          description: "All applicants are verified QCU students with validated credentials.",
-        },
-        {
-          title: "Direct Communication",
-          description: "Built-in messaging and scheduling tools for seamless coordination.",
-        },
-        {
-          title: "Cost-effective Solution",
-          description: "Free platform to post opportunities and find qualified interns.",
-        },
+        { title: "Ranked applicants", description: "Course match 40%, required skills 60%." },
+        { title: "Applicant stages", description: "Shortlist, hold, interview and select." },
+        { title: "Google Meet interviews", description: "Generate a Meet link when you schedule online." },
+        { title: "Admin-approved accounts", description: "Upload your documents; an admin reviews them." },
       ];
 
   return (
-    <div className="flex flex-col md:flex-row">
+    <div className="ledger flex flex-col md:flex-row">
       <div
         className="relative hidden md:flex items-start w-1/2 overflow-hidden bg-cover bg-center justify-center pt-20"
         style={{ backgroundImage: `url(${imageSrc.src})` }}
       >
-        {/* subtle dim overlay */}
-        <div className="absolute inset-0 bg-black/60" />
-        {/* gradient overlay from top to middle */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/40 via-50% to-transparent" />
-
-        {/* gradient overlay from bottom to middle */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={`gradient-${isApplicant}`}
-            initial={{ y: "100%", opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: "100%", opacity: 0 }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
-            className={cn(
-              "absolute inset-0 bg-gradient-to-t to-transparent",
-              isApplicant
-                ? "via-20% from-skillmatch-primary-green/30 via-skillmatch-primary-green/20"
-                : "via-10% from-skillmatch-primary-blue/50 via-skillmatch-primary-blue/40"
-            )}
-          />
-        </AnimatePresence>
+        {/* flat ink overlay (no gradients) */}
+        <div className="absolute inset-0 bg-[#141B2D]/80" />
 
         <AnimatePresence mode="wait">
           <motion.div
@@ -107,11 +55,11 @@ export default function LayoutContent() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.4, ease: "easeOut" }}
-            className="relative text-skillmatch-light z-20 max-w-md"
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-20 max-w-md px-8 text-[#F6F2EA]"
           >
-            <p className="text-3xl font-thin">{tagline}</p>
-            <p className="mt-2 text-sm">{description}</p>
+            <p className="text-balance text-4xl font-semibold leading-[1.05] tracking-[-0.03em]">{tagline}</p>
+            <p className="mt-3 text-sm text-[#F6F2EA]/75">{description}</p>
 
             {/* Benefits Accordion */}
             <motion.div
@@ -120,7 +68,8 @@ export default function LayoutContent() {
             >
               <button
                 onClick={() => setIsExpanded(!isExpanded)}
-                className="flex gap-2 cursor-pointer"
+                className="flex cursor-pointer gap-2 rounded-sm transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5502E]"
+                aria-expanded={isExpanded}
               >
                 <span className="text-sm font-medium">
                   See what&apos;s included
@@ -152,13 +101,13 @@ export default function LayoutContent() {
                           className="flex gap-3"
                         >
                           <div className="mt-0.5">
-                            <Check className="w-4 h-4 text-green-400" />
+                            <Check className="w-4 h-4 text-[#E5502E]" />
                           </div>
                           <div className="flex-1">
                             <p className="text-sm font-medium">
                               {benefit.title}
                             </p>
-                            <p className="text-xs text-white/70 mt-0.5">
+                            <p className="text-xs text-[#F6F2EA]/70 mt-0.5">
                               {benefit.description}
                             </p>
                           </div>
@@ -173,7 +122,7 @@ export default function LayoutContent() {
         </AnimatePresence>
       </div>
 
-      <div className="w-full md:w-1/2 min-h-dvh flex flex-col">
+      <div className="w-full md:w-1/2 min-h-dvh flex flex-col bg-background">
         <AuthTabs />
       </div>
     </div>

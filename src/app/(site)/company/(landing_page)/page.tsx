@@ -31,7 +31,7 @@ const steps = [
   },
   {
     title: "Shortlist and interview",
-    body: "Applicants arrive with a match score. Shortlist, hold, schedule an interview, then select.",
+    body: "Rank applicants by match score, then shortlist, hold, schedule an interview and select.",
   },
 ];
 
@@ -71,8 +71,8 @@ export default function CompanyLandingPage() {
                 Interns who <Em>fit</Em> the role, ranked.
               </h1>
               <p className="mt-6 max-w-md text-pretty text-lg leading-relaxed text-muted-foreground">
-                Post an OJT opening. Every applicant is scored on course and
-                skills, so the shortlist starts itself.
+                Post an OJT opening. Every applicant gets a score for course
+                and skill fit, so the shortlist starts itself.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
                 <LedgerButton href="/signup?type=company" arrow>
@@ -147,7 +147,7 @@ export default function CompanyLandingPage() {
             <div className="border-b border-r border-border p-6">
               <dt className="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-muted-foreground">Total</dt>
               <dd className="mt-3 text-5xl font-semibold tracking-[-0.03em] tabular-nums">100</dd>
-              <dd className="mt-2 text-sm text-muted-foreground">Sort your applicant list by it.</dd>
+              <dd className="mt-2 text-sm text-muted-foreground">The Best Matches view ranks applicants by it.</dd>
             </div>
           </dl>
         </Reveal>

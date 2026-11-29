@@ -77,10 +77,10 @@ export function SignupForm({ mode }: SignupFormProps) {
 
         {/* Header Section */}
         <div className="mb-8 text-center flex-shrink-0">
-          <h1 className="text-2xl lg:text-3xl font-semibold text-gray-900 mb-3">
+          <h1 className="text-2xl lg:text-3xl font-semibold text-foreground mb-3">
             {heading}
           </h1>
-          <p className="text-sm lg:text-base text-gray-600 leading-relaxed max-w-md mx-auto">
+          <p className="text-sm lg:text-base text-muted-foreground leading-relaxed max-w-md mx-auto">
             {subtitle}
           </p>
         </div>
@@ -98,7 +98,7 @@ export function SignupForm({ mode }: SignupFormProps) {
             }
             className="w-full h-12 lg:h-14 text-base lg:text-lg font-medium shadow-sm hover:shadow-md transition-all"
           />
-          <p className="text-xs lg:text-sm text-center text-gray-500 px-4">
+          <p className="text-xs lg:text-sm text-center text-muted-foreground px-4">
             {emailHint}
           </p>
         </div>
@@ -111,22 +111,22 @@ export function SignupForm({ mode }: SignupFormProps) {
               return (
                 <div
                   key={index}
-                  className="flex flex-col items-center text-center p-4 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors"
+                  className="flex flex-col items-center text-center p-4 rounded-lg bg-muted/60 hover:bg-accent transition-colors"
                 >
                   <div
                     className={cn(
                       "w-10 h-10 lg:w-12 lg:h-12 rounded-full flex items-center justify-center mb-3",
                       isApplicant
-                        ? "bg-green-100 text-skillmatch-primary-green"
-                        : "bg-blue-100 text-skillmatch-primary-blue"
+                        ? "bg-brand/15 text-brand-strong"
+                        : "bg-brand/15 text-brand-strong"
                     )}
                   >
                     <Icon className="w-5 h-5 lg:w-6 lg:h-6" />
                   </div>
-                  <h3 className="text-sm lg:text-base font-semibold text-gray-900 mb-1.5">
+                  <h3 className="text-sm lg:text-base font-semibold text-foreground mb-1.5">
                     {feature.title}
                   </h3>
-                  <p className="text-xs lg:text-sm text-gray-600 leading-relaxed">
+                  <p className="text-xs lg:text-sm text-muted-foreground leading-relaxed">
                     {feature.description}
                   </p>
                 </div>
@@ -136,15 +136,15 @@ export function SignupForm({ mode }: SignupFormProps) {
         </div>
 
         {/* Sign in link */}
-        <div className="text-sm lg:text-base text-gray-600 text-center mb-6 flex-shrink-0">
+        <div className="text-sm lg:text-base text-muted-foreground text-center mb-6 flex-shrink-0">
           Already have an account?{" "}
           <Link
             href={`/signin?type=${isApplicant ? "applicant" : "company"}`}
             className={cn(
               "font-semibold hover:underline transition-colors",
               isApplicant
-                ? "text-skillmatch-primary-green"
-                : "text-skillmatch-primary-blue"
+                ? "text-brand-strong"
+                : "text-brand-strong"
             )}
           >
             Sign in
@@ -152,18 +152,18 @@ export function SignupForm({ mode }: SignupFormProps) {
         </div>
 
         {/* Legal links */}
-        <p className="text-xs lg:text-sm text-center text-gray-500 leading-relaxed px-4 flex-shrink-0">
+        <p className="text-xs lg:text-sm text-center text-muted-foreground leading-relaxed px-4 flex-shrink-0">
           By signing up, you agree to our{" "}
           <Link
             href="/terms-of-service"
-            className="text-gray-700 hover:underline font-medium"
+            className="text-foreground hover:underline font-medium"
           >
             Terms of Service
           </Link>{" "}
           and{" "}
           <Link
             href="/privacy-policy"
-            className="text-gray-700 hover:underline font-medium"
+            className="text-foreground hover:underline font-medium"
           >
             Privacy Policy
           </Link>

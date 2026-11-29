@@ -33,6 +33,14 @@ export default function MatchDemo() {
   const [inCard, setInCard] = useState<string[]>([]);
   const [touched, setTouched] = useState(false);
   const [runId, setRunId] = useState(0);
+  // Chips remount when they move lists; keep keyboard focus on the moved chip.
+  const chipRefs = useRef(new Map<string, HTMLButtonElement>());
+  const [refocus, setRefocus] = useState<string | null>(null);
+  useEffect(() => {
+    if (!refocus) return;
+    chipRefs.current.get(refocus)?.focus();
+    setRefocus(null);
+  }, [refocus, inCard]);
 
   // Auto-play: slide chips in one by one (instantly with reduced motion).
   useEffect(() => {
@@ -66,6 +74,7 @@ export default function MatchDemo() {
 
   const toggle = (skill: string) => {
     setTouched(true);
+    setRefocus(skill);
     setInCard((prev) =>
       prev.includes(skill) ? prev.filter((s) => s !== skill) : [...prev, skill]
     );
@@ -89,6 +98,10 @@ export default function MatchDemo() {
     return (
       <motion.button
         key={skill}
+        ref={(el: HTMLButtonElement | null) => {
+          if (el) chipRefs.current.set(skill, el);
+          else chipRefs.current.delete(skill);
+        }}
         layoutId={`chip-${skill}`}
         layout="position"
         transition={layoutTransition}

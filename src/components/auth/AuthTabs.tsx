@@ -76,15 +76,15 @@ function TabList({ isApplicant }: { isApplicant: boolean }) {
   return (
     <AnimatedTabsList className="grid w-full grid-cols-2">
       <AnimatedTabsTrigger
-        className={cn("cursor-pointer", isApplicant ? "text-skillmatch-light" : "text-skillmatch-dark")}
-        activeBgColor="bg-skillmatch-primary-green"
+        className={cn("cursor-pointer", isApplicant ? "text-background" : "text-foreground")}
+        activeBgColor="bg-foreground"
         value="applicant"
       >
         Applicant
       </AnimatedTabsTrigger>
       <AnimatedTabsTrigger
-        className={cn("cursor-pointer", !isApplicant ? "text-skillmatch-light" : "text-skillmatch-dark")}
-        activeBgColor="bg-skillmatch-primary-blue"
+        className={cn("cursor-pointer", !isApplicant ? "text-background" : "text-foreground")}
+        activeBgColor="bg-foreground"
         value="company"
       >
         Company
