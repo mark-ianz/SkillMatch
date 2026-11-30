@@ -582,8 +582,13 @@
   text-transform: uppercase;
   letter-spacing: -0.025em;
   line-height: 0.94;
-  font-size: clamp(2rem, 4.5vw, 4.5rem);
+  font-size: clamp(1.5rem, 4.5vw, 4.5rem);
   text-wrap: balance;
+  color: var(--color-ink);
+  background: var(--color-butter);
+  border-radius: var(--radius-panel);
+  padding: 0.7em 0.8em 0.75em;
+  margin-bottom: 0.35em;
 }
 .private-app h2 {
   font-family: var(--font-display);
@@ -597,6 +602,50 @@
   transition-property: transform, background-color, color, border-color;
   transition-duration: var(--dur-press);
   transition-timing-function: var(--ease-out);
+}
+.private-app [data-slot="card"] {
+  border-radius: var(--radius-card);
+  border-color: var(--border);
+  box-shadow: 0 8px 24px rgb(12 12 14 / 5%);
+}
+.private-app [data-slot="card-header"] {
+  margin-inline: 1rem;
+  padding: 0.9rem 1rem;
+  border-radius: 16px;
+  background: var(--color-ink);
+  color: var(--color-bone);
+}
+.private-app [data-slot="card-header"] [data-slot="card-description"] {
+  color: var(--color-bone);
+  opacity: 0.82;
+}
+.private-app [data-slot="card-header"] .text-muted-foreground {
+  color: var(--color-bone);
+  opacity: 0.82;
+}
+.private-app [data-slot="card-title"] {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 80;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+.private-app [data-slot="badge"] {
+  border-radius: var(--radius-pill);
+}
+.private-app :where(table) {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.private-app :where(thead th) {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.private-app [data-slot="skeleton"] {
+  border-radius: var(--radius-card);
 }
 .private-app :where(button, [role="button"], input[type="submit"]):active {
   transform: scale(0.98);
@@ -615,8 +664,18 @@
   }
 }
 
+@media (max-width: 22.5rem) {
+  .private-app h1 {
+    padding-inline: 0.55em;
+  }
+}
+
 /* Reduced motion: no smooth-scroll inertia, no CSS loops. */
 @media (prefers-reduced-motion: reduce) {
+  [data-slot="dialog-overlay"], [data-slot="dialog-content"] {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
   html {
     scroll-behavior: auto;
   }

@@ -55,7 +55,7 @@ export function NotificationCard({
               <div className="flex items-center gap-2 mb-1">
                 <CardTitle className="text-base">{notification.title}</CardTitle>
                 {!notification.is_read && (
-                  <Badge variant="default" className="bg-skillmatch-primary-green text-xs">
+                  <Badge variant="default" className="bg-signal text-ink text-xs">
                     New
                   </Badge>
                 )}

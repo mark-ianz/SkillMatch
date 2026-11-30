@@ -125,12 +125,12 @@ export default function AdminSidebar() {
   return (
     <>
       {/* Desktop Sidebar */}
-      <aside className="hidden md:flex w-64 border-r border-border bg-ink text-bone p-6 flex-col">
+      <aside data-theme="dark" className="hidden md:flex w-64 border-r border-border bg-ink text-bone p-6 flex-col">
         <SidebarContent />
       </aside>
 
       {/* Mobile Header with Menu */}
-      <div className="md:hidden fixed top-0 left-0 right-0 z-50 bg-ink text-bone border-b border-bone/15 px-4 py-3 flex items-center justify-between">
+      <div data-theme="dark" className="md:hidden fixed top-0 left-0 right-0 z-50 bg-ink text-bone border-b border-bone/15 px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <LogoMark className="size-6" />
           <span className="font-semibold tracking-[-0.01em]">Admin</span>
@@ -141,7 +141,7 @@ export default function AdminSidebar() {
               <Menu className="h-5 w-5" />
             </Button>
           </SheetTrigger>
-          <SheetContent side="left" className="w-64 p-6">
+          <SheetContent side="left" data-theme="dark" className="w-64 p-6">
             <SheetTitle className="sr-only">Admin Navigation</SheetTitle>
             <SidebarContent />
           </SheetContent>

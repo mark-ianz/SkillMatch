@@ -52,8 +52,8 @@ export default function RenderSteps({ type }: { type: "applicant" | "employer" }
               <div
                 className={cn(
                   isCurrent || isCompleted || canJump
-                    ? "text-skillmatch-light"
-                    : "text-skillmatch-muted-light"
+                    ? "text-bone"
+                    : "text-bone/65"
                 )}
               >
                 <p className="text-xs">

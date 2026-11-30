@@ -83,7 +83,7 @@ export function ApplicantCard({
         <div className="flex items-start gap-3 sm:gap-4">
           <Avatar className="h-10 w-10 sm:h-12 sm:w-12 shrink-0">
             <AvatarImage src={undefined} alt={applicant.user_name} />
-            <AvatarFallback className="bg-green-600 text-white">
+            <AvatarFallback className="bg-cobalt text-bone">
               {applicant.user_name
                 .split(" ")
                 .map((n) => n[0])
@@ -207,7 +207,7 @@ export function ApplicantCard({
                 {statusInfo?.label || "Unknown Status"}
               </Badge>
               {applicant.application_status_id === 11 && (
-                <Badge className="text-xs bg-green-600 text-white">
+                <Badge className="text-xs bg-signal text-ink">
                   <CheckCircle2 className="mr-1 h-3 w-3" />
                   Offer Accepted
                 </Badge>

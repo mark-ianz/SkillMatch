@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { AnimatedTabsRoot, AnimatedTabsList, AnimatedTabsTrigger } from "@/components/ui/animated-tabs";
 import { useUserSettings } from "@/hooks/query/useUserSettings";
@@ -88,14 +89,17 @@ export default function ApplicantSettingsPage() {
       >
         <div className="relative h-24 w-24 mb-3">
           {settings?.applicant_image_path ? (
-            <img
+            <Image
               src={settings.applicant_image_path}
               alt={fullName}
+              width={96}
+              height={96}
+              unoptimized
               className="h-24 w-24 rounded-full object-cover border-4 border-skillmatch-primary-green"
             />
           ) : (
             <div className="h-24 w-24 rounded-full border-4 border-skillmatch-primary-green bg-skillmatch-primary-green flex items-center justify-center">
-              <span className="text-white text-2xl font-semibold">
+              <span className="text-ink text-2xl font-semibold">
                 {fullName.charAt(0).toUpperCase()}
               </span>
             </div>

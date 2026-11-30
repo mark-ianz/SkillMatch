@@ -42,7 +42,7 @@ export function CompanyPost({ post, isViewing = false }: CompanyPostProps) {
                 src={post.company_image}
                 alt={post.company_name}
               />
-              <AvatarFallback className="bg-primary/10 text-primary font-semibold">
+              <AvatarFallback className="bg-cobalt text-bone font-semibold">
                 {post.company_name.charAt(0).toUpperCase()}
               </AvatarFallback>
             </Avatar>
@@ -65,7 +65,7 @@ export function CompanyPost({ post, isViewing = false }: CompanyPostProps) {
                 )}
               </div>
               <DateDifference
-                className="text-xs text-muted-foreground block"
+                className="text-xs text-bone/80 block"
                 date={post.created_at}
               />
             </div>

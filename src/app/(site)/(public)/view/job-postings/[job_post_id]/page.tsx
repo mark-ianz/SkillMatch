@@ -50,7 +50,7 @@ export default async function JobPostPage({ params }: JobPostPageProps) {
   );
 
   return (
-    <MainLayout className="items-center" wrapperClassName="w-full px-2 sm:px-4">
+    <MainLayout className="items-center private-app" wrapperClassName="w-full px-2 sm:px-4">
       <div className="gap-6 sm:gap-10 flex flex-col items-center container max-w-5xl">
         {/* Main Content */}
         <AnimatedJobContent>

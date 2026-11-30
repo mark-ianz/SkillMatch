@@ -31,7 +31,7 @@ export default async function CompanyProfilePage({
   }
 
   return (
-    <MainLayout className="items-center" wrapperClassName="w-full">
+    <MainLayout className="items-center private-app" wrapperClassName="w-full">
       <AnimatedCompanyContent
         company_profile={company_profile}
         job_posted={job_posted}

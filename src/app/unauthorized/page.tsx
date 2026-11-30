@@ -5,8 +5,8 @@ import LogoSkillMatch from "@/components/global/LogoSkillMatch";
 
 export default function UnauthorizedPage() {
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-background">
-      <div className="max-w-md w-full mx-4">
+    <div className="private-app min-h-screen w-full flex items-center justify-center bg-background">
+      <div className="max-w-md w-[calc(100%-2rem)] mx-4">
         <div className="bg-card rounded-lg shadow-xl p-8 text-center">
           <div className="flex justify-center mb-6">
             <LogoSkillMatch />

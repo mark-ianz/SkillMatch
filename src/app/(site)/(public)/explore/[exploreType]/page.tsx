@@ -7,7 +7,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 
 export default async function ExplorePage() {
   return (
-    <MainLayout className="items-center pb-20" wrapperClassName="p-2 sm:p-4 w-full">
+    <MainLayout className="items-center pb-20 private-app" wrapperClassName="p-2 sm:p-4 w-full">
       <div className="flex flex-col lg:flex-row gap-4 lg:gap-6 mt-2 lg:mt-4 container max-w-7xl">
         {/* Left Sidebar - Hidden on mobile, shown on large screens */}
         <div className="hidden lg:block flex-2 sticky top-24 h-fit">

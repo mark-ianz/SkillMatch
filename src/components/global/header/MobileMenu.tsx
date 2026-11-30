@@ -277,8 +277,8 @@ export default function MobileMenu() {
                       )}>
                         <AvatarImage src={profile?.avatarUrl || ""} alt={profile?.name || "User"} />
                         <AvatarFallback className={cn(
-                          "text-white font-medium",
-                          isCompany ? "bg-skillmatch-primary-blue" : "bg-skillmatch-primary-green"
+                          "font-medium",
+                          isCompany ? "bg-cobalt text-bone" : "bg-signal text-ink"
                         )}>
                           {profile?.name?.charAt(0)?.toUpperCase() || "U"}
                         </AvatarFallback>
@@ -296,8 +296,8 @@ export default function MobileMenu() {
                       )}>
                         <AvatarImage src={profile?.avatarUrl || ""} alt={profile?.name || "User"} />
                         <AvatarFallback className={cn(
-                          "text-white font-medium",
-                          isCompany ? "bg-skillmatch-primary-blue" : "bg-skillmatch-primary-green"
+                          "font-medium",
+                          isCompany ? "bg-cobalt text-bone" : "bg-signal text-ink"
                         )}>
                           {profile?.name?.charAt(0)?.toUpperCase() || "U"}
                         </AvatarFallback>

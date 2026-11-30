@@ -4,7 +4,7 @@ import NavigationMenuUniversal from "./NavigationMenuUniversal";
 import HeaderActions from "./HeaderActions";
 import { Roles } from "@/types/role.types";
 import MobileMenu from "./MobileMenu";
-import ThemeToggle from "@/components/ledger/ThemeToggle";
+import ThemeToggle from "@/components/site/ThemeToggle";
 
 /**
  * Site header (direction A): a fixed ink bar in both themes (a dark token

@@ -8,6 +8,7 @@ import OnboardingReminder from "@/components/global/OnboardingReminder";
 import PendingApprovalReminder from "@/components/global/PendingApprovalReminder";
 import RejectedAccountReminder from "@/components/global/RejectedAccountReminder";
 import ThemeProviderWrapper from "@/components/providers/ThemeProviderWrapper";
+import { MotionConfig } from "framer-motion";
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
@@ -94,7 +95,7 @@ export default function RootLayout({
         <ThemeProviderWrapper>
         <SessionProviderWrapper>
           <QueryClientProviderWrapper>
-            {children}
+            <MotionConfig reducedMotion="user">{children}</MotionConfig>
             <OnboardingReminder />
             <PendingApprovalReminder />
             <RejectedAccountReminder />
