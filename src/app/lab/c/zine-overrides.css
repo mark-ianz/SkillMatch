@@ -1,0 +1,131 @@
+.z-hero h1,
+.z-skill-head h2,
+.z-pin-side h2 {
+  letter-spacing: -0.035em;
+  word-spacing: 0.015em;
+}
+
+.z-job-card {
+  width: 320px;
+}
+
+.zine .z-job-preview,
+.zine .z-note-preview {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 8px 0 0;
+  cursor: default;
+  transform: none;
+}
+
+.zine .z-job-preview:hover,
+.zine .z-note-preview:hover {
+  border-color: transparent;
+  box-shadow: none;
+  transform: none;
+}
+
+.zine .z-job-preview h3,
+.zine .z-note-preview h3 {
+  font-size: 20px;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+
+.zine .z-job-preview > p,
+.zine .z-note-preview > p {
+  margin-bottom: 10px;
+  color: #676273;
+  font-size: 11px;
+}
+
+.zine .z-job-preview [data-slot="badge"],
+.zine .z-note-preview [data-slot="badge"] {
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--cream) !important;
+  color: var(--ink) !important;
+  font: 8px var(--font-geist-mono), monospace;
+  padding: 3px 5px;
+}
+
+.zine .z-job-preview > div:last-child,
+.zine .z-note-preview > div:last-child {
+  gap: 8px;
+  color: #676273;
+}
+
+.z-score-meter {
+  border-top: 1px dashed #928b7c;
+  margin-top: 12px;
+  padding-top: 10px;
+}
+
+.z-scoreboard {
+  padding: 20px 24px 22px;
+}
+
+.z-note-preview {
+  margin-top: 8px;
+  border-bottom: 1px dashed #928b7c !important;
+  padding-bottom: 12px !important;
+}
+
+.z-note-meter {
+  margin-top: 14px;
+}
+
+.z-scoreboard [role="meter"] {
+  border-radius: 0;
+  background: #e0d7c3;
+}
+
+.z-scoreboard [role="meter"] > div:first-child > div {
+  background: var(--blue);
+}
+
+.z-scoreboard [role="meter"] > div:last-child > div {
+  background: var(--pink);
+}
+
+.z-scoreboard [aria-live="polite"] {
+  color: var(--pink);
+  font-size: 44px;
+  letter-spacing: -0.08em;
+}
+
+.z-scoreboard dl,
+.z-score-meter dl {
+  color: #676273;
+  font-size: 8px;
+}
+
+@media (max-width: 760px) {
+  .z-job-card {
+    width: 270px;
+    bottom: 0;
+    padding: 13px 15px;
+  }
+
+  .zine .z-job-preview h3,
+  .zine .z-note-preview h3 {
+    font-size: 17px;
+  }
+
+  .z-scoreboard {
+    padding: 15px 17px 18px;
+  }
+}
+
+@media (max-width: 360px) {
+  .z-job-card {
+    width: 245px;
+  }
+
+  .z-scoreboard {
+    padding: 12px 13px 15px;
+  }
+}
