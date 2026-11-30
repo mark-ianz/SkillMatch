@@ -16,7 +16,9 @@ import styles from "./landing.module.css";
 gsap.registerPlugin(ScrollTrigger);
 
 /* ───────── Timeline layout (timeline seconds; scrubbed, so these are scroll distances) ───────── */
-const FLY_FROM = 2.0; // first block leaves the hero
+const LIFT_END = 1.0; // every block starts moving with the first scroll, a third of the way...
+const LIFT_SHARE = 0.32; // ...of its path by the time the hero has gone
+const FLY_FROM = 0.6; // then they finish their trips one by one into the card (first starts mid-lift)
 const GAP = 0.5; // between block departures
 const FLIGHT = 0.8; // one block's travel
 const COUNT = 0.3; // the score counts over the last part of each flight
@@ -27,6 +29,7 @@ const start = (i: number) => FLY_FROM + i * GAP;
 const land = (i: number) => start(i) + FLIGHT;
 const total = (n: number) => land(n - 1) + HOLD;
 const flightEase = gsap.parseEase("power2.inOut");
+const liftEase = gsap.parseEase("none");
 const countEase = gsap.parseEase("power2.out");
 
 /** Where each block floats in the hero: centre as a fraction of the block field, tilt, size, parallax depth. */
@@ -99,7 +102,7 @@ function MotionMatch({ blocks, compact }: { blocks: ProfileBlock[]; compact: boo
       if (!field || !layer || blockEls.length !== n || slotEls.length !== n) return;
 
       /* Per-block flight: from its hero anchor (dx, dy, tilt, size) to rest in its slot. */
-      const flights = blocks.map(() => ({ dx: 0, dy: 0, rot: 0, scale: 1 }));
+      const flights = blocks.map(() => ({ dx: 0, dy: 0, rot: 0, scale: 1, arcX: 0, arcY: 0 }));
       const setters = blockEls.map((el) => ({
         x: gsap.quickSetter(el, "x", "px"),
         y: gsap.quickSetter(el, "y", "px"),
@@ -131,7 +134,26 @@ function MotionMatch({ blocks, compact }: { blocks: ProfileBlock[]; compact: boo
             size <= half * 2 ? origin + size / 2 : Math.min(origin + size - half, Math.max(origin + half, origin + frac * size));
           const cx = place(f.x, fw, a.x, hw);
           const cy = place(f.y, fh, a.y, hh);
-          flights[i] = { dx: cx - (s.x + w / 2), dy: cy - (s.y + h / 2), rot: a.rot, scale: a.scale };
+          // Curved path: a bow perpendicular to the trip, on the side away from
+          // the headline and score (right on wide screens, where they sit in the
+          // left column; up on phones, where they sit below the card). Capped so
+          // the block stays inside the stage.
+          const dx = cx - (s.x + w / 2);
+          const dy = cy - (s.y + h / 2);
+          const dist = Math.hypot(dx, dy) || 1;
+          let nx = dy / dist;
+          let ny = -dx / dist;
+          if (compact ? ny > 0 : nx < 0) {
+            nx = -nx;
+            ny = -ny;
+          }
+          const room = compact
+            ? (Math.min(cy - hh + pad, s.y) - 8) / Math.max(-ny, 0.05)
+            : (stage.offsetWidth - 8 - Math.max(cx + hw - pad, s.x + w)) / Math.max(nx, 0.05);
+          const bowLen = Math.max(0, Math.min(compact ? 36 : 80, dist * 0.18, room));
+          const arcX = nx * bowLen;
+          const arcY = ny * bowLen;
+          flights[i] = { dx, dy, rot: a.rot, scale: a.scale, arcX, arcY };
         });
         layer.style.visibility = "visible";
       };
@@ -142,11 +164,14 @@ function MotionMatch({ blocks, compact }: { blocks: ProfileBlock[]; compact: boo
         let count = 0;
         let score = 0;
         blocks.forEach((b, i) => {
-          const p = flightEase(clamp01((t - start(i)) / FLIGHT));
+          // one continuous progress: lift (all together, from the first scroll) then the block's own trip
+          const p =
+            LIFT_SHARE * liftEase(clamp01(t / LIFT_END)) + (1 - LIFT_SHARE) * flightEase(clamp01((t - start(i)) / FLIGHT));
+          const bow = Math.sin(Math.PI * p);
           const fl = flights[i];
           const st = setters[i];
-          st.x(fl.dx * (1 - p));
-          st.y(fl.dy * (1 - p));
+          st.x(fl.dx * (1 - p) + fl.arcX * bow);
+          st.y(fl.dy * (1 - p) + fl.arcY * bow);
           st.r(fl.rot * (1 - p));
           st.s(fl.scale + (1 - fl.scale) * p);
           const isIn = t >= land(i);
