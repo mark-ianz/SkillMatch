@@ -4,6 +4,7 @@ import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/ca
 import { Badge } from "@/components/ui/badge";
 import { Bell, Calendar, ClipboardList, PartyPopper } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
+import { useEffect, useState } from "react";
 import type { Notification } from "@/types/notification.types";
 
 const formatTime = (dateString: string) => {
@@ -36,6 +37,12 @@ export function NotificationCard({
   notification: Notification;
   onClick?: (notification: Notification) => void;
 }) {
+  const [relativeTime, setRelativeTime] = useState("Recently");
+
+  useEffect(() => {
+    setRelativeTime(formatTime(notification.created_at));
+  }, [notification.created_at]);
+
   return (
     <Card
       className={`cursor-pointer transition-all hover:shadow-md ${
@@ -64,7 +71,7 @@ export function NotificationCard({
             </div>
           </div>
           <span className="max-w-full text-xs text-muted-foreground sm:whitespace-nowrap">
-            {formatTime(notification.created_at)}
+            {relativeTime}
           </span>
         </div>
       </CardHeader>
