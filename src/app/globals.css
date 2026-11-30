@@ -574,6 +574,47 @@
   letter-spacing: 0.18em;
 }
 
+/* Private workspaces use the same type and card language as the public A pages. */
+.private-app h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-variation-settings: "wdth" 78;
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+  line-height: 0.94;
+  font-size: clamp(2rem, 4.5vw, 4.5rem);
+  text-wrap: balance;
+}
+.private-app h2 {
+  font-family: var(--font-display);
+  font-weight: 750;
+  font-variation-settings: "wdth" 80;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+  line-height: 1;
+}
+.private-app :where(button, [role="button"], a[class*="button"], input[type="submit"]) {
+  transition-property: transform, background-color, color, border-color;
+  transition-duration: var(--dur-press);
+  transition-timing-function: var(--ease-out);
+}
+.private-app :where(button, [role="button"], input[type="submit"]):active {
+  transform: scale(0.98);
+}
+.private-app :where(button, [role="button"], a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .private-app *, .private-app *::before, .private-app *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 /* Reduced motion: no smooth-scroll inertia, no CSS loops. */
 @media (prefers-reduced-motion: reduce) {
   html {

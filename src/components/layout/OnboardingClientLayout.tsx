@@ -34,11 +34,11 @@ export default function OnboardingClientLayout({
   }, [currentStep, type]);
 
   return (
-    <MainLayout className="items-center" wrapperClassName="w-full px-3 sm:px-6">
-      <div className="flex flex-col lg:flex-row container border rounded-md shadow-md min-h-[600px] max-w-7xl">
+    <MainLayout className="items-center private-app" wrapperClassName="w-full px-3 sm:px-6">
+      <div className="flex flex-col lg:flex-row container border border-border rounded-panel shadow-md min-h-[600px] max-w-7xl overflow-hidden">
         <div
           data-theme="dark"
-          className="lg:w-1/3 shrink-0 rounded-t-md lg:rounded-l-md lg:rounded-tr-none bg-background text-foreground border border-border"
+          className="lg:w-1/3 shrink-0 bg-ink text-bone border border-border"
         >
           <div className="flex flex-col gap-4 py-4 px-4 lg:py-10 lg:px-10">
             <div className="flex flex-col gap-4 lg:gap-12">

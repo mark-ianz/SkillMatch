@@ -40,11 +40,11 @@ export default function RenderSteps({ type }: { type: "applicant" | "employer" }
                 className={cn(
                   "border border-skillmatch-muted-light text-skillmatch-muted-light rounded-full w-7 h-7 text-xs flex items-center justify-center font-bold",
                   (isCurrent || isCompleted || canJump) &&
-                    "text-skillmatch-primary-green bg-skillmatch-light border-skillmatch-light"
+                    "text-ink bg-signal border-signal"
                 )}
               >
                 {isCompleted ? (
-                  <Check className="w-5 h-5 text-skillmatch-primary-green" />
+                  <Check className="w-5 h-5 text-ink" />
                 ) : (
                   index + 1
                 )}
