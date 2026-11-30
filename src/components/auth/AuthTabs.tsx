@@ -12,8 +12,7 @@ import { SigninForm } from "@/components/auth/SigninForm";
 import { SignupForm } from "@/components/auth/SignupForm";
 import ErrorAlert from "@/components/common/ErrorAlert";
 import { getAuthError, getAuthStatus, AuthError } from "@/lib/auth-errors";
-import { motion, AnimatePresence } from "framer-motion";
-import { cn } from "@/lib/utils";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 
 export default function AuthTabs() {
   const router = useRouter();
@@ -53,7 +52,7 @@ export default function AuthTabs() {
     <AnimatedTabsRoot
       onValueChange={handleTabChange}
       defaultValue={type}
-      className="w-full h-full"
+      className="mx-auto w-full max-w-2xl rounded-panel border border-border bg-background p-2 shadow-xl md:p-4"
     >
       <TabContentLayout value="applicant" authError={authError}>
         <AnimatedFormContainer>
@@ -72,19 +71,22 @@ export default function AuthTabs() {
   );
 }
 
-function TabList({ isApplicant }: { isApplicant: boolean }) {
+function TabList() {
+  const reduceMotion = useReducedMotion();
   return (
-    <AnimatedTabsList className="grid w-full grid-cols-2">
+    <AnimatedTabsList className="grid h-12 w-full grid-cols-2 rounded-pill bg-muted p-1">
       <AnimatedTabsTrigger
-        className={cn("cursor-pointer", isApplicant ? "text-background" : "text-foreground")}
-        activeBgColor="bg-foreground"
+        className="cursor-pointer rounded-pill text-foreground data-[state=active]:text-bone"
+        activeBgColor="bg-ink"
+        disableMotion={reduceMotion ?? false}
         value="applicant"
       >
         Applicant
       </AnimatedTabsTrigger>
       <AnimatedTabsTrigger
-        className={cn("cursor-pointer", !isApplicant ? "text-background" : "text-foreground")}
-        activeBgColor="bg-foreground"
+        className="cursor-pointer rounded-pill text-foreground data-[state=active]:text-bone"
+        activeBgColor="bg-ink"
+        disableMotion={reduceMotion ?? false}
         value="company"
       >
         Company
@@ -105,9 +107,9 @@ function TabContentLayout({
   return (
     <AnimatedTabsContent
       value={value}
-      className="p-4 space-y-4 flex flex-col h-full"
+      className="flex h-full flex-col space-y-4 p-2 sm:p-4"
     >
-      <TabList isApplicant={value === "applicant"} />
+      <TabList />
       {authError && <ErrorAlert error={authError} />}
 
       {children}
@@ -116,14 +118,15 @@ function TabContentLayout({
 }
 
 function AnimatedFormContainer({ children }: { children: React.ReactNode }) {
+  const reduceMotion = useReducedMotion();
   return (
     <AnimatePresence mode="wait">
       <motion.div
-        initial={{ opacity: 0 }}
+        initial={reduceMotion ? false : { opacity: 0, y: 8 }}
         animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.15 }}
-        className="flex items-center h-full"
+        exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
+        transition={{ duration: reduceMotion ? 0 : 0.22, ease: [0.23, 1, 0.32, 1] }}
+        className="flex min-h-[28rem] items-center py-2 sm:py-4"
       >
         {children}
       </motion.div>

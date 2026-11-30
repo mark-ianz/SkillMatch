@@ -74,7 +74,7 @@ export default function CompanyJobPostsPage() {
       <div className="container max-w-7xl py-8">
         <div className="mb-8">
           <Skeleton className="h-10 w-64 mb-2" />
-          <Skeleton className="h-5 w-96" />
+          <Skeleton className="h-5 w-full max-w-96" />
         </div>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 mb-8">
           {[1, 2, 3, 4].map((i) => (

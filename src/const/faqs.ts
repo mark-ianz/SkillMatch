@@ -1,5 +1,9 @@
 import type { FAQCategory } from "@/components/page_specific/faqs/FAQsClient";
 
+/** Anchor id for a category section on /faqs. */
+export const categoryId = (name: string) =>
+  "faq-" + name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+
 /** FAQ content shared by /faqs and the landing-page teaser. */
 export const faqCategories: FAQCategory[] = [
   {

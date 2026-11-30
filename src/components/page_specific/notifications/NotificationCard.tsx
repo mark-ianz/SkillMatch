@@ -46,13 +46,13 @@ export function NotificationCard({
       onClick={() => onClick?.(notification)}
     >
       <CardHeader className="pb-3">
-        <div className="flex items-start justify-between gap-4">
-          <div className="flex items-start gap-3 flex-1">
+        <div className="flex min-w-0 flex-wrap items-start justify-between gap-x-4 gap-y-2">
+          <div className="flex min-w-0 flex-1 items-start gap-3">
             <div className="mt-1">
               <NotificationIcon type={notification.type} />
             </div>
             <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-2 mb-1">
+              <div className="mb-1 flex min-w-0 flex-wrap items-center gap-2">
                 <CardTitle className="text-base">{notification.title}</CardTitle>
                 {!notification.is_read && (
                   <Badge variant="default" className="bg-signal text-ink text-xs">
@@ -63,7 +63,7 @@ export function NotificationCard({
               <CardDescription className="text-sm">{notification.message}</CardDescription>
             </div>
           </div>
-          <span className="text-xs text-muted-foreground whitespace-nowrap">
+          <span className="max-w-full text-xs text-muted-foreground sm:whitespace-nowrap">
             {formatTime(notification.created_at)}
           </span>
         </div>

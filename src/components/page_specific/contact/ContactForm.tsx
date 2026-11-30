@@ -160,7 +160,7 @@ export function ContactForm() {
   // Show loading skeleton while fetching prefill data
   if (isLoadingPrefill) {
     return (
-      <Card className="rounded-lg border-border bg-card p-5 shadow-none sm:p-8">
+      <Card className="rounded-card border-2 border-foreground bg-card p-5 shadow-none sm:p-8">
         <div className="space-y-6 animate-pulse">
           <div className="grid gap-6 sm:grid-cols-2">
             <div className="space-y-2">
@@ -198,12 +198,12 @@ export function ContactForm() {
 
   if (isSuccess) {
     return (
-      <Card className="rounded-lg border-border bg-card p-8 text-center shadow-none">
+      <Card className="rounded-card border-2 border-foreground bg-card p-8 text-center shadow-none">
         <div className="flex flex-col items-center gap-4">
           <div className="flex h-14 w-14 items-center justify-center rounded-full bg-brand">
             <CheckCircle2 className="h-7 w-7 text-brand-foreground" />
           </div>
-          <h3 className="text-xl font-semibold">
+          <h3 className="type-title">
             Message sent
           </h3>
           <p className="text-muted-foreground max-w-md">
@@ -213,7 +213,7 @@ export function ContactForm() {
           <Button
             variant="outline"
             onClick={() => setIsSuccess(false)}
-            className="mt-4 border-foreground/25 hover:border-foreground hover:bg-accent"
+            className="mt-4 rounded-pill border-2 border-foreground hover:bg-accent"
           >
             Send another message
           </Button>
@@ -223,7 +223,7 @@ export function ContactForm() {
   }
 
   return (
-    <Card className="rounded-lg border-border bg-card p-5 shadow-none sm:p-8">
+    <Card className="rounded-card border-2 border-foreground bg-card p-5 shadow-none sm:p-8">
       <form onSubmit={onSubmit} className="space-y-6">
         {/* Honeypot field - hidden from users, bots will fill it */}
         <div
@@ -362,7 +362,7 @@ export function ContactForm() {
           type="submit"
           size="lg"
           disabled={isSubmitting}
-          className="w-full bg-foreground text-background transition-colors hover:bg-brand hover:text-brand-foreground sm:w-auto"
+          className="w-full rounded-pill bg-signal px-7 font-semibold text-ink transition-transform duration-[var(--dur-press)] ease-out hover:bg-signal active:scale-[0.97] sm:w-auto"
         >
           {isSubmitting ? (
             <>

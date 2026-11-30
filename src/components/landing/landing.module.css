@@ -276,27 +276,32 @@
     --key: 68px;
   }
 }
+/* The tray is a strict grid: one column per key, wide (text) keys span two.
+   Each slot includes the keycap's extrusion, so a landed key fills it exactly. */
 .tray {
-  gap: 16px 10px;
-  padding-bottom: calc(0.625rem + var(--key) * 0.11);
+  --key-gap: 10px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, var(--key));
+  gap: calc(var(--key) * 0.12 + 10px) var(--key-gap);
+  grid-auto-flow: row dense;
+  justify-content: start;
+  padding: 14px 12px 12px;
 }
 .slot {
   position: relative;
   width: var(--key);
-  height: var(--key);
+  height: calc(var(--key) * 1.11);
   border-radius: calc(var(--key) * 0.24);
   outline: 2px dashed rgba(12, 12, 14, 0.4);
-  outline-offset: 3px;
-  transition: outline-color var(--dur-ui) ease;
+  outline-offset: -2px;
 }
 .slotWide {
-  width: calc(var(--key) * 1.92);
+  grid-column: span 2;
+  width: auto;
 }
-.slot[data-state="hit"] {
-  outline: 2px solid #0c0c0e;
-}
+.slot[data-state="hit"],
 .slot[data-state="miss"] {
-  outline-color: rgba(12, 12, 14, 0.25);
+  outline-color: transparent;
 }
 
 /* Idle float in the hero only; stops the moment the scene starts moving. */
@@ -313,10 +318,6 @@
   }
 }
 
-/* A block the post doesn't ask for: greyed, not faded, so its label stays AA. */
-.miss {
-  filter: grayscale(1);
-}
 
 /* Onboarding rail on the ink panel: its step chip pairs the accent with a
    light chip; use the light-scope accent there (5.6:1 on the chip). */

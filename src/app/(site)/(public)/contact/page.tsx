@@ -1,82 +1,79 @@
 import type { Metadata } from "next";
-import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { ContactForm } from "@/components/page_specific/contact/ContactForm";
-import { Em, Eyebrow, LedgerContainer } from "@/components/ledger/LedgerSection";
+import Section from "@/components/site/Section";
+import PillLink from "@/components/site/PillLink";
 
 export const metadata: Metadata = {
   title: "Contact",
   description:
     "Send a message to the SkillMatch team about student accounts, company registration or anything else on the QCU OJT board.",
+  alternates: { canonical: "/contact" },
   openGraph: {
     title: "Contact SkillMatch",
-    description:
-      "Questions about SkillMatch accounts, company registration or applications? Send the team a message.",
+    description: "Questions about SkillMatch accounts, company registration or applications? Send the team a message.",
+    url: "/contact",
   },
 };
 
-const linkClass =
-  "rounded-sm font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+const textLink =
+  "rounded-sm font-semibold underline decoration-current/40 underline-offset-4 transition-[text-decoration-color] duration-200 hover:decoration-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current";
 
 export default function ContactPage() {
   return (
-    <main id="top" className="pb-20 md:pb-28">
-      <section className="pb-10 pt-14 md:pb-14 md:pt-24">
-        <LedgerContainer>
-          <Eyebrow>Contact</Eyebrow>
-          <h1 className="mt-5 max-w-3xl text-balance text-[2.5rem] font-semibold leading-[1.03] tracking-[-0.035em] sm:text-6xl">
-            Write to <Em>us</Em>.
-          </h1>
-          <p className="mt-6 max-w-lg text-pretty text-lg leading-relaxed text-muted-foreground">
-            Messages go to the SkillMatch admin inbox. Signed in? We fill in
-            your details for you.
-          </p>
-        </LedgerContainer>
-      </section>
+    <main id="top">
+      <Section tone="signal" className="pb-[7vh] pt-[10vh]">
+        <p className="type-eyebrow">Contact</p>
+        <h1 className="type-display mt-6">
+          <span className="block">WRITE</span>
+          <span className="block">TO US.</span>
+        </h1>
+        <p className="mt-8 max-w-md text-lg leading-snug">
+          Messages go to the SkillMatch admin inbox. Signed in? Your details are filled in for you.
+        </p>
+      </Section>
 
-      <LedgerContainer>
-        <div className="grid gap-12 border-t border-rule pt-8 lg:grid-cols-12 lg:gap-10">
-          <div className="min-w-0 lg:col-span-8">
+      <Section tone="page" className="py-[8vh]">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:gap-12">
+          <div className="min-w-0">
             <ContactForm />
           </div>
 
-          <aside className="space-y-8 text-sm lg:col-span-4">
-            <div>
-              <Eyebrow>Email</Eyebrow>
-              <a href="mailto:skillmatch.qcu@gmail.com" className={`${linkClass} mt-2 inline-block break-all text-base`}>
+          <aside className="grid content-start gap-4">
+            <div data-theme="dark" className="rounded-card bg-ink p-6 text-bone">
+              <p className="type-eyebrow text-bone/75">Email</p>
+              <a href="mailto:skillmatch.qcu@gmail.com" className={`${textLink} mt-3 inline-block break-all text-lg`}>
                 skillmatch.qcu@gmail.com
               </a>
             </div>
-            <div>
-              <Eyebrow>University</Eyebrow>
-              <p className="mt-2 leading-relaxed text-muted-foreground">
+            <div className="rounded-card border-2 border-foreground p-6">
+              <p className="type-eyebrow text-muted-foreground">University</p>
+              <p className="mt-3 leading-snug">
                 Quezon City University
                 <br />
                 673 Quirino Highway, San Bartolome, Novaliches, Quezon City
               </p>
-              <a
-                href="https://qcu.edu.ph/contact-us/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`${linkClass} mt-2 inline-flex items-center gap-1`}
-              >
-                QCU contact directory
-                <ArrowUpRight className="size-3.5" aria-hidden />
+              <a href="https://qcu.edu.ph/contact-us/" target="_blank" rel="noopener noreferrer" className={`${textLink} mt-3 inline-flex items-center gap-1`}>
+                QCU contact directory <ArrowUpRight className="size-4" aria-hidden />
               </a>
             </div>
-            <div className="border-t border-border pt-6">
-              <Eyebrow>Before you write</Eyebrow>
-              <p className="mt-2 leading-relaxed text-muted-foreground">
-                Most account and application questions are in the{" "}
-                <Link href="/faqs" className={linkClass}>
-                  FAQs
-                </Link>
-                .
-              </p>
+            <div data-theme="light" className="rounded-card bg-butter p-6 text-ink">
+              <p className="type-title">Before you write</p>
+              <p className="mt-2 leading-snug">Most account and application questions are already answered.</p>
+              <PillLink href="/faqs" variant="ink" className="mt-4" arrow>
+                Read the FAQs
+              </PillLink>
             </div>
+            <p className="px-1 text-sm text-muted-foreground">
+              Hiring interns?{" "}
+              <Link href="/company" className={textLink}>
+                SkillMatch for companies
+              </Link>
+            </p>
           </aside>
         </div>
-      </LedgerContainer>
+      </Section>
     </main>
   );
 }

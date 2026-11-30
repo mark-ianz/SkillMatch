@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import LogoMark from "./brand/LogoMark";
+import ThemeToggle from "@/components/site/ThemeToggle";
 
 export const FOOTER_COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
   {
@@ -86,8 +87,11 @@ export default function Footer() {
           SKILLMATCH
         </p>
       </div>
-      <div className="mx-auto flex max-w-[1400px] flex-wrap justify-between gap-2 px-4 py-6 text-xs text-bone/70 sm:px-8">
-        <p>© {year} SkillMatch</p>
+      <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-2 px-4 py-6 text-xs text-bone/70 sm:px-8">
+        <div className="flex items-center gap-3">
+          <p>Â© {year} SkillMatch</p>
+          <ThemeToggle className="size-8 border-bone/30" />
+        </div>
         <p>A student project for Quezon City University.</p>
       </div>
     </footer>

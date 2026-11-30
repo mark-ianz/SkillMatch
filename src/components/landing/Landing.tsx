@@ -6,7 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ApplicationCard } from "@/components/page_specific/application-tracker/ApplicationCard";
 import { statusConfig } from "@/components/page_specific/application-tracker/applicationStatusConfig";
 import { NotificationCard } from "@/components/page_specific/notifications/NotificationCard";
-import { DEMO_APPLICATIONS, DEMO_NOTIFICATIONS } from "@/components/ledger/demo-fixtures";
+import { DEMO_APPLICATIONS, DEMO_NOTIFICATIONS } from "@/components/site/demo/demo-fixtures";
 import { cn } from "@/lib/utils";
 import { useSmoothScroll } from "@/components/site/useSmoothScroll";
 import ClientOnly from "@/components/site/ClientOnly";
@@ -30,12 +30,12 @@ const STAGE_COPY: Record<number, string> = {
 };
 
 const STAGE_TONES = [
-  "bg-[#0C0C0E] text-[#EFEBE3]",
-  "bg-[#3D3BFF] text-[#EFEBE3]",
-  "bg-[#D9D3C7] text-[#0C0C0E]",
-  "bg-[#FF4F1A] text-[#0C0C0E]",
-  "bg-[#0C0C0E] text-[#EFEBE3]",
-  "bg-[#FFD23F] text-[#0C0C0E]",
+  "bg-ink text-bone",
+  "bg-cobalt text-bone",
+  "bg-[#D9D3C7] text-ink",
+  "bg-signal text-ink",
+  "bg-ink text-bone",
+  "bg-butter text-ink",
 ];
 
 export default function Landing() {
@@ -141,7 +141,7 @@ export default function Landing() {
   }, []);
 
   return (
-    <div ref={root} className={cn(styles.root, "relative text-[#EFEBE3]")}>
+    <div ref={root} className={cn(styles.root, "relative text-bone")}>
       <div aria-hidden className={styles.grain} />
 
       <MatchStage />
@@ -149,7 +149,7 @@ export default function Landing() {
       <StartSection />
 
       {/* ───────── AFTER YOU APPLY (stacking cards) ───────── */}
-      <section id="after" data-lower data-bg={BONE} className="relative overflow-x-clip pb-[16vh] pt-[14vh] text-[#0C0C0E]" style={{ backgroundColor: BONE }}>
+      <section id="after" data-lower data-bg={BONE} className="relative overflow-x-clip pb-[16vh] pt-[14vh] text-ink" style={{ backgroundColor: BONE }}>
         <h2 className={cn(styles.displayMd, "px-4 sm:px-8")}>
           AFTER YOU APPLY →
         </h2>

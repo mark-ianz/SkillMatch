@@ -57,19 +57,19 @@ export default function NotificationsPage() {
             >
               <Card>
                 <CardHeader className="pb-3">
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="flex items-start gap-3 flex-1">
+                  <div className="flex min-w-0 flex-wrap items-start justify-between gap-x-4 gap-y-2">
+                    <div className="flex min-w-0 flex-1 items-start gap-3">
                       <Skeleton className="h-6 w-6 mt-1 rounded-md" />
                       <div className="flex-1 min-w-0 space-y-2">
-                        <div className="flex items-center gap-2">
-                          <Skeleton className="h-5 w-48" />
+                        <div className="flex min-w-0 flex-wrap items-center gap-2">
+                          <Skeleton className="h-5 w-48 max-w-full" />
                           <Skeleton className="h-5 w-12" />
                         </div>
                         <Skeleton className="h-4 w-full" />
                         <Skeleton className="h-4 w-3/4" />
                       </div>
                     </div>
-                    <Skeleton className="h-4 w-20" />
+                    <Skeleton className="h-4 w-20 shrink-0" />
                   </div>
                 </CardHeader>
               </Card>

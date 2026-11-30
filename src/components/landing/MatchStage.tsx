@@ -4,7 +4,7 @@ import { forwardRef, useLayoutEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Check, Minus } from "lucide-react";
 import { JobPostPreview } from "@/components/page_specific/explore/job-postings/JobPostPreview";
 import SkillBlock from "@/components/site/SkillBlock";
 import ClientOnly from "@/components/site/ClientOnly";
@@ -16,7 +16,9 @@ import styles from "./landing.module.css";
 gsap.registerPlugin(ScrollTrigger);
 
 /* ───────── Timeline layout (timeline seconds; scrubbed, so these are scroll distances) ───────── */
-const FLY_FROM = 2.0; // first block leaves the hero
+const LIFT_END = 1.0; // every block starts moving with the first scroll, a third of the way...
+const LIFT_SHARE = 0.32; // ...of its path by the time the hero has gone
+const FLY_FROM = 0.6; // then they finish their trips one by one into the card (first starts mid-lift)
 const GAP = 0.5; // between block departures
 const FLIGHT = 0.8; // one block's travel
 const COUNT = 0.3; // the score counts over the last part of each flight
@@ -27,6 +29,7 @@ const start = (i: number) => FLY_FROM + i * GAP;
 const land = (i: number) => start(i) + FLIGHT;
 const total = (n: number) => land(n - 1) + HOLD;
 const flightEase = gsap.parseEase("power2.inOut");
+const liftEase = gsap.parseEase("none");
 const countEase = gsap.parseEase("power2.out");
 
 /** Where each block floats in the hero: centre as a fraction of the block field, tilt, size, parallax depth. */
@@ -99,7 +102,7 @@ function MotionMatch({ blocks, compact }: { blocks: ProfileBlock[]; compact: boo
       if (!field || !layer || blockEls.length !== n || slotEls.length !== n) return;
 
       /* Per-block flight: from its hero anchor (dx, dy, tilt, size) to rest in its slot. */
-      const flights = blocks.map(() => ({ dx: 0, dy: 0, rot: 0, scale: 1 }));
+      const flights = blocks.map(() => ({ dx: 0, dy: 0, rot: 0, scale: 1, arcX: 0, arcY: 0 }));
       const setters = blockEls.map((el) => ({
         x: gsap.quickSetter(el, "x", "px"),
         y: gsap.quickSetter(el, "y", "px"),
@@ -107,7 +110,16 @@ function MotionMatch({ blocks, compact }: { blocks: ProfileBlock[]; compact: boo
         s: gsap.quickSetter(el, "scale"),
       }));
 
+      // Layout signature: first/last slot and the field. If the card re-centres or
+      // the tray reflows (client-only content, fonts) without a resize, re-measure.
+      const signature = () => {
+        const a = offsetIn(slotEls[0], stage);
+        const z = offsetIn(slotEls[n - 1], stage);
+        return `${a.x},${a.y},${z.x},${z.y},${field.offsetWidth},${field.offsetHeight},${stage.offsetWidth}`;
+      };
+      let measuredSig = "";
       const measure = () => {
+        measuredSig = signature();
         const f = offsetIn(field, stage);
         const fw = field.offsetWidth;
         const fh = field.offsetHeight;
@@ -131,7 +143,26 @@ function MotionMatch({ blocks, compact }: { blocks: ProfileBlock[]; compact: boo
             size <= half * 2 ? origin + size / 2 : Math.min(origin + size - half, Math.max(origin + half, origin + frac * size));
           const cx = place(f.x, fw, a.x, hw);
           const cy = place(f.y, fh, a.y, hh);
-          flights[i] = { dx: cx - (s.x + w / 2), dy: cy - (s.y + h / 2), rot: a.rot, scale: a.scale };
+          // Curved path: a bow perpendicular to the trip, on the side away from
+          // the headline and score (right on wide screens, where they sit in the
+          // left column; up on phones, where they sit below the card). Capped so
+          // the block stays inside the stage.
+          const dx = cx - (s.x + w / 2);
+          const dy = cy - (s.y + h / 2);
+          const dist = Math.hypot(dx, dy) || 1;
+          let nx = dy / dist;
+          let ny = -dx / dist;
+          if (compact ? ny > 0 : nx < 0) {
+            nx = -nx;
+            ny = -ny;
+          }
+          const room = compact
+            ? (Math.min(cy - hh + pad, s.y) - 8) / Math.max(-ny, 0.05)
+            : (stage.offsetWidth - 8 - Math.max(cx + hw - pad, s.x + w)) / Math.max(nx, 0.05);
+          const bowLen = Math.max(0, Math.min(compact ? 36 : 80, dist * 0.18, room));
+          const arcX = nx * bowLen;
+          const arcY = ny * bowLen;
+          flights[i] = { dx, dy, rot: a.rot, scale: a.scale, arcX, arcY };
         });
         layer.style.visibility = "visible";
       };
@@ -139,18 +170,23 @@ function MotionMatch({ blocks, compact }: { blocks: ProfileBlock[]; compact: boo
 
       let lastLanded = -1;
       const render = (t: number) => {
+        if (signature() !== measuredSig) measure();
         let count = 0;
         let score = 0;
         blocks.forEach((b, i) => {
-          const p = flightEase(clamp01((t - start(i)) / FLIGHT));
+          // one continuous progress: lift (all together, from the first scroll) then the block's own trip
+          const p =
+            LIFT_SHARE * liftEase(clamp01(t / LIFT_END)) + (1 - LIFT_SHARE) * flightEase(clamp01((t - start(i)) / FLIGHT));
+          const bow = Math.sin(Math.PI * p);
           const fl = flights[i];
           const st = setters[i];
-          st.x(fl.dx * (1 - p));
-          st.y(fl.dy * (1 - p));
+          st.x(fl.dx * (1 - p) + fl.arcX * bow);
+          st.y(fl.dy * (1 - p) + fl.arcY * bow);
           st.r(fl.rot * (1 - p));
           st.s(fl.scale + (1 - fl.scale) * p);
           const isIn = t >= land(i);
-          blockEls[i].classList.toggle(styles.miss, isIn && !b.counts);
+          const state = isIn ? (b.counts ? "hit" : "miss") : "";
+          if (blockEls[i].dataset.state !== state) blockEls[i].dataset.state = state;
           if (isIn) count = i + 1;
           // score: settled value of every landed block, counting toward the next as it arrives
           const prev = i === 0 ? 0 : scores[i - 1];
@@ -239,10 +275,13 @@ function MotionMatch({ blocks, compact }: { blocks: ProfileBlock[]; compact: boo
       // Late fonts and the client-only card change layout after the first measure.
       let raf = 0;
       const ro = new ResizeObserver(() => {
+        // re-seat the blocks now (cheap), then let ScrollTrigger re-measure the pin
+        measure();
+        render(tl.time());
         cancelAnimationFrame(raf);
         raf = requestAnimationFrame(() => ScrollTrigger.refresh());
       });
-      stage.querySelectorAll<HTMLElement>("[data-field], [data-tray], [data-head]").forEach((el) => ro.observe(el));
+      stage.querySelectorAll<HTMLElement>("[data-field], [data-tray], [data-head], [data-card]").forEach((el) => ro.observe(el));
       document.fonts?.ready.then(() => ScrollTrigger.refresh());
 
       return () => {
@@ -403,11 +442,24 @@ function ProfileCard({
     <div className="rounded-card border-2 border-ink bg-bone p-2.5 sm:p-3">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-1 pb-2">
         <p className="type-eyebrow font-semibold">Your profile</p>
-        <p className={cn("text-xs", blocks.every((b) => b.counts) && "hidden")}>
-          <span className="font-semibold">Colour</span> counts · <span className="font-semibold">Grey</span> isn&apos;t on this post
+        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+          <span className="inline-flex items-center gap-1">
+            <span aria-hidden className="grid size-4 place-items-center rounded-full border-2 border-ink bg-signal">
+              <Check className="size-2.5" strokeWidth={4} />
+            </span>
+            On this post
+          </span>
+          {blocks.some((b) => !b.counts) && (
+            <span className="inline-flex items-center gap-1">
+              <span aria-hidden className="grid size-4 place-items-center rounded-full border-2 border-ink bg-bone">
+                <Minus className="size-2.5" strokeWidth={4} />
+              </span>
+              Not required
+            </span>
+          )}
         </p>
       </div>
-      <ol data-tray className={cn(styles.tray, "flex flex-wrap rounded-xl bg-[#E3DDD1] p-2.5")} aria-label="Profile on this application">
+      <ol data-tray className={cn(styles.tray, "rounded-xl bg-[#E3DDD1]")} aria-label="Profile on this application">
         {blocks.map((b, i) => (
           <li
             key={b.id}
@@ -419,11 +471,11 @@ function ProfileCard({
               {b.label}
               {i < landed ? (b.counts ? ", counts" : ", not on this post") : ""}
             </span>
-            {inSlots && <SkillBlock block={b} className={cn(!b.counts && styles.miss)} />}
+            {inSlots && <SkillBlock block={b} />}
           </li>
         ))}
       </ol>
-      <div data-theme="light" inert className="mt-2.5 [&_[class*=gap-1]]:flex-wrap">
+      <div data-theme="light" inert className="mt-2.5 [&_[class*=gap-1]]:flex-wrap [&>div]:min-h-[12.75rem] sm:[&>div]:min-h-0">
         <ClientOnly fallback={<div className="h-[9.5rem] rounded-lg bg-background" />}>
           <JobPostPreview job={job} isSelected={isSelected} className="hover:scale-100" />
         </ClientOnly>

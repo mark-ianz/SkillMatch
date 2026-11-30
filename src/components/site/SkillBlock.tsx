@@ -20,10 +20,15 @@ export type SkillBlockDef = {
 };
 
 function BrandSvg({ brand }: { brand: BrandKey }) {
+  const mark = BRAND_MARKS[brand];
   return (
-    <svg viewBox="0 0 24 24" className={cn(styles.logo, brand === "mysql" && styles.logoWide)} aria-hidden focusable="false">
-      <path d={BRAND_MARKS[brand].path} fill="currentColor" />
-    </svg>
+    <span className={styles.label}>
+      <svg viewBox={mark.viewBox} className={cn(styles.logo, brand === "mysql" && styles.logoWide)} aria-hidden focusable="false">
+        {mark.parts.map((p) => (
+          <path key={p.d.slice(0, 16)} d={p.d} fill={p.fill} />
+        ))}
+      </svg>
+    </span>
   );
 }
 

@@ -47,7 +47,7 @@ export default function EditJobPostPage() {
         <div className="flex flex-col container max-w-3xl">
           <div className="mb-8">
             <Skeleton className="h-10 w-64 mb-2" />
-            <Skeleton className="h-5 w-96" />
+            <Skeleton className="h-5 w-full max-w-96" />
           </div>
           <Skeleton className="h-96 w-full" />
         </div>

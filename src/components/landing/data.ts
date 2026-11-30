@@ -1,7 +1,7 @@
 import { FileSpreadsheet, MessagesSquare, Users } from "lucide-react";
 import { scoreMatch, type MatchBreakdown } from "@/lib/applicant-matching.utils";
 import { APPLICATION_STATUS_CONFIG } from "@/const/applicationStatusConfig";
-import { STUDENT_DEMO_JOB } from "@/components/ledger/demo-data";
+import { STUDENT_DEMO_JOB } from "@/components/site/demo/demo-data";
 import type { SkillBlockDef } from "@/components/site/SkillBlock";
 import type { JobPost } from "@/types/job_post.types";
 

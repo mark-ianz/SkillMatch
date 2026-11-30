@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
-import LegalDocument, { type LegalSection } from "@/components/ledger/LegalDocument";
+import LegalDocument, { type LegalSection } from "@/components/site/LegalDocument";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
     "What SkillMatch collects from QCU students and partner companies, why, who can see it, and where it is stored.",
+  alternates: { canonical: "/privacy-policy" },
   openGraph: {
+    url: "/privacy-policy",
     title: "SkillMatch Privacy Policy",
     description:
       "The data SkillMatch collects, who sees it, and the services it relies on (Google sign-in, Google Meet, Aiven MySQL, Vercel).",

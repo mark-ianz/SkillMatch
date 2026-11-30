@@ -19,7 +19,7 @@ export default function ApplicationTrackerPage() {
         {/* Header Skeleton */}
         <div className="mb-8">
           <Skeleton className="h-9 w-64 mb-2" />
-          <Skeleton className="h-5 w-96" />
+          <Skeleton className="h-5 w-full max-w-96" />
         </div>
 
         {/* Stats Skeleton */}

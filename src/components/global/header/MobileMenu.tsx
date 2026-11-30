@@ -19,6 +19,7 @@ import { useHeaderProfile } from "@/hooks/query/useProfile";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import LogoSkillMatch from "@/components/global/LogoSkillMatch";
+import ThemeToggle from "@/components/site/ThemeToggle";
 
 export default function MobileMenu() {
   const [open, setOpen] = useState(false);
@@ -142,7 +143,7 @@ export default function MobileMenu() {
                       Benefits
                     </NavLink>
                   )}
-                  <NavLink href={isCompanyPath ? "/company#how-it-works" : "/#how-it-works"} icon={Info}>
+                  <NavLink href={isCompanyPath ? "/company#how-it-works" : "/#match"} icon={Info}>
                     How It Works
                   </NavLink>
                   <NavLink href={isCompanyPath ? "/" : "/company"} icon={Users}>
@@ -246,6 +247,10 @@ export default function MobileMenu() {
             <>
               {!role_id ? (
                 <div className="space-y-2">
+                  <div className="flex items-center justify-between px-1 pb-1 text-sm font-medium">
+                    Theme
+                    <ThemeToggle />
+                  </div>
                   <Button asChild variant="outline" className="w-full">
                     <Link href={`/signin?type=${userType}`} onClick={handleLinkClick}>
                       Sign in

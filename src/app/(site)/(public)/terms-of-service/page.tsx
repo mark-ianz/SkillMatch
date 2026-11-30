@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import LegalDocument, { type LegalSection } from "@/components/ledger/LegalDocument";
+import LegalDocument, { type LegalSection } from "@/components/site/LegalDocument";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
   description:
     "The rules for using SkillMatch, the OJT board for Quezon City University students and QCU-partnered companies.",
+  alternates: { canonical: "/terms-of-service" },
   openGraph: {
+    url: "/terms-of-service",
     title: "SkillMatch Terms of Service",
     description:
       "Who can use SkillMatch, what students and companies agree to, and the limits of the service.",

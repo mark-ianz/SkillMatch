@@ -1,0 +1,195 @@
+.stage {
+  height: calc(100svh - var(--header-h));
+  min-height: 560px;
+  --key: 24px;
+  --socket-key: 28px;
+}
+@media (min-width: 640px) {
+  .stage {
+    --key: 30px;
+    --socket-key: 40px;
+  }
+}
+@media (min-width: 1024px) {
+  .stage {
+    --key: 34px;
+    --socket-key: 46px;
+  }
+}
+.heroStatic {
+  min-height: calc(100svh - var(--header-h));
+}
+.heroStatic,
+.rankedStatic {
+  --key: 30px;
+  --socket-key: 40px;
+}
+
+.heroType,
+.sceneType,
+.score {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.heroType {
+  font-size: clamp(2.6rem, min(14cqw, 11svh), 8.5rem);
+  font-variation-settings: "wdth" 72;
+  line-height: 0.84;
+  letter-spacing: -0.035em;
+}
+.sceneType {
+  font-size: clamp(2rem, min(9vw, 6.5svh), 5.5rem);
+  font-variation-settings: "wdth" 75;
+  line-height: 0.86;
+  letter-spacing: -0.03em;
+}
+
+/* Requirement sockets on the post */
+.sockets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 6px;
+  padding: 10px 10px calc(10px + var(--socket-key) * 0.11);
+}
+.socket {
+  --key: var(--socket-key);
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+.socketLabel {
+  display: none;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+@media (min-width: 640px) {
+  .socketLabel {
+    display: block;
+  }
+}
+
+/* Key faces */
+.keyIcon {
+  width: 52%;
+  height: 52%;
+}
+.keyLabel {
+  display: grid;
+  place-items: center;
+  width: 74%;
+  height: 74%;
+  border-radius: 22%;
+  background: #fff;
+}
+.keyLabel svg {
+  width: 72%;
+  height: 72%;
+}
+.keyText {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: max(10px, calc(var(--key) * 0.3));
+}
+
+/* Applicant rows */
+.row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "avatar who score"
+    "keys keys score";
+  align-items: center;
+  gap: 6px 10px;
+  border-radius: 18px;
+  background: #efebe3;
+  color: #0c0c0e;
+  padding: 10px 14px 12px;
+}
+@media (min-width: 640px) {
+  .row {
+    grid-template-columns: auto minmax(7rem, 0.6fr) minmax(0, 1fr) auto;
+    grid-template-areas: "avatar who keys score";
+    padding: 12px 16px;
+  }
+}
+.avatar {
+  grid-area: avatar;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: #0c0c0e;
+  color: #efebe3;
+  font-size: 12px;
+  font-weight: 700;
+}
+.who {
+  grid-area: who;
+  min-width: 0;
+  line-height: 1.2;
+}
+.rowKeys {
+  --badge-min: 13px;
+  --badge-border: 1.5px;
+  grid-area: keys;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 6px;
+  padding-bottom: calc(var(--key) * 0.11);
+}
+.rowKey {
+  position: relative;
+}
+.score {
+  grid-area: score;
+  min-width: 3.2ch;
+  text-align: right;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-variation-settings: "wdth" 70;
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Phones: one-line name + course, tighter rows, so four rows fit 320x640. */
+.name {
+  font-weight: 600;
+}
+.course {
+  font-size: 0.75rem;
+}
+@media (max-width: 639px) {
+  .row {
+    gap: 4px 8px;
+    padding: 8px 12px 9px;
+    border-radius: 16px;
+  }
+  .avatar {
+    width: 28px;
+    height: 28px;
+    font-size: 11px;
+  }
+  .name,
+  .course {
+    display: inline;
+  }
+  .course::before {
+    content: " · ";
+  }
+  .score {
+    font-size: 1.75rem;
+  }
+}
+@media (max-width: 639px) and (max-height: 720px) {
+  .postTitle {
+    display: none;
+  }
+}
+@media (min-width: 640px) {
+  .name,
+  .course {
+    display: block;
+  }
+}

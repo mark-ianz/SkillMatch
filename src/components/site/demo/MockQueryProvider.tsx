@@ -2,7 +2,7 @@
 
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useState, type ReactNode } from "react";
-import { DEMO_ADMIN_COMPANIES, DEMO_POSTS, DEMO_REACTIONS } from "../demo-fixtures";
+import { DEMO_ADMIN_COMPANIES, DEMO_POSTS, DEMO_REACTIONS } from "./demo-fixtures";
 
 /**
  * Isolated react-query cache pre-filled with example data, so real components

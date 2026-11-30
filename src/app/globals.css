@@ -115,7 +115,8 @@
   --color-skillmatch-muted-dark: var(--muted-foreground);
   --color-skillmatch-secondary-dark: var(--foreground);
 
-  /* Tailwind palette harmonised with the theme: tints mix toward the page
+  /* Tailwind palette harmonised with the theme (yellow/amber deep shades sit
+     closer to the ink, since the hue itself is light): tints mix toward the page
      background, deep shades toward the ink, so status colours work in dark. */
   --color-red-500: var(--hue-red);
   --color-red-50: color-mix(in oklab, var(--hue-red) 8%, var(--background));
@@ -179,9 +180,9 @@
   --color-amber-300: color-mix(in oklab, var(--hue-amber) 38%, var(--background));
   --color-amber-400: color-mix(in oklab, var(--hue-amber) 62%, var(--background));
   --color-amber-600: color-mix(in oklab, var(--hue-amber) 88%, var(--foreground));
-  --color-amber-700: color-mix(in oklab, var(--hue-amber) 74%, var(--foreground));
-  --color-amber-800: color-mix(in oklab, var(--hue-amber) 60%, var(--foreground));
-  --color-amber-900: color-mix(in oklab, var(--hue-amber) 48%, var(--foreground));
+  --color-amber-700: color-mix(in oklab, var(--hue-amber) 58%, var(--foreground));
+  --color-amber-800: color-mix(in oklab, var(--hue-amber) 48%, var(--foreground));
+  --color-amber-900: color-mix(in oklab, var(--hue-amber) 40%, var(--foreground));
   --color-amber-950: color-mix(in oklab, var(--hue-amber) 38%, var(--foreground));
   --color-yellow-500: var(--hue-yellow);
   --color-yellow-50: color-mix(in oklab, var(--hue-yellow) 8%, var(--background));
@@ -190,9 +191,9 @@
   --color-yellow-300: color-mix(in oklab, var(--hue-yellow) 38%, var(--background));
   --color-yellow-400: color-mix(in oklab, var(--hue-yellow) 62%, var(--background));
   --color-yellow-600: color-mix(in oklab, var(--hue-yellow) 88%, var(--foreground));
-  --color-yellow-700: color-mix(in oklab, var(--hue-yellow) 74%, var(--foreground));
-  --color-yellow-800: color-mix(in oklab, var(--hue-yellow) 60%, var(--foreground));
-  --color-yellow-900: color-mix(in oklab, var(--hue-yellow) 48%, var(--foreground));
+  --color-yellow-700: color-mix(in oklab, var(--hue-yellow) 58%, var(--foreground));
+  --color-yellow-800: color-mix(in oklab, var(--hue-yellow) 48%, var(--foreground));
+  --color-yellow-900: color-mix(in oklab, var(--hue-yellow) 40%, var(--foreground));
   --color-yellow-950: color-mix(in oklab, var(--hue-yellow) 38%, var(--foreground));
   --color-lime-500: var(--hue-lime);
   --color-lime-50: color-mix(in oklab, var(--hue-lime) 8%, var(--background));
