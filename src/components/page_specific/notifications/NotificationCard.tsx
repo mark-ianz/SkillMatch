@@ -1,0 +1,73 @@
+"use client";
+
+import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Bell, Calendar, ClipboardList, PartyPopper } from "lucide-react";
+import { formatDistanceToNow } from "date-fns";
+import type { Notification } from "@/types/notification.types";
+
+const formatTime = (dateString: string) => {
+  try {
+    return formatDistanceToNow(new Date(dateString), { addSuffix: true });
+  } catch {
+    return "recently";
+  }
+};
+
+function NotificationIcon({ type }: { type: string }) {
+  const iconClass = "h-6 w-6 text-skillmatch-primary-green";
+  switch (type) {
+    case "application_status_update":
+      return <ClipboardList className={iconClass} />;
+    case "interview_scheduled":
+      return <Calendar className={iconClass} />;
+    case "offer_sent":
+      return <PartyPopper className={iconClass} />;
+    default:
+      return <Bell className={iconClass} />;
+  }
+}
+
+/** One notification row, as shown on the applicant notifications page. */
+export function NotificationCard({
+  notification,
+  onClick,
+}: {
+  notification: Notification;
+  onClick?: (notification: Notification) => void;
+}) {
+  return (
+    <Card
+      className={`cursor-pointer transition-all hover:shadow-md ${
+        !notification.is_read
+          ? "border-l-4 border-l-skillmatch-primary-green bg-green-50/30"
+          : ""
+      }`}
+      onClick={() => onClick?.(notification)}
+    >
+      <CardHeader className="pb-3">
+        <div className="flex items-start justify-between gap-4">
+          <div className="flex items-start gap-3 flex-1">
+            <div className="mt-1">
+              <NotificationIcon type={notification.type} />
+            </div>
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center gap-2 mb-1">
+                <CardTitle className="text-base">{notification.title}</CardTitle>
+                {!notification.is_read && (
+                  <Badge variant="default" className="bg-skillmatch-primary-green text-xs">
+                    New
+                  </Badge>
+                )}
+              </div>
+              <CardDescription className="text-sm">{notification.message}</CardDescription>
+            </div>
+          </div>
+          <span className="text-xs text-muted-foreground whitespace-nowrap">
+            {formatTime(notification.created_at)}
+          </span>
+        </div>
+      </CardHeader>
+    </Card>
+  );
+}

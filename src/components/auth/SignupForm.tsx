@@ -71,7 +71,7 @@ export function SignupForm({ mode }: SignupFormProps) {
         {/* Logo */}
         <div className="mb-8 flex justify-center flex-shrink-0">
           <Link href={isApplicant ? "/" : "/company"}>
-            <LogoSkillMatch className="w-[140px] h-[70px] lg:w-[180px] lg:h-[90px]" />
+            <LogoSkillMatch />
           </Link>
         </div>
 

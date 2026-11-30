@@ -9,16 +9,16 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-skillmatch-primary-green text-primary-foreground hover:bg-skillmatch-primary-green/90",
-        default_employer: "bg-skillmatch-primary-blue text-primary-foreground hover:bg-skillmatch-primary-blue/90",
+        default: "bg-primary text-primary-foreground hover:bg-brand hover:text-brand-foreground",
+        default_employer: "bg-primary text-primary-foreground hover:bg-brand hover:text-brand-foreground",
         destructive:
           "bg-destructive text-white hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60",
         outline:
-          "border bg-background shadow-xs hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50",
+          "border border-foreground/20 bg-transparent hover:border-foreground hover:bg-accent hover:text-accent-foreground dark:border-input dark:hover:bg-input/50",
         secondary:
-          "bg-skillmatch-primary-yellow text-secondary-skillmatch-dark hover:bg-skillmatch-primary-yellow/80",
+          "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost:
-          "hover:bg-skillmatch-muted-dark/10 dark:hover:bg-skillmatch-muted-dark/30",
+          "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {

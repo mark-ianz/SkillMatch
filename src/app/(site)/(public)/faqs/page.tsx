@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { FAQsClient, type FAQCategory } from "@/components/page_specific/faqs/FAQsClient";
 import LedgerButton from "@/components/ledger/LedgerButton";
+import MatchMeter from "@/components/ledger/MatchMeter";
+import StatusLedger from "@/components/ledger/StatusLedger";
+import { scoreMatch } from "@/lib/applicant-matching.utils";
+import { DEMO_APPLICANTS, DEMO_DATA_JOB } from "@/components/ledger/demo-fixtures";
 import { Em, Eyebrow, LedgerContainer } from "@/components/ledger/LedgerSection";
 
 export const metadata: Metadata = {
@@ -13,6 +17,9 @@ export const metadata: Metadata = {
       "How sign-up, match scores, applications and company approval work on SkillMatch.",
   },
 };
+
+const exampleApplicant = DEMO_APPLICANTS.find((a) => a.application_id === "a_c") ?? DEMO_APPLICANTS[0];
+const breakdown = scoreMatch(exampleApplicant, DEMO_DATA_JOB);
 
 const faqCategories: FAQCategory[] = [
   {
@@ -165,6 +172,20 @@ export default function FAQsPage() {
       </section>
 
       <LedgerContainer>
+        <div className="mb-16 grid gap-4 md:grid-cols-12">
+          <div className="rounded-lg border border-border bg-card p-5 sm:p-6 md:col-span-5">
+            <MatchMeter breakdown={breakdown} />
+            <p className="mt-4 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-muted-foreground">
+              How a score adds up · Example
+            </p>
+          </div>
+          <div className="min-w-0 md:col-span-7">
+            <StatusLedger highlight={13} compact />
+            <p className="mt-3 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-muted-foreground">
+              The stages an application moves through
+            </p>
+          </div>
+        </div>
         <FAQsClient faqCategories={faqCategories} />
 
         <div className="my-20 flex flex-col gap-6 border-t border-rule pt-8 md:flex-row md:items-center md:justify-between">

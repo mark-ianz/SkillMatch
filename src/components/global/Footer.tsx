@@ -40,8 +40,8 @@ export default function Footer() {
               aria-label="SkillMatch home"
               className="inline-flex items-center gap-2 rounded-md transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
-              <LogoOnly className="h-8 w-8" />
-              <TextLogo className="text-2xl text-foreground" />
+              <LogoOnly />
+              <TextLogo />
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
               The OJT board for Quezon City University students and the

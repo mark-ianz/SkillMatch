@@ -220,13 +220,13 @@ export default function JobExploreFilterV2({ className }: JobExploreFilterProps)
   )
 }
 
-interface FilterContentProps {
+export interface FilterContentProps {
   exploreType: "job-postings" | "companies"
   filters: JobExploreFilters
   handleFilterChange: (type: keyof JobExploreFilters, value: string) => void
 }
 
-function FilterContent({ exploreType, filters, handleFilterChange }: FilterContentProps) {
+export function FilterContent({ exploreType, filters, handleFilterChange }: FilterContentProps) {
   return (
     <div className="space-y-4">
       {exploreType === "companies" ? (

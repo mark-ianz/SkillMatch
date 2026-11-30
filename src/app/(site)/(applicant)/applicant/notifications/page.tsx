@@ -1,15 +1,14 @@
 "use client";
 
 import { useNotifications, useMarkNotificationAsRead, useMarkAllNotificationsAsRead } from "@/hooks/query/useNotifications";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Bell, CheckCheck, ClipboardList, Calendar, PartyPopper } from "lucide-react";
+import { Bell, CheckCheck } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { motion } from "framer-motion";
-import { formatDistanceToNow } from "date-fns";
 import { useRouter } from "next/navigation";
 import { Notification } from "@/types/notification.types";
+import { NotificationCard } from "@/components/page_specific/notifications/NotificationCard";
 
 export default function NotificationsPage() {
   const router = useRouter();
@@ -33,28 +32,6 @@ export default function NotificationsPage() {
 
   const handleMarkAllAsRead = () => {
     markAllAsReadMutation.mutate();
-  };
-
-  const formatTime = (dateString: string) => {
-    try {
-      return formatDistanceToNow(new Date(dateString), { addSuffix: true });
-    } catch {
-      return "recently";
-    }
-  };
-
-  const getNotificationIcon = (type: string) => {
-    const iconClass = "h-6 w-6 text-skillmatch-primary-green";
-    switch (type) {
-      case "application_status_update":
-        return <ClipboardList className={iconClass} />;
-      case "interview_scheduled":
-        return <Calendar className={iconClass} />;
-      case "offer_sent":
-        return <PartyPopper className={iconClass} />;
-      default:
-        return <Bell className={iconClass} />;
-    }
   };
 
   if (isLoading) {
@@ -158,45 +135,10 @@ export default function NotificationsPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3, delay: index * 0.05 }}
             >
-              <Card
-                className={`cursor-pointer transition-all hover:shadow-md ${
-                !notification.is_read
-                  ? "border-l-4 border-l-skillmatch-primary-green bg-green-50/30"
-                  : ""
-              }`}
-              onClick={() => handleNotificationClick(notification)}
-            >
-              <CardHeader className="pb-3">
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex items-start gap-3 flex-1">
-                    <div className="mt-1">
-                      {getNotificationIcon(notification.type)}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2 mb-1">
-                        <CardTitle className="text-base">
-                          {notification.title}
-                        </CardTitle>
-                        {!notification.is_read && (
-                          <Badge
-                            variant="default"
-                            className="bg-skillmatch-primary-green text-xs"
-                          >
-                            New
-                          </Badge>
-                        )}
-                      </div>
-                      <CardDescription className="text-sm">
-                        {notification.message}
-                      </CardDescription>
-                    </div>
-                  </div>
-                  <span className="text-xs text-muted-foreground whitespace-nowrap">
-                    {formatTime(notification.created_at)}
-                  </span>
-                </div>
-              </CardHeader>
-            </Card>
+              <NotificationCard
+                notification={notification}
+                onClick={handleNotificationClick}
+              />
             </motion.div>
           ))}
         </div>

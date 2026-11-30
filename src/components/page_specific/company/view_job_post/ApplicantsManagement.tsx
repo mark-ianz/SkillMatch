@@ -100,7 +100,7 @@ export function ApplicantsManagement({
       <CardContent>
         {showBestCandidates ? (
           <div className="space-y-4">
-            <div className="flex items-center gap-2 p-4 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg border border-blue-200">
+            <div className="flex items-center gap-2 p-4 bg-blue-50 rounded-lg border border-blue-200">
               <Target className="h-5 w-5 text-blue-600" />
               <div>
                 <p className="text-sm font-semibold text-blue-900">

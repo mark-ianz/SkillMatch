@@ -17,8 +17,6 @@ import { contactFormSchema } from "@/schema/contact.schema";
 import { toast } from "sonner";
 import { Loader2, Send, CheckCircle2 } from "lucide-react";
 import { ContactUserType } from "@/types/contact.types";
-import { usePathname } from "next/navigation";
-import { isLedgerPath } from "@/lib/ledger";
 
 type FormErrors = {
   name?: string;
@@ -36,7 +34,6 @@ type PrefillData = {
 };
 
 export function ContactForm() {
-  const pathname = usePathname();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [isLoadingPrefill, setIsLoadingPrefill] = useState(true);
@@ -315,7 +312,7 @@ export function ContactForm() {
               <SelectTrigger className="w-full">
                 <SelectValue placeholder="Select your role" />
               </SelectTrigger>
-              <SelectContent className={isLedgerPath(pathname) ? "ledger" : undefined}>
+              <SelectContent>
                 <SelectItem value="guest">General Inquiry</SelectItem>
                 <SelectItem value="applicant">Student / Applicant</SelectItem>
                 <SelectItem value="company">Company / Employer</SelectItem>

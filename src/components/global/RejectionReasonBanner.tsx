@@ -56,7 +56,7 @@ export default function RejectionReasonBanner() {
             Your account registration was rejected. Please review the reason below and resubmit your application with the correct information.
           </p>
           {rejected_reason && (
-            <div className="bg-white/50 border border-red-200 rounded-md p-3 mt-3">
+            <div className="bg-card/50 border border-red-200 rounded-md p-3 mt-3">
               <p className="text-sm font-medium text-red-800 mb-1">Rejection Reason:</p>
               <p className="text-sm text-red-700">{rejected_reason}</p>
             </div>

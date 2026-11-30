@@ -2,25 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
-import { usePathname } from "next/navigation";
 import { Moon, Sun } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { isLedgerPath } from "@/lib/ledger";
 
-export default function ThemeToggle({
-  className,
-  publicOnly = false,
-}: {
-  className?: string;
-  /** Render only on public ledger routes, the only place dark mode applies. */
-  publicOnly?: boolean;
-}) {
+export default function ThemeToggle({ className }: { className?: string }) {
   const { resolvedTheme, setTheme } = useTheme();
-  const pathname = usePathname();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
-
-  if (publicOnly && !isLedgerPath(pathname)) return null;
 
   const isDark = mounted && resolvedTheme === "dark";
   const label = isDark ? "Switch to light theme" : "Switch to dark theme";

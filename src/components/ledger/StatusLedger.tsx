@@ -8,9 +8,16 @@ const PIPELINE = [8, 13, 14, 9, 10, 11] as const;
  * Read-only strip of the application stages, using the tracker's own labels
  * and icons from `APPLICATION_STATUS_CONFIG`.
  */
-export default function StatusLedger({ highlight = 9 }: { highlight?: number }) {
+export default function StatusLedger({
+  highlight = 9,
+  compact = false,
+}: {
+  highlight?: number;
+  /** Three columns max, for narrow containers. */
+  compact?: boolean;
+}) {
   return (
-    <ol className="grid grid-cols-2 border-l border-t border-border sm:grid-cols-3 lg:grid-cols-6">
+    <ol className={cn("grid grid-cols-2 border-l border-t border-border sm:grid-cols-3", !compact && "lg:grid-cols-6")}>
       {PIPELINE.map((id, i) => {
         const cfg = APPLICATION_STATUS_CONFIG[id];
         const Icon = cfg.icon;

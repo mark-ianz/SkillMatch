@@ -2,6 +2,7 @@ import { ApplicationWithUserDetails } from "@/types/application.types";
 import { JobPost } from "@/types/job_post.types";
 import { StatusCategory } from "@/const/applicationStatusConfig";
 import { APPLICATION_STATUS_CONFIG } from "@/const/applicationStatusConfig";
+import { getCourseByAbbr } from "@/lib/utils";
 
 /**
  * Calculate match percentage for an applicant based on course and skills
@@ -50,8 +51,12 @@ export const scoreMatch = (
 ): MatchBreakdown => {
   const totalPoints = COURSE_WEIGHT + SKILLS_WEIGHT;
 
+  // applicant_profile.course stores the abbreviation (e.g. "BSIT") while posts
+  // list full course names; resolve it the same way /api/explore does.
+  const course = profile.course ? getCourseByAbbr(profile.course) ?? profile.course : null;
   const courseMatched = Boolean(
-    profile.course && requirements.courses_required.includes(profile.course)
+    course &&
+      requirements.courses_required.some((c) => c.toLowerCase() === course.toLowerCase())
   );
   const coursePoints = courseMatched ? COURSE_WEIGHT : 0;
 

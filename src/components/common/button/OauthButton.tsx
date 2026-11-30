@@ -39,7 +39,7 @@ export default function OauthButton({
       )}
       variant={variant}
     >
-      <div className="bg-white p-0.5 rounded-full">
+      <div className="bg-card p-0.5 rounded-full">
         <Image src={source} alt={`${provider} Logo`} width={16} height={16} />
       </div>
       {text}

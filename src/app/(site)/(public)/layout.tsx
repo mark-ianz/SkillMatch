@@ -4,7 +4,6 @@ import { authConfig } from "@/lib/auth";
 import { getRoleName } from "@/lib/utils";
 import { getServerSession } from "next-auth";
 import React from "react";
-import LedgerScope from "@/components/ledger/LedgerScope";
 
 export default async function LayoutPublic({
   children,
@@ -17,10 +16,10 @@ export default async function LayoutPublic({
   const role = getRoleName(session?.user.role_id);
 
   return (
-    <LedgerScope>
+    <>
       <UniversalHeader role={role} />
       {children}
       <Footer />
-    </LedgerScope>
+    </>
   );
 }

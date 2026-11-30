@@ -24,7 +24,7 @@ export default function ProfileBanner({
 
       {/* avatar */}
       <div className="relative -mt-6 flex justify-center">
-        <div className="w-20 h-20 rounded-full bg-white p-1 shadow-md">
+        <div className="w-20 h-20 rounded-full bg-card p-1 shadow-md">
           <div className="relative w-full h-full rounded-full overflow-hidden bg-slate-100">
             {avatarSrc ? (
               <Image src={avatarSrc} alt={name} fill className="object-cover" />

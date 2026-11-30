@@ -13,14 +13,12 @@ import {
 import Link from "next/link";
 import { useSession, signOut } from "next-auth/react";
 import { usePathname } from "next/navigation";
-import { isLedgerPath } from "@/lib/ledger";
 import { cn, getRoleName } from "@/lib/utils";
 import { useNotifications } from "@/hooks/query/useNotifications";
 import { useHeaderProfile } from "@/hooks/query/useProfile";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import Image from "next/image";
-import logo from "@/images/logo/SkillMatch.png";
+import LogoSkillMatch from "@/components/global/LogoSkillMatch";
 
 export default function MobileMenu() {
   const [open, setOpen] = useState(false);
@@ -81,13 +79,13 @@ export default function MobileMenu() {
           <span className="sr-only">Toggle menu</span>
         </Button>
       </SheetTrigger>
-      <SheetContent side="right" className={cn("w-[300px] sm:w-[340px] p-0 flex flex-col", isLedgerPath(pathname) && "ledger")}>
+      <SheetContent side="right" className="w-[300px] sm:w-[340px] p-0 flex flex-col">
         {/* Header with Logo */}
         <div className="p-4 border-b border-border">
           <SheetHeader className="text-left">
             <div className="flex items-center gap-3">
-              <Image src={logo} alt="SkillMatch" width={32} height={32} className="rounded-lg" />
-              <SheetTitle className="text-lg">SkillMatch</SheetTitle>
+              <LogoSkillMatch className="[&_svg]:size-8 [&>span]:text-[1.35rem]" />
+              <SheetTitle className="sr-only">SkillMatch menu</SheetTitle>
             </div>
           </SheetHeader>
         </div>

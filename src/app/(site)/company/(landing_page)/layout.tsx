@@ -4,7 +4,7 @@ import UniversalHeader from "@/components/global/header/UniversalHeader";
 
 export default function LayoutCompany({ children }: { children: ReactNode }) {
   return (
-    <div className="ledger min-h-dvh">
+    <div className="min-h-dvh">
       <UniversalHeader role="Company" />
       <main id="top" className="w-full">{children}</main>
       <Footer />

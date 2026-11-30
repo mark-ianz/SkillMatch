@@ -29,7 +29,7 @@ export default async function SidebarProfile() {
     return (
       <Card className="p-6 border-2 border-dashed">
         <div className="text-center space-y-4">
-          <div className="w-16 h-16 rounded-full bg-gradient-to-br from-skillmatch-primary-blue to-skillmatch-primary-green mx-auto flex items-center justify-center">
+          <div className="w-16 h-16 rounded-full bg-skillmatch-primary-blue mx-auto flex items-center justify-center">
             <UserPlus className="h-8 w-8 text-white" />
           </div>
           <div className="space-y-2">
@@ -91,7 +91,7 @@ export default async function SidebarProfile() {
     return (
       <Card className="p-6 border-2 border-dashed border-yellow-200 bg-yellow-50">
         <div className="text-center space-y-4">
-          <div className="w-16 h-16 rounded-full bg-gradient-to-br from-yellow-400 to-yellow-600 mx-auto flex items-center justify-center">
+          <div className="w-16 h-16 rounded-full bg-yellow-400 mx-auto flex items-center justify-center">
             <UserPlus className="h-8 w-8 text-white" />
           </div>
           <div className="space-y-2">
@@ -149,7 +149,7 @@ export default async function SidebarProfile() {
 
       {/* <ProfileBanner data={dummy_profile} /> */}
       <div className="relative -mt-12 flex justify-center">
-        <div className="w-20 h-20 rounded-full bg-white p-1 shadow-md">
+        <div className="w-20 h-20 rounded-full bg-card p-1 shadow-md">
           <div className="relative w-[72px] h-[72px] rounded-full overflow-hidden bg-slate-100">
             {profileImage ? (
               <Image

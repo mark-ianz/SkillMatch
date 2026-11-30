@@ -16,13 +16,13 @@ export default async function UniversalHeader({ role }: { role?: Roles }) {
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-3">
             <NavigationMenuUniversal />
-            <ThemeToggle publicOnly />
+            <ThemeToggle />
             <HeaderActions />
           </div>
 
           {/* Mobile Menu */}
           <div className="flex items-center gap-1 md:hidden">
-            <ThemeToggle publicOnly />
+            <ThemeToggle />
             <MobileMenu />
           </div>
         </div>

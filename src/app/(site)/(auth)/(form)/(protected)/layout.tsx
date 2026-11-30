@@ -41,7 +41,7 @@ export default function LayoutContent() {
       ];
 
   return (
-    <div className="ledger flex flex-col md:flex-row">
+    <div className="flex flex-col md:flex-row">
       <div
         className="relative hidden md:flex items-start w-1/2 overflow-hidden bg-cover bg-center justify-center pt-20"
         style={{ backgroundImage: `url(${imageSrc.src})` }}

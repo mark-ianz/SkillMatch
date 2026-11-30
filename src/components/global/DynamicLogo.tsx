@@ -21,8 +21,8 @@ export default function DynamicLogo({ role }: { role?: Roles }) {
         aria-label="SkillMatch home"
         className="flex items-center gap-2 rounded-md font-sans text-2xl font-semibold transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
       >
-        <LogoOnly className="h-8 w-8" />
-        <TextLogo className="text-2xl text-foreground" />
+        <LogoOnly />
+        <TextLogo />
       </Link>
       {role && (
         <Badge
