@@ -59,30 +59,3 @@ export const STUDENT_DEMO_PROFILE = {
   course: BSIT,
   skills: ["React", "TypeScript", "SQL", "Figma", "Teamwork"],
 };
-
-/** Company landing: a post receiving applicants, ranked by the same rule. */
-export const COMPANY_DEMO_JOB: JobPost = {
-  ...baseJob,
-  job_title: "Data Analyst Intern",
-  work_arrangement: "On-site",
-  available_positions: 3,
-  job_categories: ["Data & Analytics"],
-  courses_required: [BSIS, BSIT],
-  technical_skills: ["SQL", "Excel", "Python", "Power BI"],
-  soft_skills: ["Communication", "Teamwork"],
-};
-
-export type DemoApplicant = {
-  id: string;
-  label: string;
-  course: string;
-  skills: string;
-};
-
-/** Listed in the order they "apply"; the demo then re-sorts by score. */
-export const COMPANY_DEMO_APPLICANTS: DemoApplicant[] = [
-  { id: "b", label: "Student B", course: BSCS, skills: "Python, SQL, Teamwork, Excel" },
-  { id: "d", label: "Student D", course: BSA, skills: "Excel, Power BI, Teamwork" },
-  { id: "a", label: "Student A", course: BSIS, skills: "SQL, Excel, Python, Power BI, Communication" },
-  { id: "c", label: "Student C", course: BSIT, skills: "Excel, Communication" },
-];

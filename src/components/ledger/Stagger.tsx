@@ -20,7 +20,7 @@ export function Stagger({
       className={className}
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: true, amount: "some" }}
       variants={{ hidden: {}, show: { transition: reduce ? {} : { staggerChildren: gap } } }}
     >
       {children}

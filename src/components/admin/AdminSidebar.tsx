@@ -1,5 +1,7 @@
 "use client";
 
+import LogoMark from "@/components/global/brand/LogoMark";
+import Wordmark from "@/components/global/brand/Wordmark";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
@@ -69,10 +71,13 @@ export default function AdminSidebar() {
     <>
       <div className="mb-8">
         <div className="flex items-center gap-2 mb-2">
-          <ShieldCheck className="h-6 w-6 text-primary" />
-          <h2 className="text-xl font-bold">Admin Panel</h2>
+          <LogoMark className="size-7" />
+          <Wordmark />
         </div>
-        <p className="text-sm text-muted-foreground">SkillMatch Management</p>
+        <p className="flex items-center gap-1.5 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-muted-foreground">
+          <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
+          Admin panel
+        </p>
       </div>
 
       <nav className="space-y-2">
@@ -127,8 +132,8 @@ export default function AdminSidebar() {
       {/* Mobile Header with Menu */}
       <div className="md:hidden fixed top-0 left-0 right-0 z-50 bg-background border-b px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <ShieldCheck className="h-5 w-5 text-primary" />
-          <span className="font-bold">Admin Panel</span>
+          <LogoMark className="size-6" />
+          <span className="font-semibold tracking-[-0.01em]">Admin</span>
         </div>
         <Sheet open={isOpen} onOpenChange={setIsOpen}>
           <SheetTrigger asChild>

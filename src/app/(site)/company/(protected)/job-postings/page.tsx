@@ -128,7 +128,7 @@ export default function CompanyJobPostsPage() {
             Manage your job posts and track applications
           </p>
         </div>
-        <div className="flex gap-2 sm:gap-3">
+        <div className="flex flex-wrap gap-2 sm:gap-3">
           <JobPostsFilter
             selectedStatuses={selectedStatuses}
             onStatusChange={setSelectedStatuses}

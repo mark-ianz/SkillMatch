@@ -24,7 +24,7 @@ export default function Reveal({
       className={className}
       initial={{ opacity: 0, y: reduce ? 0 : 14 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: true, amount: "some" }}
       transition={reduce ? { duration: 0 } : { duration: 0.6, ease: LEDGER_EASE, delay }}
     >
       {children}

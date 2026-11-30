@@ -132,7 +132,7 @@ export default function MatchDemo() {
   };
 
   return (
-    <div ref={ref} className="relative">
+    <div ref={ref} className="relative" data-mockup>
       <LayoutGroup>
         <div className="rounded-lg border border-border bg-card p-4 sm:p-6">
           {/* Profile row */}

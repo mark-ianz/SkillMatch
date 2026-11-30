@@ -5,7 +5,7 @@ import LogoSkillMatch from "@/components/global/LogoSkillMatch";
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-blue-50">
+    <div className="min-h-screen w-full flex items-center justify-center bg-background">
       <div className="max-w-md w-full mx-4">
         <div className="bg-card rounded-lg shadow-xl p-8 text-center">
           <div className="flex justify-center mb-6">
