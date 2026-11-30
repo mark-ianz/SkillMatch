@@ -7,17 +7,24 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { JobPostPreview } from "@/components/page_specific/explore/job-postings/JobPostPreview";
 import { ApplicationCard } from "@/components/page_specific/application-tracker/ApplicationCard";
 import { statusConfig } from "@/components/page_specific/application-tracker/applicationStatusConfig";
+import { APPLICATION_STATUS_CONFIG } from "@/const/applicationStatusConfig";
 import { NotificationCard } from "@/components/page_specific/notifications/NotificationCard";
 import { DEMO_APPLICATIONS, DEMO_NOTIFICATIONS } from "@/components/ledger/demo-fixtures";
 import { cn } from "@/lib/utils";
+import { RankedApplicantsMockup, InterviewMockup, JobPostMockup } from "@/components/ledger/mockup/CompanyMockups";
+import { UpdatesMockup } from "@/components/ledger/mockup/StudentMockups";
 import { useSmoothScroll } from "../useSmoothScroll";
-import { DEMO_JOB, MATCH_TOKENS, STEP_SCORES, TRACKER_STAGES, breakdownAfter } from "../shared";
+import { DEMO_JOB, MATCH_TOKENS, STEP_SCORES, breakdownAfter } from "../shared";
 import Keycap, { type KeyTone } from "./Keycap";
 import styles from "./tactile.module.css";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const FINAL_SCORE = STEP_SCORES[STEP_SCORES.length - 1];
+const TRACKER_STAGES = [8, 13, 14, 9, 10, 11, 12, 3].map((id) => ({
+  id,
+  ...APPLICATION_STATUS_CONFIG[id],
+}));
 
 /** Hero keys: real skill names, scattered on the table. `depth` drives parallax. */
 const HERO_KEYS: { label: string; tone: KeyTone; size: "sm" | "md" | "lg" | "wide"; left: string; top: string; rot: number; depth: number; desktopOnly?: boolean }[] = [
@@ -49,9 +56,9 @@ const TOKEN_FROM = [
   { x: "25vw", y: "-75vh", r: -20 },
 ];
 
-const STAGE_TONE: KeyTone[] = ["paper", "butter", "ink", "mint", "tomato", "cobalt"];
-const PANEL_BG = ["#F4F1EA", "#FFD23F", "#232B44", "#3DDC97", "#FF4D2E", "#2B3CFF"];
-const PANEL_FG = ["#141B2D", "#141B2D", "#F4F1EA", "#141B2D", "#141B2D", "#F4F1EA"];
+const STAGE_TONE: KeyTone[] = ["paper", "butter", "ink", "mint", "tomato", "cobalt", "paper", "tomato"];
+const PANEL_BG = ["#F4F1EA", "#FFD23F", "#232B44", "#3DDC97", "#FF4D2E", "#2B3CFF", "#FFD23F", "#F4F1EA"];
+const PANEL_FG = ["#141B2D", "#141B2D", "#F4F1EA", "#141B2D", "#141B2D", "#F4F1EA", "#141B2D", "#141B2D"];
 const STAGE_COPY: Record<number, string> = {
   8: "Your profile and resume reach the company.",
   13: "You made their shortlist.",
@@ -59,6 +66,8 @@ const STAGE_COPY: Record<number, string> = {
   9: "A date, and a Meet link when it's online.",
   10: "Picked. Accept or decline in the tracker.",
   11: "Your OJT is set.",
+  12: "You can decline the offer in your tracker.",
+  3: "The company can close an application with a rejection.",
 };
 
 export default function TactileLab() {
@@ -180,6 +189,15 @@ export default function TactileLab() {
           });
         }
 
+        gsap.fromTo("[data-closing-copy]", { y: 24, opacity: 0 }, {
+          y: 0,
+          opacity: 1,
+          duration: 0.8,
+          ease: "expo.out",
+          stagger: 0.08,
+          scrollTrigger: { trigger: "[data-closing]", start: "top 72%", once: true },
+        });
+
         return () => {
           if (onMove) window.removeEventListener("pointermove", onMove);
           setStep(MATCH_TOKENS.length);
@@ -236,7 +254,7 @@ export default function TactileLab() {
             ))}
           </h1>
           <p data-hero-sub className="mx-auto mt-6 max-w-md text-lg leading-snug text-[#F4F1EA]/80">
-            SkillMatch fits them to OJT posts from QCU partner companies.
+            SkillMatch matches your skills to OJT posts from companies approved by a SkillMatch admin.
           </p>
           <div data-hero-sub className="mt-8 flex justify-center">
             <Link href="/signup?type=applicant" className={styles.keyButton}>
@@ -332,12 +350,40 @@ export default function TactileLab() {
         </div>
       </section>
 
-      <footer className="flex flex-wrap items-center justify-between gap-6 bg-[#F4F1EA] px-4 py-16 text-[#141B2D] sm:px-8">
-        <p className={styles.h2}>free for QCU students.</p>
-        <Link href="/signup?type=applicant" className={styles.keyButton}>
-          <span aria-hidden className={styles.keyButtonSide} />
-          <span className={cn(styles.keyButtonTop, styles.keyButtonInk)}>Create account</span>
-        </Link>
+      <section className="bg-[#FFD23F] px-4 py-20 text-[#141B2D] sm:px-8 md:py-28">
+        <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-[0.8fr_1.2fr] md:items-end">
+          <div><p className="mb-4 font-mono text-xs uppercase tracking-[0.18em]">Your first four pieces</p><h2 className={styles.h2}>start with<br/>what you have.</h2></div>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {["QCU email", "Course", "Skills", "Resume"].map((item, i) => <div key={item} className={styles.startPiece}><span className="font-mono text-xs opacity-60">0{i + 1}</span><strong>{item}</strong><span className="text-xs opacity-65">{["On QCU student records", "Your academic details", "Technical + soft skills", "PDF, JPG or PNG · up to 5 MB"][i]}</span></div>)}
+          </div>
+        </div>
+        <p className="mx-auto mt-6 max-w-6xl text-sm opacity-70">Onboarding also collects your personal details, address and password.</p>
+      </section>
+
+      <section className="bg-[#F4F1EA] px-4 py-20 text-[#141B2D] sm:px-8 md:py-28">
+        <div className="mx-auto max-w-6xl">
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-5"><div><p className="mb-3 font-mono text-xs uppercase tracking-[0.18em]">A view from the other side</p><h2 className={styles.h2}>good fits,<br/>seen clearly.</h2></div><Link href="/company" className={styles.textLink}>Explore the company side ↗</Link></div>
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.16em] opacity-60">Example applicants · ranked by match</p>
+          <div className="overflow-hidden rounded-3xl border border-[#141B2D]/10 bg-white p-3 sm:p-6"><RankedApplicantsMockup /></div>
+          <div className="mt-8 grid gap-6 lg:grid-cols-2"><div><h3 className="mb-3 text-2xl font-bold">Post an opening</h3><p className="mb-4 max-w-md text-sm opacity-70">Approved companies can create OJT posts with course, skill and work arrangement details.</p><div className="overflow-hidden rounded-3xl border border-[#141B2D]/10 bg-white p-3"><JobPostMockup /></div></div><div><h3 className="mb-3 text-2xl font-bold">Set up an interview</h3><p className="mb-4 max-w-md text-sm opacity-70">Schedule a date and type. Online interviews can include a Google Meet link.</p><div className="overflow-hidden rounded-3xl border border-[#141B2D]/10 bg-white p-3"><InterviewMockup /></div></div></div>
+        </div>
+      </section>
+
+      <section className="bg-[#3DDC97] px-4 py-20 text-[#141B2D] sm:px-8 md:py-28">
+        <div className="mx-auto max-w-6xl"><div className="mb-10 max-w-xl"><p className="mb-3 font-mono text-xs uppercase tracking-[0.18em]">Keep the signal</p><h2 className={styles.h2}>saved, seen,<br/>in the loop.</h2><p className="mt-5 max-w-md text-lg">Bookmark jobs and companies, follow application updates, and see company posts with reactions in your feed.</p></div><div className="overflow-hidden rounded-3xl border border-[#141B2D]/10 bg-[#F4F1EA] p-3 sm:p-6"><UpdatesMockup /></div><p className="mt-3 text-xs opacity-65">Example notifications and company post.</p></div>
+      </section>
+
+      <section className="bg-[#141B2D] px-4 py-20 text-[#F4F1EA] sm:px-8 md:py-28">
+        <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-[0.8fr_1.2fr]"><div><p className="mb-3 font-mono text-xs uppercase tracking-[0.18em] text-[#3DDC97]">Quick answers</p><h2 className={styles.h2}>before you<br/>jump in.</h2><Link href="/faqs" className="mt-7 inline-block underline underline-offset-4">All FAQs ↗</Link></div><div className="divide-y divide-white/20">{[["Who can sign up?", "QCU students whose email is on QCU’s student records."], ["Does it cost anything?", "No. SkillMatch is free for students and companies."], ["How does the match score work?", "Course match adds 40 points; required skills make up the remaining 60."], ["Can I save a post?", "Yes. Bookmark a job or company and find it under Saved."]].map(([q, a], i) => <article key={q} className="grid gap-2 py-5 sm:grid-cols-[2rem_1fr]"><span className="font-mono text-xs text-[#3DDC97]">0{i + 1}</span><div><h3 className="text-xl font-semibold">{q}</h3><p className="mt-2 max-w-lg text-sm leading-relaxed text-white/65">{a}</p></div></article>)}</div></div>
+      </section>
+
+      <section data-closing className="relative overflow-hidden bg-[#2B3CFF] px-4 py-24 text-center text-[#F4F1EA] sm:px-8 md:py-36">
+        <div aria-hidden className={styles.closingKeys}><div data-closing-copy><Keycap tone="butter" size="lg">QCU</Keycap></div><div data-closing-copy><Keycap tone="tomato" size="md">OJT</Keycap></div><div data-closing-copy><Keycap tone="mint" size="wide">your next step</Keycap></div></div>
+        <p data-closing-copy className="relative mb-5 font-mono text-xs uppercase tracking-[0.18em]">No fees. Just your next move.</p><h2 data-closing-copy className={`${styles.closingTitle} relative mx-auto max-w-5xl`}>Free for QCU students.</h2><p data-closing-copy className="relative mx-auto mt-6 max-w-md text-lg text-white/75">Build your profile, see your match and follow every application.</p><Link data-closing-copy href="/signup?type=applicant" className={`${styles.keyButton} relative mt-9 inline-block`}><span aria-hidden className={styles.keyButtonSide} /><span className={styles.keyButtonTop}>Create your account</span></Link>
+      </section>
+
+      <footer className="bg-[#F4F1EA] px-4 py-12 text-[#141B2D] sm:px-8 md:py-16">
+        <div className="mx-auto grid max-w-6xl gap-10 sm:grid-cols-2 lg:grid-cols-4"><div><span className={`${styles.brand} text-2xl`}>skillmatch</span><p className="mt-4 max-w-xs text-sm leading-relaxed opacity-65">The OJT board for Quezon City University students and the companies that host them.</p><p className="mt-6 text-xs opacity-50">© {new Date().getFullYear()} SkillMatch · A student project for QCU.</p></div><nav aria-label="Product"><p className="mb-4 font-mono text-xs uppercase tracking-[0.16em] opacity-55">Product</p><ul className="space-y-3 text-sm">{[["For students", "/"], ["For companies", "/company"], ["About", "/about"], ["FAQs", "/faqs"], ["Contact", "/contact"]].map(([label, href]) => <li key={href}><Link className={styles.footerLink} href={href}>{label}</Link></li>)}</ul></nav><nav aria-label="Legal"><p className="mb-4 font-mono text-xs uppercase tracking-[0.16em] opacity-55">Legal</p><ul className="space-y-3 text-sm"><li><Link className={styles.footerLink} href="/privacy-policy">Privacy Policy</Link></li><li><Link className={styles.footerLink} href="/terms-of-service">Terms of Service</Link></li></ul></nav><div><p className="mb-4 font-mono text-xs uppercase tracking-[0.16em] opacity-55">Contact</p><a className={`${styles.footerLink} break-all text-sm`} href="mailto:skillmatch.qcu@gmail.com">skillmatch.qcu@gmail.com</a><p className="mt-4 text-sm leading-relaxed opacity-65">Quezon City University<br/>673 Quirino Highway, San Bartolome,<br/>Novaliches, Quezon City</p><a className={`${styles.footerLink} mt-3 inline-block text-sm`} href="https://qcu.edu.ph/contact-us/" target="_blank" rel="noopener noreferrer">QCU contact directory ↗</a></div></div>
       </footer>
     </div>
   );
