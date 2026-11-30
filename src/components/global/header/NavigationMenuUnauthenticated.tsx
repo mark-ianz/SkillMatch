@@ -66,7 +66,7 @@ export default function NavigationMenuUnauthenticated() {
         )}
         <NavigationMenuItem>
           <NavigationMenuLink
-            href={`${isCompanyRoute ? "/company#how-it-works" : "/#how-it-works"}`}
+            href={`${isCompanyRoute ? "/company#how-it-works" : "/#match"}`}
             className="bg-transparent"
           >
             How It Works

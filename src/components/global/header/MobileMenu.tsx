@@ -28,7 +28,8 @@ export default function MobileMenu() {
   const status_id = session?.user?.status_id;
   const role = getRoleName(role_id);
   const isActive = status_id === 1 || role_id === 2;
-  const { data: notifications = [] } = useNotifications(20);
+  // signed-out visitors have no notifications to poll
+  const { data: notifications = [] } = useNotifications(20, Boolean(session?.user));
   const unreadCount = notifications.filter((n) => !n.is_read).length;
 
   // Get profile data for authenticated users

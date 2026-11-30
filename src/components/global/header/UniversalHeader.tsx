@@ -6,11 +6,20 @@ import { Roles } from "@/types/role.types";
 import MobileMenu from "./MobileMenu";
 import ThemeToggle from "@/components/ledger/ThemeToggle";
 
+/**
+ * Site header (direction A): a fixed ink bar in both themes (a dark token
+ * scope), height var(--header-h). `data-site-header` lets pinned scroll
+ * scenes offset their start by its height.
+ */
 export default async function UniversalHeader({ role }: { role?: Roles }) {
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/85">
-      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between gap-3">
+    <header
+      data-site-header
+      data-theme="dark"
+      className="sticky top-0 z-50 border-b border-bone/12 bg-ink text-bone"
+    >
+      <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-8">
+        <div className="flex h-[var(--header-h)] items-center justify-between gap-3">
           <DynamicLogo role={role} />
 
           {/* Desktop Navigation */}

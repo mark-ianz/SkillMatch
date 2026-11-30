@@ -108,19 +108,21 @@ export default function HeaderActions() {
 
   if (!role_id) {
     return (
-      <div className="flex gap-2">
-        <Button asChild variant="ghost" size="sm" className="px-3 text-sm">
-          <Link href={`/signin?type=${userType}`}>Sign in</Link>
-        </Button>
-        <Button
-          asChild
-          size="sm"
-          className={cn("bg-primary px-4 text-sm text-primary-foreground transition-colors hover:bg-brand hover:text-brand-foreground")}
+      <div className="flex items-center gap-1.5">
+        <Link
+          href={`/signin?type=${userType}`}
+          className="rounded-pill px-3 py-2 text-sm font-medium text-foreground underline decoration-transparent underline-offset-4 transition-[text-decoration-color] duration-200 hover:decoration-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <Link href={`/signup?type=${userType}`}>
-            {userType === "company" ? "Register company" : "Create account"}
-          </Link>
-        </Button>
+          Sign in
+        </Link>
+        <Link
+          href={`/signup?type=${userType}`}
+          className={cn(
+            "inline-flex items-center rounded-pill bg-signal px-4 py-2 text-sm font-semibold text-ink transition-transform duration-[var(--dur-press)] ease-out active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bone focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+          )}
+        >
+          {userType === "company" ? "Register company" : "Create account"}
+        </Link>
       </div>
     );
   }

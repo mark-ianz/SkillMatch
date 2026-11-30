@@ -1,6 +1,4 @@
 .root {
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  font-family: var(--font-inter-tight), system-ui, sans-serif;
   overflow-x: clip;
 }
 
@@ -20,10 +18,10 @@
 .displaySm,
 .stageTitle,
 .score,
-.token,
-.marqueeItem,
+.heroType,
+.matchType,
 .stageNumber {
-  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-family: var(--font-display);
   font-weight: 800;
   text-transform: uppercase;
 }
@@ -72,19 +70,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-.token {
-  display: inline-flex;
-  align-items: baseline;
-  border-radius: 999px;
-  border: 2px solid #0c0c0e;
-  padding: 0.35em 0.8em 0.3em;
-  font-size: clamp(1rem, 2.2vw, 1.6rem);
-  font-variation-settings: "wdth" 85;
-  letter-spacing: 0.01em;
-  will-change: transform;
-  transition: background-color 300ms ease, color 300ms ease;
-}
-
 /* Buttons: instant press feedback, hover only on real pointers. */
 .pill {
   display: inline-flex;
@@ -129,36 +114,6 @@
   text-decoration-color: currentColor;
 }
 
-.marqueeTrack {
-  display: flex;
-  width: max-content;
-  animation: marquee 38s linear infinite;
-}
-.marqueeReverse {
-  animation-direction: reverse;
-  animation-duration: 46s;
-}
-.marqueeItem {
-  font-size: clamp(1.4rem, 3.4vw, 2.8rem);
-  font-variation-settings: "wdth" 80;
-  line-height: 1.1;
-  white-space: nowrap;
-}
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marqueeTrack {
-    animation: none;
-  }
-}
-
 /* ─── Round 4 sections ─── */
 .rowTitle,
 .colTitle,
@@ -167,7 +122,7 @@
 .closing,
 .wordmark,
 .faqQ {
-  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-family: var(--font-display);
   font-weight: 800;
   text-transform: uppercase;
 }
@@ -244,7 +199,8 @@
 }
 
 /* Applicant cards in the lab: A's palette instead of the app's greens.
-   Scoped to this module; the real ApplicantCard is unchanged elsewhere. */
+   Rendered inside a [data-theme="light"] scope so every pair is controlled:
+   ink on card (#F8F5EF) 17:1, ink on signal 6:1, bone avatar on ink 17:1. */
 .applicantSkin :global([data-slot="avatar-fallback"]) {
   background-color: #0c0c0e;
   color: #efebe3;
@@ -252,14 +208,118 @@
 .applicantSkin :global([data-slot="badge"]) {
   background-color: transparent;
   color: #0c0c0e;
-  border-color: rgba(12, 12, 14, 0.25);
+  border-color: rgba(12, 12, 14, 0.3);
 }
 .applicantSkin :global([data-slot="badge"][class*="font-semibold"]) {
   background-color: #ff4f1a;
   color: #0c0c0e;
   border-color: #ff4f1a;
 }
-.applicantSkin :global([class*="bg-indigo-50"]),
-.applicantSkin :global([class*="bg-muted"]) {
+.applicantSkin :global([class*="bg-indigo-50"]) {
   background-color: #efebe3;
+  border-color: rgba(12, 12, 14, 0.2);
+}
+.applicantSkin :global([class*="text-indigo-"]) {
+  color: #0c0c0e;
+}
+
+
+/* ─── Hero + match stage ─── */
+.stage {
+  height: calc(100svh - var(--header-h));
+  min-height: 540px;
+}
+.heroStatic {
+  min-height: calc(100svh - var(--header-h));
+}
+.heroType {
+  font-size: min(19vw, 15svh);
+  font-variation-settings: "wdth" 72;
+  line-height: 0.8;
+  letter-spacing: -0.035em;
+}
+.matchType {
+  font-size: clamp(2rem, min(11vw, 6svh), 4.75rem);
+  font-variation-settings: "wdth" 75;
+  line-height: 0.86;
+  letter-spacing: -0.03em;
+}
+.score {
+  font-size: clamp(3rem, min(17vw, 9svh), 7rem);
+}
+@media (min-width: 1024px) {
+  .heroType {
+    font-size: min(11.2vw, 20svh);
+  }
+  .matchType {
+    font-size: clamp(3rem, 6vw, 7.5rem);
+  }
+  .score {
+    font-size: clamp(5rem, 10vw, 11rem);
+  }
+}
+
+/* Keycap size: one value for hero and slot (the hero scales it up). */
+.stage,
+.tray {
+  --key: 50px;
+}
+@media (max-width: 359px) {
+  .stage,
+  .tray {
+    --key: 46px;
+  }
+}
+@media (min-width: 1024px) {
+  .stage,
+  .tray {
+    --key: 68px;
+  }
+}
+.tray {
+  gap: 16px 10px;
+  padding-bottom: calc(0.625rem + var(--key) * 0.11);
+}
+.slot {
+  position: relative;
+  width: var(--key);
+  height: var(--key);
+  border-radius: calc(var(--key) * 0.24);
+  outline: 2px dashed rgba(12, 12, 14, 0.4);
+  outline-offset: 3px;
+  transition: outline-color var(--dur-ui) ease;
+}
+.slotWide {
+  width: calc(var(--key) * 1.92);
+}
+.slot[data-state="hit"] {
+  outline: 2px solid #0c0c0e;
+}
+.slot[data-state="miss"] {
+  outline-color: rgba(12, 12, 14, 0.25);
+}
+
+/* Idle float in the hero only; stops the moment the scene starts moving. */
+.stage[data-phase="hero"] .bob {
+  animation: bob 5.5s ease-in-out infinite;
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* A block the post doesn't ask for: greyed, not faded, so its label stays AA. */
+.miss {
+  filter: grayscale(1);
+}
+
+/* Onboarding rail on the ink panel: its step chip pairs the accent with a
+   light chip; use the light-scope accent there (5.6:1 on the chip). */
+.stepsRail :global(.text-skillmatch-primary-green) {
+  color: #b33410;
 }

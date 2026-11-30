@@ -12,12 +12,11 @@ import FileUploadField from "@/components/common/input/FileUploadField";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import MockQueryProvider from "@/components/ledger/mockup/MockQueryProvider";
 import { DEMO_APPLICANTS, DEMO_DATA_JOB, DEMO_JOBS, DEMO_NOTIFICATIONS, DEMO_POSTS } from "@/components/ledger/demo-fixtures";
-import { FOOTER_COLUMNS } from "@/components/global/Footer";
 import { faqCategories } from "@/const/faqs";
 import { calculateMatchPercentage } from "@/lib/applicant-matching.utils";
 import { cn } from "@/lib/utils";
-import styles from "./kinetic.module.css";
-import ClientOnly from "../ClientOnly";
+import styles from "./landing.module.css";
+import ClientOnly from "@/components/site/ClientOnly";
 
 const noop = () => {};
 
@@ -27,7 +26,7 @@ export const COBALT = "#3D3BFF";
 
 function ExampleTag({ className }: { className?: string }) {
   return (
-    <span className={cn("font-mono text-[0.65rem] uppercase tracking-[0.18em] opacity-60", className)}>Example</span>
+    <span className={cn("font-mono text-[0.65rem] uppercase tracking-[0.18em]", className)}>Example</span>
   );
 }
 
@@ -42,7 +41,7 @@ const NEEDS = [
 
 export function StartSection() {
   return (
-    <section data-bg={BUTTER} className="relative overflow-x-clip py-[14vh] text-[#0C0C0E]">
+    <section data-bg={BUTTER} className="relative overflow-x-clip py-[14vh] text-[#0C0C0E]" style={{ backgroundColor: BUTTER }}>
       <div className="mx-auto grid max-w-[1400px] gap-12 px-4 sm:px-8 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-16">
         <div>
           <h2 className={styles.displayMd}>
@@ -70,10 +69,10 @@ export function StartSection() {
             <ExampleTag />
           </div>
           <div className="grid overflow-hidden rounded-[22px] border-2 border-[#0C0C0E] bg-[#0C0C0E] text-base sm:grid-cols-[0.9fr_1.1fr]">
-            <div data-theme="dark" inert className="bg-[#141B2D] py-2 text-[#F6F2EA]">
+            <div data-theme="dark" inert className={cn(styles.stepsRail, "bg-ink py-2 text-bone")}>
               <RenderSteps type="applicant" />
             </div>
-            <div inert className="space-y-5 bg-[#F6F2EA] p-5 text-[#141B2D] sm:p-6">
+            <div data-theme="light" inert className="space-y-5 bg-[#F8F5EF] p-5 text-[#0C0C0E] sm:p-6">
               <div>
                 <p className="mb-2 text-sm font-semibold">Skills</p>
                 <SearchSkill selectedSkills={["React", "TypeScript", "SQL"]} onSkillsChange={noop} />
@@ -97,7 +96,7 @@ export function StartSection() {
 
 export function LoopSection() {
   return (
-    <section data-bg="#0C0C0E" className="relative overflow-x-clip py-[14vh] text-[#EFEBE3]">
+    <section data-bg="#0C0C0E" className="relative overflow-x-clip py-[14vh] text-[#EFEBE3]" style={{ backgroundColor: "#0C0C0E" }}>
       <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <h2 className={styles.displayMd}>
@@ -151,7 +150,7 @@ function LoopColumn({
         <h3 className={styles.colTitle}>{title}</h3>
       </div>
       <p className="mb-4 text-sm text-[#EFEBE3]/65">{note}</p>
-      <div inert className="min-h-64 space-y-3 rounded-[22px] bg-[#EFEBE3] p-3 text-[#141B2D]">
+      <div data-theme="light" inert className="min-h-64 space-y-3 rounded-[22px] bg-[#EFEBE3] p-3 text-[#0C0C0E]">
         <ClientOnly>{children}</ClientOnly>
       </div>
     </div>
@@ -165,10 +164,10 @@ export function CompanySection() {
     .sort((x, y) => y.score - x.score)
     .slice(0, 3);
   return (
-    <section data-bg={COBALT} className="relative overflow-x-clip py-[14vh] text-[#EFEBE3]">
+    <section data-bg={COBALT} className="relative overflow-x-clip py-[14vh] text-[#EFEBE3]" style={{ backgroundColor: COBALT }}>
       <div className="mx-auto grid max-w-[1400px] gap-12 px-4 sm:px-8 lg:grid-cols-[1fr_1.2fr] lg:items-center">
         <div>
-          <p className="font-mono text-xs uppercase tracking-[0.18em] opacity-70">For companies</p>
+          <p className="font-mono text-xs uppercase tracking-[0.18em]">For companies</p>
           <h2 className={cn(styles.displayMd, "mt-4")}>
             <span className="block">HIRING?</span>
             <span className="block">SEE WHO</span>
@@ -195,7 +194,7 @@ export function CompanySection() {
                 <span className={styles.rankScore} data-rank-score={score}>
                   {score}
                 </span>
-                <div inert className={cn("min-h-40 min-w-0 text-left text-[#141B2D]", styles.applicantSkin)}>
+                <div data-theme="light" inert className={cn("min-h-40 min-w-0 text-left text-[#0C0C0E]", styles.applicantSkin)}>
                   <ClientOnly>
                   <ApplicantCard
                     applicant={a}
@@ -223,7 +222,7 @@ export function CompanySection() {
 
 export function FreeSection() {
   return (
-    <section data-bg="#FF4F1A" data-free className="relative flex min-h-[85svh] items-center overflow-x-clip py-[12vh] text-[#0C0C0E]">
+    <section data-bg="#FF4F1A" data-free className="relative flex min-h-[85svh] items-center overflow-x-clip py-[12vh] text-[#0C0C0E]" style={{ backgroundColor: "#FF4F1A" }}>
       <div className="mx-auto flex w-full max-w-[1400px] flex-col items-start gap-6 px-4 sm:px-8 lg:flex-row lg:items-end lg:justify-between">
         <p data-zero className={styles.zero} aria-label="Zero pesos">
           ₱0
@@ -245,7 +244,7 @@ export function FaqTeaser() {
   const all = faqCategories.flatMap((c) => c.questions);
   const picks = FAQ_IDS.map((id) => all.find((q) => q.id === id)).filter((q): q is NonNullable<typeof q> => Boolean(q));
   return (
-    <section data-bg="#EFEBE3" className="relative overflow-x-clip py-[14vh] text-[#0C0C0E]">
+    <section data-bg="#EFEBE3" className="relative overflow-x-clip py-[14vh] text-[#0C0C0E]" style={{ backgroundColor: "#EFEBE3" }}>
       <div className="mx-auto grid max-w-[1400px] gap-10 px-4 sm:px-8 lg:grid-cols-[1fr_1.4fr]">
         <div>
           <h2 className={styles.displayMd}>
@@ -281,9 +280,8 @@ export function FaqTeaser() {
 const CLOSING = "LET'S MATCH YOU.";
 
 export function Closing() {
-  const year = new Date().getFullYear();
   return (
-    <section data-bg="#0C0C0E" data-closing className="relative overflow-x-clip pt-[16vh] text-[#EFEBE3]">
+    <section data-bg="#0C0C0E" data-closing className="relative overflow-x-clip pb-[12vh] pt-[16vh] text-[#EFEBE3]" style={{ backgroundColor: "#0C0C0E" }}>
       <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
         <h2 className={styles.closing} aria-label={CLOSING}>
           {CLOSING.split(" ").map((word, wi) => (
@@ -309,57 +307,6 @@ export function Closing() {
         </div>
       </div>
 
-      <footer className="mt-[14vh] border-t border-[#EFEBE3]/15">
-        <div className="mx-auto grid max-w-[1400px] gap-10 px-4 py-12 sm:grid-cols-2 sm:px-8 lg:grid-cols-[1.4fr_1fr_1fr_1.4fr]">
-          <div>
-            <p className="text-lg font-semibold">SkillMatch</p>
-            <p className="mt-3 max-w-xs text-sm text-[#EFEBE3]/65">
-              The OJT board for Quezon City University students and the companies that host them.
-            </p>
-          </div>
-          {FOOTER_COLUMNS.map((col) => (
-            <nav key={col.title} aria-label={col.title}>
-              <p className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-[#EFEBE3]/55">{col.title}</p>
-              <ul className="mt-4 space-y-2.5 text-sm">
-                {col.links.map((l) => (
-                  <li key={l.href}>
-                    <Link href={l.href} className={styles.footLink}>
-                      {l.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          ))}
-          <div>
-            <p className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-[#EFEBE3]/55">Contact</p>
-            <ul className="mt-4 space-y-2.5 text-sm">
-              <li>
-                <a href="mailto:skillmatch.qcu@gmail.com" className={cn(styles.footLink, "break-all")}>
-                  skillmatch.qcu@gmail.com
-                </a>
-              </li>
-              <li className="text-[#EFEBE3]/65">
-                Quezon City University, 673 Quirino Highway, San Bartolome, Novaliches, Quezon City
-              </li>
-              <li>
-                <a href="https://qcu.edu.ph/contact-us/" target="_blank" rel="noopener noreferrer" className={cn(styles.footLink, "inline-flex items-center gap-1")}>
-                  QCU contact directory <ArrowUpRight className="size-3.5" aria-hidden />
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-        <div className="overflow-hidden">
-          <p data-wordmark aria-hidden className={styles.wordmark}>
-            SKILLMATCH
-          </p>
-        </div>
-        <div className="mx-auto flex max-w-[1400px] flex-wrap justify-between gap-2 px-4 py-6 text-xs text-[#EFEBE3]/55 sm:px-8">
-          <p>© {year} SkillMatch</p>
-          <p>A student project for Quezon City University.</p>
-        </div>
-      </footer>
     </section>
   );
 }

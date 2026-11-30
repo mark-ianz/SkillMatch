@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist_Mono, Inter_Tight, Instrument_Serif } from "next/font/google";
+import { Archivo, Geist_Mono, Inter_Tight } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 import QueryClientProviderWrapper from "@/components/providers/QueryClientProviderWrapper";
@@ -23,11 +23,11 @@ const interTight = Inter_Tight({
   display: "swap",
 });
 
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
+/** Display face: Archivo with its width axis, used condensed for headlines. */
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
-  weight: "400",
-  style: ["italic"],
+  axes: ["wdth"],
   display: "swap",
 });
 
@@ -89,7 +89,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistMono.variable} ${interTight.variable} ${instrumentSerif.variable} antialiased overflow-y-scroll`}
+        className={`${geistMono.variable} ${interTight.variable} ${archivo.variable} antialiased overflow-y-scroll`}
       >
         <ThemeProviderWrapper>
         <SessionProviderWrapper>

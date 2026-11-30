@@ -20,7 +20,7 @@ export default function ThemeToggle({ className }: { className?: string }) {
       aria-label={label}
       title={label}
       className={cn(
-        "inline-flex size-9 shrink-0 items-center justify-center rounded-md border border-border text-foreground transition-colors duration-150",
+        "inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-border text-foreground transition-[border-color,background-color,transform] duration-150 active:scale-[0.95]",
         "hover:border-foreground hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         className
       )}

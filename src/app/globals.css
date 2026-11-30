@@ -2,18 +2,44 @@
 @import "tw-animate-css";
 
 /*
- * Match Ledger theme, app-wide.
+ * SkillMatch theme, app-wide (direction A: kinetic type, colour blocks).
+ *
  * next-themes writes data-theme="light|dark" on <html>; `dark:` follows it.
+ * Any element can open a nested scope with data-theme="light|dark": the
+ * semantic tokens below are re-declared on it, and `dark:` honours the
+ * nearest scope (a light island inside a dark scope opts out). The site
+ * header and footer are fixed ink blocks (data-theme="dark") in both themes.
+ *
+ * Tokens (use these, not hex):
+ *   raw palette   bg-ink, bg-bone, bg-signal, bg-cobalt, bg-butter (fixed in both themes)
+ *   semantic      background, foreground, card, muted(-foreground), border, brand, brand-strong, ring
+ *   fonts         font-display (Archivo, condensed via the type-* utilities), font-sans (Inter Tight), font-mono
+ *   type          type-display, type-display-md, type-display-sm, type-title, type-eyebrow
+ *   radii         rounded-pill, rounded-card, rounded-panel (and rounded-sm/md/lg from --radius)
+ *   motion        ease-out, ease-in-out, ease-drawer; var(--dur-press|--dur-ui|--dur-reveal)
+ *   layout        var(--header-h): height of the sticky site header
  */
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *):not(:where([data-theme="dark"] [data-theme="light"], [data-theme="dark"] [data-theme="light"] *)));
 
 @theme {
   --font-geist-mono: "Geist Mono", monospace;
 
-  /* Match Ledger raw palette */
-  --color-ledger-paper: #F6F2EA;
-  --color-ledger-ink: #141B2D;
-  --color-ledger-vermilion: #E5502E;
+  /* Direction A raw palette (fixed in both themes; used for colour blocks) */
+  --color-ink: #0C0C0E;
+  --color-signal: #FF4F1A;
+  --color-bone: #EFEBE3;
+  --color-cobalt: #3D3BFF;
+  --color-butter: #FFD23F;
+
+  /* Radii */
+  --radius-pill: 999px;
+  --radius-card: 22px;
+  --radius-panel: 28px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 
   --font-weight-thin: 100;
   --font-weight-extralight: 200;
@@ -31,8 +57,7 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --font-ledger: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
 
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -68,7 +93,7 @@
   --radius-lg: calc(var(--radius) + 2px);
   --radius-xl: calc(var(--radius) + 4px);
 
-  /* Match Ledger semantic tokens */
+  /* Semantic brand tokens */
   --color-brand: var(--brand);
   --color-brand-strong: var(--brand-strong);
   --color-brand-foreground: var(--brand-foreground);
@@ -86,7 +111,7 @@
   --color-skillmatch-muted-yellow: color-mix(in oklab, var(--hue-amber) 30%, var(--background));
   --color-skillmatch-light: #F6F2EA;
   --color-skillmatch-dark: var(--foreground);
-  --color-skillmatch-muted-light: color-mix(in oklab, var(--foreground) 35%, var(--background));
+  --color-skillmatch-muted-light: color-mix(in oklab, var(--foreground) 62%, var(--background));
   --color-skillmatch-muted-dark: var(--muted-foreground);
   --color-skillmatch-secondary-dark: var(--foreground);
 
@@ -336,52 +361,57 @@
   --color-stone-950: color-mix(in oklab, var(--foreground) 97%, var(--background));
 }
 
-:root {
-  --radius: 0.375rem;
-  --background: #F6F2EA;
-  --foreground: #141B2D;
-  --card: #FBF9F4;
-  --card-foreground: #141B2D;
-  --popover: #FBF9F4;
-  --popover-foreground: #141B2D;
-  --primary: #141B2D;
-  --primary-foreground: #F6F2EA;
-  --secondary: #ECE6DA;
-  --secondary-foreground: #141B2D;
-  --muted: #ECE6DA;
-  --muted-foreground: #565D70;
-  --accent: #ECE6DA;
-  --accent-foreground: #141B2D;
-  --destructive: #B4261A;
-  --border: #D8CFBF;
-  --input: #CFC5B3;
-  --ring: #E5502E;
-  --rule: #141B2D;
-  --brand: #E5502E;
-  /* darker vermilion for small text on paper (AA 4.5:1) */
-  --brand-strong: #B8391B;
-  --brand-foreground: #141B2D;
-  /* accent used where the app had its green; white text stays readable */
-  --sm-accent: #C8431F;
-  --sm-ink-accent: #141B2D;
-  --chart-1: #E5502E;
-  --chart-2: #141B2D;
-  --chart-3: #3B5B9A;
-  --chart-4: #B7861F;
+[data-theme="light"], :root {
+  color-scheme: light;
+  --radius: 0.5rem;
+  --background: #EFEBE3;
+  --foreground: #0C0C0E;
+  --card: #F8F5EF;
+  --card-foreground: #0C0C0E;
+  --popover: #F8F5EF;
+  --popover-foreground: #0C0C0E;
+  --primary: #0C0C0E;
+  --primary-foreground: #EFEBE3;
+  --secondary: #E3DDD1;
+  --secondary-foreground: #0C0C0E;
+  --muted: #E3DDD1;
+  --muted-foreground: #4D4C52;
+  --accent: #E3DDD1;
+  --accent-foreground: #0C0C0E;
+  --destructive: #B3261E;
+  --border: #CEC6B6;
+  --input: #BDB4A2;
+  --ring: #FF4F1A;
+  --rule: #0C0C0E;
+  --brand: #FF4F1A;
+  /* signal orange dark enough for small text on bone (AA 5:1) */
+  --brand-strong: #B33410;
+  --brand-foreground: #0C0C0E;
+  /* where the app had its green / blue accents */
+  --sm-accent: #B33410;
+  --sm-ink-accent: #3D3BFF;
+  --dur-press: 160ms;
+  --dur-ui: 220ms;
+  --dur-reveal: 900ms;
+  --header-h: 4rem;
+  --chart-1: #FF4F1A;
+  --chart-2: #0C0C0E;
+  --chart-3: #3D3BFF;
+  --chart-4: #FFD23F;
   --chart-5: #2F7D55;
-  --sidebar: #F1ECE2;
-  --sidebar-foreground: #141B2D;
-  --sidebar-primary: #141B2D;
-  --sidebar-primary-foreground: #F6F2EA;
-  --sidebar-accent: #E6DFD1;
-  --sidebar-accent-foreground: #141B2D;
-  --sidebar-border: #D8CFBF;
-  --sidebar-ring: #E5502E;
+  --sidebar: #E8E3D9;
+  --sidebar-foreground: #0C0C0E;
+  --sidebar-primary: #0C0C0E;
+  --sidebar-primary-foreground: #EFEBE3;
+  --sidebar-accent: #DDD6C8;
+  --sidebar-accent-foreground: #0C0C0E;
+  --sidebar-border: #CEC6B6;
+  --sidebar-ring: #FF4F1A;
   --hue-red: #C0392B;
   --hue-rose: #C0392B;
   --hue-pink: #B84A72;
   --hue-fuchsia: #9A4B8F;
-  --hue-orange: #E5502E;
+  --hue-orange: #FF4F1A;
   --hue-amber: #B7861F;
   --hue-yellow: #B7861F;
   --hue-lime: #5E8A2C;
@@ -397,40 +427,40 @@
 }
 
 [data-theme="dark"] {
-  --background: #141B2D;
-  --foreground: #F6F2EA;
-  --card: #1A2236;
-  --card-foreground: #F6F2EA;
-  --popover: #1A2236;
-  --popover-foreground: #F6F2EA;
-  --primary: #F6F2EA;
-  --primary-foreground: #141B2D;
-  --secondary: #222B41;
-  --secondary-foreground: #F6F2EA;
-  --muted: #222B41;
-  --muted-foreground: #A9AEBC;
-  --accent: #222B41;
-  --accent-foreground: #F6F2EA;
+  --background: #0C0C0E;
+  --foreground: #EFEBE3;
+  --card: #17171B;
+  --card-foreground: #EFEBE3;
+  --popover: #17171B;
+  --popover-foreground: #EFEBE3;
+  --primary: #EFEBE3;
+  --primary-foreground: #0C0C0E;
+  --secondary: #222227;
+  --secondary-foreground: #EFEBE3;
+  --muted: #222227;
+  --muted-foreground: #A9A59D;
+  --accent: #222227;
+  --accent-foreground: #EFEBE3;
   --destructive: #F0705A;
-  --border: #2F3952;
-  --input: #3A4561;
-  --ring: #E5502E;
-  --rule: #F6F2EA;
-  --brand: #E5502E;
-  --brand-strong: #EE6A4A;
-  --brand-foreground: #141B2D;
-  --sm-accent: #E5502E;
-  --sm-ink-accent: #6F80B0;
-  --chart-2: #F6F2EA;
-  --chart-3: #7D96D0;
-  --sidebar: #171F33;
-  --sidebar-foreground: #F6F2EA;
-  --sidebar-primary: #F6F2EA;
-  --sidebar-primary-foreground: #141B2D;
-  --sidebar-accent: #222B41;
-  --sidebar-accent-foreground: #F6F2EA;
-  --sidebar-border: #2F3952;
-  --sidebar-ring: #E5502E;
+  --border: #2E2E34;
+  --input: #3A3A41;
+  --ring: #FF4F1A;
+  --rule: #EFEBE3;
+  --brand: #FF4F1A;
+  --brand-strong: #FF7A50;
+  --brand-foreground: #0C0C0E;
+  --sm-accent: #E2481A;
+  --sm-ink-accent: #8A88FF;
+  --chart-2: #EFEBE3;
+  --chart-3: #8A88FF;
+  --sidebar: #121215;
+  --sidebar-foreground: #EFEBE3;
+  --sidebar-primary: #EFEBE3;
+  --sidebar-primary-foreground: #0C0C0E;
+  --sidebar-accent: #222227;
+  --sidebar-accent-foreground: #EFEBE3;
+  --sidebar-border: #2E2E34;
+  --sidebar-ring: #FF4F1A;
   --hue-red: #E06A55;
   --hue-rose: #E06A55;
   --hue-green: #4FAE7E;
@@ -498,4 +528,55 @@
 }
 .legal-prose a:hover {
   text-decoration-color: var(--brand);
+}
+
+/* ─── Direction A type scale: condensed Archivo display, uppercase ─── */
+@utility type-display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-variation-settings: "wdth" 72;
+  font-size: clamp(3.6rem, min(17vw, 20svh), 18rem);
+  line-height: 0.82;
+  letter-spacing: -0.035em;
+}
+@utility type-display-md {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-variation-settings: "wdth" 75;
+  font-size: clamp(2.6rem, 8.5vw, 8.5rem);
+  line-height: 0.86;
+  letter-spacing: -0.03em;
+}
+@utility type-display-sm {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-variation-settings: "wdth" 78;
+  font-size: clamp(2rem, 5.5vw, 5rem);
+  line-height: 0.9;
+  letter-spacing: -0.025em;
+}
+@utility type-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-variation-settings: "wdth" 80;
+  font-size: clamp(1.35rem, 2.4vw, 2rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+@utility type-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+
+/* Reduced motion: no smooth-scroll inertia, no CSS loops. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

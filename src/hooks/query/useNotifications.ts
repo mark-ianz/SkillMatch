@@ -3,8 +3,9 @@ import { api } from "@/lib/axios";
 import { Notification } from "@/types/notification.types";
 
 // Fetch notifications
-export function useNotifications(limit: number = 50) {
+export function useNotifications(limit: number = 50, enabled: boolean = true) {
   return useQuery({
+    enabled,
     queryKey: ["notifications", limit],
     queryFn: async () => {
       const response = await api.get<Notification[]>(`/notifications?limit=${limit}`);
