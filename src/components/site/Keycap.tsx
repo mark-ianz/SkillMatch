@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import { Check, Minus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import styles from "./keycap.module.css";
 
@@ -17,6 +18,8 @@ export const KEY_TONES: Record<KeyTone, { top: string; side: string; text: strin
  * A chunky 3D keycap (from the tactile prototype, recoloured to A). Size it
  * with the `--key` custom property (default 76px). Set `interactive` to give
  * it press physics: the face travels down on :active, lifts on hover.
+ * An ancestor's data-state="hit" presses it in and shows a signal check;
+ * "miss" shows a minus tag. Wide keys span two grid columns (--key-gap).
  */
 export default function Keycap({
   tone,
@@ -42,6 +45,13 @@ export default function Keycap({
       <span aria-hidden className={styles.shadow} />
       <span aria-hidden className={styles.side} />
       <span className={styles.top}>{children}</span>
+      {/* state tags, shown by an ancestor's data-state="hit|miss" */}
+      <span aria-hidden className={cn(styles.badge, styles.badgeHit)}>
+        <Check strokeWidth={3.5} />
+      </span>
+      <span aria-hidden className={cn(styles.badge, styles.badgeMiss)}>
+        <Minus strokeWidth={3.5} />
+      </span>
     </span>
   );
 }

@@ -4,7 +4,7 @@ import { forwardRef, useLayoutEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Check, Minus } from "lucide-react";
 import { JobPostPreview } from "@/components/page_specific/explore/job-postings/JobPostPreview";
 import SkillBlock from "@/components/site/SkillBlock";
 import ClientOnly from "@/components/site/ClientOnly";
@@ -110,7 +110,16 @@ function MotionMatch({ blocks, compact }: { blocks: ProfileBlock[]; compact: boo
         s: gsap.quickSetter(el, "scale"),
       }));
 
+      // Layout signature: first/last slot and the field. If the card re-centres or
+      // the tray reflows (client-only content, fonts) without a resize, re-measure.
+      const signature = () => {
+        const a = offsetIn(slotEls[0], stage);
+        const z = offsetIn(slotEls[n - 1], stage);
+        return `${a.x},${a.y},${z.x},${z.y},${field.offsetWidth},${field.offsetHeight},${stage.offsetWidth}`;
+      };
+      let measuredSig = "";
       const measure = () => {
+        measuredSig = signature();
         const f = offsetIn(field, stage);
         const fw = field.offsetWidth;
         const fh = field.offsetHeight;
@@ -161,6 +170,7 @@ function MotionMatch({ blocks, compact }: { blocks: ProfileBlock[]; compact: boo
 
       let lastLanded = -1;
       const render = (t: number) => {
+        if (signature() !== measuredSig) measure();
         let count = 0;
         let score = 0;
         blocks.forEach((b, i) => {
@@ -175,7 +185,8 @@ function MotionMatch({ blocks, compact }: { blocks: ProfileBlock[]; compact: boo
           st.r(fl.rot * (1 - p));
           st.s(fl.scale + (1 - fl.scale) * p);
           const isIn = t >= land(i);
-          blockEls[i].classList.toggle(styles.miss, isIn && !b.counts);
+          const state = isIn ? (b.counts ? "hit" : "miss") : "";
+          if (blockEls[i].dataset.state !== state) blockEls[i].dataset.state = state;
           if (isIn) count = i + 1;
           // score: settled value of every landed block, counting toward the next as it arrives
           const prev = i === 0 ? 0 : scores[i - 1];
@@ -264,10 +275,13 @@ function MotionMatch({ blocks, compact }: { blocks: ProfileBlock[]; compact: boo
       // Late fonts and the client-only card change layout after the first measure.
       let raf = 0;
       const ro = new ResizeObserver(() => {
+        // re-seat the blocks now (cheap), then let ScrollTrigger re-measure the pin
+        measure();
+        render(tl.time());
         cancelAnimationFrame(raf);
         raf = requestAnimationFrame(() => ScrollTrigger.refresh());
       });
-      stage.querySelectorAll<HTMLElement>("[data-field], [data-tray], [data-head]").forEach((el) => ro.observe(el));
+      stage.querySelectorAll<HTMLElement>("[data-field], [data-tray], [data-head], [data-card]").forEach((el) => ro.observe(el));
       document.fonts?.ready.then(() => ScrollTrigger.refresh());
 
       return () => {
@@ -428,11 +442,24 @@ function ProfileCard({
     <div className="rounded-card border-2 border-ink bg-bone p-2.5 sm:p-3">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-1 pb-2">
         <p className="type-eyebrow font-semibold">Your profile</p>
-        <p className={cn("text-xs", blocks.every((b) => b.counts) && "hidden")}>
-          <span className="font-semibold">Colour</span> counts · <span className="font-semibold">Grey</span> isn&apos;t on this post
+        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+          <span className="inline-flex items-center gap-1">
+            <span aria-hidden className="grid size-4 place-items-center rounded-full border-2 border-ink bg-signal">
+              <Check className="size-2.5" strokeWidth={4} />
+            </span>
+            On this post
+          </span>
+          {blocks.some((b) => !b.counts) && (
+            <span className="inline-flex items-center gap-1">
+              <span aria-hidden className="grid size-4 place-items-center rounded-full border-2 border-ink bg-bone">
+                <Minus className="size-2.5" strokeWidth={4} />
+              </span>
+              Not required
+            </span>
+          )}
         </p>
       </div>
-      <ol data-tray className={cn(styles.tray, "flex flex-wrap rounded-xl bg-[#E3DDD1] p-2.5")} aria-label="Profile on this application">
+      <ol data-tray className={cn(styles.tray, "rounded-xl bg-[#E3DDD1]")} aria-label="Profile on this application">
         {blocks.map((b, i) => (
           <li
             key={b.id}
@@ -444,11 +471,11 @@ function ProfileCard({
               {b.label}
               {i < landed ? (b.counts ? ", counts" : ", not on this post") : ""}
             </span>
-            {inSlots && <SkillBlock block={b} className={cn(!b.counts && styles.miss)} />}
+            {inSlots && <SkillBlock block={b} />}
           </li>
         ))}
       </ol>
-      <div data-theme="light" inert className="mt-2.5 [&_[class*=gap-1]]:flex-wrap">
+      <div data-theme="light" inert className="mt-2.5 [&_[class*=gap-1]]:flex-wrap [&>div]:min-h-[12.75rem] sm:[&>div]:min-h-0">
         <ClientOnly fallback={<div className="h-[9.5rem] rounded-lg bg-background" />}>
           <JobPostPreview job={job} isSelected={isSelected} className="hover:scale-100" />
         </ClientOnly>
