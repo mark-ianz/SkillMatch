@@ -41,16 +41,16 @@ const NEEDS = [
 
 export function StartSection() {
   return (
-    <section data-bg={BUTTER} className="relative overflow-x-clip py-[14vh] text-[#0C0C0E]" style={{ backgroundColor: BUTTER }}>
+    <section data-bg={BUTTER} className="relative overflow-x-clip py-[14vh] text-ink" style={{ backgroundColor: BUTTER }}>
       <div className="mx-auto grid max-w-[1400px] gap-12 px-4 sm:px-8 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-16">
         <div>
           <h2 className={styles.displayMd}>
             <span className="block">FOUR THINGS</span>
             <span className="block">TO START.</span>
           </h2>
-          <ol className="mt-10 border-t-2 border-[#0C0C0E]">
+          <ol className="mt-10 border-t-2 border-ink">
             {NEEDS.map((r) => (
-              <li key={r.n} data-need className="group grid grid-cols-[3.5rem_1fr] items-baseline gap-x-4 border-b-2 border-[#0C0C0E] py-5 sm:grid-cols-[5rem_1fr]">
+              <li key={r.n} data-need className="group grid grid-cols-[3.5rem_1fr] items-baseline gap-x-4 border-b-2 border-ink py-5 sm:grid-cols-[5rem_1fr]">
                 <span className="font-mono text-sm">{r.n}</span>
                 <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
                   <span className={cn(styles.rowTitle, "transition-transform duration-300 [transition-timing-function:var(--ease-out)] group-hover:translate-x-2")}>
@@ -68,11 +68,11 @@ export function StartSection() {
             <span className="text-sm font-semibold">Student onboarding</span>
             <ExampleTag />
           </div>
-          <div className="grid overflow-hidden rounded-[22px] border-2 border-[#0C0C0E] bg-[#0C0C0E] text-base sm:grid-cols-[0.9fr_1.1fr]">
+          <div className="grid overflow-hidden rounded-[22px] border-2 border-ink bg-ink text-base sm:grid-cols-[0.9fr_1.1fr]">
             <div data-theme="dark" inert className={cn(styles.stepsRail, "bg-ink py-2 text-bone")}>
               <RenderSteps type="applicant" />
             </div>
-            <div data-theme="light" inert className="space-y-5 bg-[#F8F5EF] p-5 text-[#0C0C0E] sm:p-6">
+            <div data-theme="light" inert className="space-y-5 bg-[#F8F5EF] p-5 text-ink sm:p-6">
               <div>
                 <p className="mb-2 text-sm font-semibold">Skills</p>
                 <SearchSkill selectedSkills={["React", "TypeScript", "SQL"]} onSkillsChange={noop} />
@@ -96,12 +96,12 @@ export function StartSection() {
 
 export function LoopSection() {
   return (
-    <section data-bg="#0C0C0E" className="relative overflow-x-clip py-[14vh] text-[#EFEBE3]" style={{ backgroundColor: "#0C0C0E" }}>
+    <section data-bg="#0C0C0E" className="relative overflow-x-clip py-[14vh] text-bone" style={{ backgroundColor: "#0C0C0E" }}>
       <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <h2 className={styles.displayMd}>
             <span className="block">STAY IN</span>
-            <span className="block text-[#FF4F1A]">THE LOOP.</span>
+            <span className="block text-signal">THE LOOP.</span>
           </h2>
           <ExampleTag />
         </div>
@@ -146,11 +146,11 @@ function LoopColumn({
   return (
     <div data-parallax={speed} className={cn("min-w-0", className)}>
       <div className="mb-4 flex items-center gap-3">
-        <Icon className="size-5 text-[#FF4F1A]" />
+        <Icon className="size-5 text-signal" />
         <h3 className={styles.colTitle}>{title}</h3>
       </div>
-      <p className="mb-4 text-sm text-[#EFEBE3]/65">{note}</p>
-      <div data-theme="light" inert className="min-h-64 space-y-3 rounded-[22px] bg-[#EFEBE3] p-3 text-[#0C0C0E]">
+      <p className="mb-4 text-sm text-bone/65">{note}</p>
+      <div data-theme="light" inert className="min-h-64 space-y-3 rounded-[22px] bg-bone p-3 text-ink">
         <ClientOnly>{children}</ClientOnly>
       </div>
     </div>
@@ -164,21 +164,21 @@ export function CompanySection() {
     .sort((x, y) => y.score - x.score)
     .slice(0, 3);
   return (
-    <section data-bg={COBALT} className="relative overflow-x-clip py-[14vh] text-[#EFEBE3]" style={{ backgroundColor: COBALT }}>
+    <section data-bg={COBALT} className="relative overflow-x-clip py-[14vh] text-bone" style={{ backgroundColor: COBALT }}>
       <div className="mx-auto grid max-w-[1400px] gap-12 px-4 sm:px-8 lg:grid-cols-[1fr_1.2fr] lg:items-center">
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.18em]">For companies</p>
           <h2 className={cn(styles.displayMd, "mt-4")}>
             <span className="block">HIRING?</span>
             <span className="block">SEE WHO</span>
-            <span className="block text-[#FFD23F]">FITS.</span>
+            <span className="block text-butter">FITS.</span>
           </h2>
           <ul className="mt-8 space-y-2 text-lg leading-snug">
             <li>Post an OJT opening. An admin approves it.</li>
             <li>Applicants ranked by course + skills.</li>
             <li>Schedule interviews with a Google Meet link.</li>
           </ul>
-          <Link href="/company" className={cn(styles.pill, styles.pillLarge, "mt-8 bg-[#EFEBE3] text-[#0C0C0E]")}>
+          <Link href="/company" className={cn(styles.pill, styles.pillLarge, "mt-8 bg-bone text-ink")}>
             SkillMatch for companies <ArrowUpRight className="size-5" aria-hidden />
           </Link>
         </div>
@@ -194,7 +194,7 @@ export function CompanySection() {
                 <span className={styles.rankScore} data-rank-score={score}>
                   {score}
                 </span>
-                <div data-theme="light" inert className={cn("min-h-40 min-w-0 text-left text-[#0C0C0E]", styles.applicantSkin)}>
+                <div data-theme="light" inert className={cn("min-h-40 min-w-0 text-left text-ink", styles.applicantSkin)}>
                   <ClientOnly>
                   <ApplicantCard
                     applicant={a}
@@ -222,7 +222,7 @@ export function CompanySection() {
 
 export function FreeSection() {
   return (
-    <section data-bg="#FF4F1A" data-free className="relative flex min-h-[85svh] items-center overflow-x-clip py-[12vh] text-[#0C0C0E]" style={{ backgroundColor: "#FF4F1A" }}>
+    <section data-bg="#FF4F1A" data-free className="relative flex min-h-[85svh] items-center overflow-x-clip py-[12vh] text-ink" style={{ backgroundColor: "#FF4F1A" }}>
       <div className="mx-auto flex w-full max-w-[1400px] flex-col items-start gap-6 px-4 sm:px-8 lg:flex-row lg:items-end lg:justify-between">
         <p data-zero className={styles.zero} aria-label="Zero pesos">
           ₱0
@@ -244,24 +244,24 @@ export function FaqTeaser() {
   const all = faqCategories.flatMap((c) => c.questions);
   const picks = FAQ_IDS.map((id) => all.find((q) => q.id === id)).filter((q): q is NonNullable<typeof q> => Boolean(q));
   return (
-    <section data-bg="#EFEBE3" className="relative overflow-x-clip py-[14vh] text-[#0C0C0E]" style={{ backgroundColor: "#EFEBE3" }}>
+    <section data-bg="#EFEBE3" className="relative overflow-x-clip py-[14vh] text-ink" style={{ backgroundColor: "#EFEBE3" }}>
       <div className="mx-auto grid max-w-[1400px] gap-10 px-4 sm:px-8 lg:grid-cols-[1fr_1.4fr]">
         <div>
           <h2 className={styles.displayMd}>
             <span className="block">ASKED</span>
             <span className="block">OFTEN.</span>
           </h2>
-          <Link href="/faqs" className={cn(styles.pill, "mt-8 border-2 border-[#0C0C0E] text-[#0C0C0E]")}>
+          <Link href="/faqs" className={cn(styles.pill, "mt-8 border-2 border-ink text-ink")}>
             All FAQs <ArrowUpRight className="size-4" aria-hidden />
           </Link>
         </div>
-        <Accordion type="single" collapsible defaultValue={picks[0]?.id} className="border-t-2 border-[#0C0C0E]">
+        <Accordion type="single" collapsible defaultValue={picks[0]?.id} className="border-t-2 border-ink">
           {picks.map((q) => (
-            <AccordionItem key={q.id} value={q.id} className="border-b-2 border-[#0C0C0E]">
+            <AccordionItem key={q.id} value={q.id} className="border-b-2 border-ink">
               <AccordionTrigger
                 className={cn(
                   styles.faqQ,
-                  "rounded-none py-6 text-left hover:no-underline focus-visible:ring-2 focus-visible:ring-[#FF4F1A] [&>svg]:size-6 [&>svg]:text-[#0C0C0E]"
+                  "rounded-none py-6 text-left hover:no-underline focus-visible:ring-2 focus-visible:ring-signal [&>svg]:size-6 [&>svg]:text-ink"
                 )}
               >
                 {q.question}
@@ -281,14 +281,14 @@ const CLOSING = "LET'S MATCH YOU.";
 
 export function Closing() {
   return (
-    <section data-bg="#0C0C0E" data-closing className="relative overflow-x-clip pb-[12vh] pt-[16vh] text-[#EFEBE3]" style={{ backgroundColor: "#0C0C0E" }}>
+    <section data-bg="#0C0C0E" data-closing className="relative overflow-x-clip pb-[12vh] pt-[16vh] text-bone" style={{ backgroundColor: "#0C0C0E" }}>
       <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
         <h2 className={styles.closing} aria-label={CLOSING}>
           {CLOSING.split(" ").map((word, wi) => (
             <span key={wi} className="inline-block whitespace-nowrap" aria-hidden>
               {word.split("").map((ch, ci) => (
                 <span key={ci} className="inline-block overflow-hidden align-bottom">
-                  <span data-char className={cn("inline-block", wi === 2 && "text-[#FF4F1A]")}>
+                  <span data-char className={cn("inline-block", wi === 2 && "text-signal")}>
                     {ch}
                   </span>
                 </span>
@@ -298,10 +298,10 @@ export function Closing() {
           ))}
         </h2>
         <div data-closing-cta className="mt-10 flex flex-wrap items-center gap-4">
-          <Link href="/signup?type=applicant" className={cn(styles.pill, styles.pillXL, "bg-[#FF4F1A] text-[#0C0C0E]")}>
+          <Link href="/signup?type=applicant" className={cn(styles.pill, styles.pillXL, "bg-signal text-ink")}>
             Create student account <ArrowUpRight className="size-6" aria-hidden />
           </Link>
-          <Link href="/signin?type=applicant" className={cn(styles.pill, styles.pillLarge, "border-2 border-[#EFEBE3]/40 text-[#EFEBE3]")}>
+          <Link href="/signin?type=applicant" className={cn(styles.pill, styles.pillLarge, "border-2 border-bone/40 text-bone")}>
             Sign in
           </Link>
         </div>
