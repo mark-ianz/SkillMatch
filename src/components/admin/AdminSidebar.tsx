@@ -148,8 +148,6 @@ export default function AdminSidebar() {
         </Sheet>
       </div>
 
-      {/* Mobile spacer */}
-      <div className="md:hidden h-14" />
     </>
   );
 }

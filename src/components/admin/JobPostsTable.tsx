@@ -92,11 +92,11 @@ export default function JobPostsTable() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
+      <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex w-full flex-col items-start gap-2 sm:w-auto sm:flex-row sm:items-center">
           <span className="text-sm font-medium">Filter by Status:</span>
           <Select value={statusFilter} onValueChange={setStatusFilter}>
-            <SelectTrigger className="w-[180px]">
+            <SelectTrigger className="w-full sm:w-[180px]">
               <SelectValue placeholder="All Statuses" />
             </SelectTrigger>
             <SelectContent>
@@ -114,7 +114,7 @@ export default function JobPostsTable() {
         </div>
       </div>
 
-      <div className="border rounded-lg">
+      <div className="hidden border rounded-lg sm:block">
         <Table>
           <TableHeader>
             <TableRow>
@@ -165,6 +165,49 @@ export default function JobPostsTable() {
             )}
           </TableBody>
         </Table>
+      </div>
+
+      <div className="space-y-3 sm:hidden">
+        {jobPosts && jobPosts.length > 0 ? (
+          jobPosts.map((job) => (
+            <article key={job.job_post_id} className="space-y-3 rounded-card border bg-card p-4 text-card-foreground">
+              <div className="flex min-w-0 items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <h2 className="break-words font-semibold">{job.job_title}</h2>
+                  <p className="break-words text-sm text-muted-foreground">{job.company_name}</p>
+                </div>
+                <Button
+                  variant="outline"
+                  size="icon"
+                  aria-label={`View ${job.job_title} details`}
+                  onClick={() => setSelectedJobPost(job)}
+                >
+                  <Ellipsis className="h-4 w-4" />
+                </Button>
+              </div>
+              <dl className="grid grid-cols-2 gap-x-3 gap-y-3 text-sm">
+                <div>
+                  <dt className="text-xs font-medium uppercase text-muted-foreground">Work Type</dt>
+                  <dd className="mt-1"><Badge variant="outline">{job.work_arrangement}</Badge></dd>
+                </div>
+                <div>
+                  <dt className="text-xs font-medium uppercase text-muted-foreground">Positions</dt>
+                  <dd>{job.available_positions}</dd>
+                </div>
+                <div>
+                  <dt className="text-xs font-medium uppercase text-muted-foreground">Status</dt>
+                  <dd className="mt-1">{getStatusBadge(job.job_post_status_id)}</dd>
+                </div>
+                <div>
+                  <dt className="text-xs font-medium uppercase text-muted-foreground">Date Posted</dt>
+                  <dd>{format(new Date(job.created_at), "MMM d, yyyy")}</dd>
+                </div>
+              </dl>
+            </article>
+          ))
+        ) : (
+          <div className="rounded-card border bg-card px-4 py-10 text-center text-sm text-muted-foreground">No job posts found</div>
+        )}
       </div>
 
       {selectedJobPost && (
