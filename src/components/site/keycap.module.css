@@ -98,10 +98,10 @@
   right: calc(var(--k) * -0.12);
   display: grid;
   place-items: center;
-  width: max(18px, calc(var(--k) * 0.32));
-  height: max(18px, calc(var(--k) * 0.32));
+  width: max(var(--badge-min, 18px), calc(var(--k) * 0.32));
+  height: max(var(--badge-min, 18px), calc(var(--k) * 0.32));
   border-radius: 999px;
-  border: 2px solid #0c0c0e;
+  border: var(--badge-border, 2px) solid #0c0c0e;
   opacity: 0;
   transform: scale(0.4);
   transition:
