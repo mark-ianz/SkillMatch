@@ -364,7 +364,7 @@ export default function TactileLab() {
         <div className="mx-auto max-w-6xl">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-5"><div><p className="mb-3 font-mono text-xs uppercase tracking-[0.18em]">A view from the other side</p><h2 className={styles.h2}>good fits,<br/>seen clearly.</h2></div><Link href="/company" className={styles.textLink}>Explore the company side ↗</Link></div>
           <p className="mb-4 text-xs font-semibold uppercase tracking-[0.16em] opacity-60">Example applicants · ranked by match</p>
-          <div className="overflow-hidden rounded-3xl border border-[#141B2D]/10 bg-white p-3 sm:p-6"><RankedApplicantsMockup /></div>
+          <div className="overflow-hidden rounded-3xl border border-[#141B2D]/10 bg-white p-3 sm:p-6"><RankedApplicantsMockup visualTone="tactile" /></div>
           <div className="mt-8 grid gap-6 lg:grid-cols-2"><div><h3 className="mb-3 text-2xl font-bold">Post an opening</h3><p className="mb-4 max-w-md text-sm opacity-70">Approved companies can create OJT posts with course, skill and work arrangement details.</p><div className="overflow-hidden rounded-3xl border border-[#141B2D]/10 bg-white p-3"><JobPostMockup /></div></div><div><h3 className="mb-3 text-2xl font-bold">Set up an interview</h3><p className="mb-4 max-w-md text-sm opacity-70">Schedule a date and type. Online interviews can include a Google Meet link.</p><div className="overflow-hidden rounded-3xl border border-[#141B2D]/10 bg-white p-3"><InterviewMockup /></div></div></div>
         </div>
       </section>

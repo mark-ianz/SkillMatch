@@ -28,6 +28,7 @@ import { getMatchBadgeColor } from "@/lib/applicant-matching.utils";
 
 interface ApplicantCardProps {
   applicant: ApplicationWithUserDetails;
+  visualTone?: "default" | "tactile";
   showMatchPercentage?: boolean;
   matchPercentage?: number;
   onScheduleInterview: (applicant: ApplicationWithUserDetails) => void;
@@ -39,6 +40,7 @@ interface ApplicantCardProps {
 
 export function ApplicantCard({
   applicant,
+  visualTone = "default",
   showMatchPercentage = false,
   matchPercentage,
   onScheduleInterview,
@@ -83,7 +85,7 @@ export function ApplicantCard({
         <div className="flex items-start gap-3 sm:gap-4">
           <Avatar className="h-10 w-10 sm:h-12 sm:w-12 shrink-0">
             <AvatarImage src={undefined} alt={applicant.user_name} />
-            <AvatarFallback className="bg-green-600 text-white">
+            <AvatarFallback className={visualTone === "tactile" ? "bg-[#2B3CFF] text-[#F4F1EA]" : "bg-green-600 text-white"}>
               {applicant.user_name
                 .split(" ")
                 .map((n) => n[0])
@@ -186,9 +188,7 @@ export function ApplicantCard({
               {showMatchPercentage && matchPercentage !== undefined && (
                 <Badge
                   variant="outline"
-                  className={`text-xs font-semibold ${getMatchBadgeColor(
-                    matchPercentage
-                  )}`}
+                  className={`text-xs font-semibold ${visualTone === "tactile" ? "border-[#141B2D]/20 bg-[#FFD23F] text-[#141B2D]" : getMatchBadgeColor(matchPercentage)}`}
                 >
                   <Target className="mr-1 h-3 w-3" />
                   {matchPercentage}% Match
@@ -197,7 +197,7 @@ export function ApplicantCard({
               {applicant.skills && (
                 <Badge
                   variant="secondary"
-                  className="text-xs bg-green-50 text-green-700 border-green-200"
+                  className={`text-xs ${visualTone === "tactile" ? "border-[#141B2D]/15 bg-[#F4F1EA] text-[#141B2D]" : "bg-green-50 text-green-700 border-green-200"}`}
                 >
                   Skills: {applicant.skills.split(",").slice(0, 3).join(", ")}
                 </Badge>

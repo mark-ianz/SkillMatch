@@ -22,7 +22,7 @@ const noop = () => {};
  * then switch to the dashboard's "Show Best Matches" order, scored by the same
  * calculateMatchPercentage the company sees.
  */
-export function RankedApplicantsMockup() {
+export function RankedApplicantsMockup({ visualTone = "default" }: { visualTone?: "default" | "tactile" }) {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.3 });
@@ -82,6 +82,7 @@ export function RankedApplicantsMockup() {
               >
                 <ApplicantCard
                   applicant={a}
+                  visualTone={visualTone}
                   showMatchPercentage={best}
                   matchPercentage={score}
                   onScheduleInterview={noop}
