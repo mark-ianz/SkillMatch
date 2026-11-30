@@ -6,7 +6,7 @@ import signup_general from "@/images/auth/signup_general.jpg";
 import signin_general from "@/images/auth/signin_general.jpg";
 import { usePathname, useSearchParams } from "next/navigation";
 /* import { Skeleton } from "@/components/ui/skeleton"; */
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Check, ChevronDown } from "lucide-react";
 
 export default function LayoutContent() {
@@ -16,6 +16,7 @@ export default function LayoutContent() {
   const isApplicant = searchQuery.get("type") === "applicant";
   const isSignup = pathName.includes("signup");
   const [isExpanded, setIsExpanded] = useState(false);
+  const reduceMotion = useReducedMotion();
 
   const imageSrc = isSignup ? signup_general : signin_general;
 
@@ -41,13 +42,12 @@ export default function LayoutContent() {
       ];
 
   return (
-    <div className="flex flex-col md:flex-row">
+    <div className="min-h-dvh bg-bone text-ink md:flex">
       <div
-        className="relative hidden md:flex items-start w-1/2 overflow-hidden bg-cover bg-center justify-center pt-20"
+        className="relative hidden min-h-dvh w-1/2 items-start justify-center overflow-hidden bg-ink px-10 pt-20 text-bone md:flex"
         style={{ backgroundImage: `url(${imageSrc.src})` }}
       >
-        {/* flat ink overlay (no gradients) */}
-        <div className="absolute inset-0 bg-[#141B2D]/80" />
+        <div className="absolute inset-0 bg-ink/90" />
 
         <AnimatePresence mode="wait">
           <motion.div
@@ -55,11 +55,11 @@ export default function LayoutContent() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-20 max-w-md px-8 text-[#F6F2EA]"
+            transition={{ duration: reduceMotion ? 0 : 0.4, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-20 max-w-xl px-4 text-bone"
           >
-            <p className="text-balance text-4xl font-semibold leading-[1.05] tracking-[-0.03em]">{tagline}</p>
-            <p className="mt-3 text-sm text-[#F6F2EA]/75">{description}</p>
+            <p className="type-display-sm text-balance">{tagline}</p>
+            <p className="mt-4 max-w-md text-base text-bone/80">{description}</p>
 
             {/* Benefits Accordion */}
             <motion.div
@@ -68,7 +68,7 @@ export default function LayoutContent() {
             >
               <button
                 onClick={() => setIsExpanded(!isExpanded)}
-                className="flex cursor-pointer gap-2 rounded-sm transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E5502E]"
+                className="mt-8 flex cursor-pointer gap-2 rounded-pill border border-bone/40 px-4 py-2 transition-transform duration-[var(--dur-press)] ease-out hover:-translate-y-0.5 active:scale-[.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-butter"
                 aria-expanded={isExpanded}
               >
                 <span className="text-sm font-medium">
@@ -76,7 +76,7 @@ export default function LayoutContent() {
                 </span>
                 <motion.div
                   animate={{ rotate: isExpanded ? 180 : 0 }}
-                  transition={{ duration: 0.3 }}
+                  transition={{ duration: reduceMotion ? 0 : 0.22, ease: [0.23, 1, 0.32, 1] }}
                 >
                   <ChevronDown className="w-5 h-5" />
                 </motion.div>
@@ -88,7 +88,7 @@ export default function LayoutContent() {
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: "auto", opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.3, ease: "easeInOut" }}
+                    transition={{ duration: reduceMotion ? 0 : 0.22, ease: [0.77, 0, 0.175, 1] }}
                     className="overflow-hidden"
                   >
                     <div className="pb-4 space-y-4 mt-4">
@@ -97,17 +97,17 @@ export default function LayoutContent() {
                           key={index}
                           initial={{ opacity: 0, x: -20 }}
                           animate={{ opacity: 1, x: 0 }}
-                          transition={{ delay: index * 0.05 }}
+                          transition={{ delay: reduceMotion ? 0 : index * 0.05, duration: reduceMotion ? 0 : 0.22, ease: [0.23, 1, 0.32, 1] }}
                           className="flex gap-3"
                         >
                           <div className="mt-0.5">
-                            <Check className="w-4 h-4 text-[#E5502E]" />
+                            <Check className="w-4 h-4 text-signal" />
                           </div>
                           <div className="flex-1">
                             <p className="text-sm font-medium">
                               {benefit.title}
                             </p>
-                            <p className="text-xs text-[#F6F2EA]/70 mt-0.5">
+                            <p className="mt-0.5 text-xs text-bone/75">
                               {benefit.description}
                             </p>
                           </div>
@@ -122,7 +122,7 @@ export default function LayoutContent() {
         </AnimatePresence>
       </div>
 
-      <div className="w-full md:w-1/2 min-h-dvh flex flex-col bg-background">
+      <div className="flex min-h-dvh w-full flex-col justify-center bg-bone px-2 py-8 md:w-1/2 md:px-8">
         <AuthTabs />
       </div>
     </div>
