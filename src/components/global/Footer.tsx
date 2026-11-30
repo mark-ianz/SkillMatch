@@ -7,7 +7,7 @@ import LogoOnly from "./LogoOnly";
 const linkClass =
   "rounded-sm text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
-const columns: { title: string; links: { label: string; href: string }[] }[] = [
+export const FOOTER_COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
   {
     title: "SkillMatch",
     links: [
@@ -49,7 +49,7 @@ export default function Footer() {
             </p>
           </div>
 
-          {columns.map((col) => (
+          {FOOTER_COLUMNS.map((col) => (
             <nav key={col.title} aria-label={col.title} className="md:col-span-2">
               <p className="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-muted-foreground">
                 {col.title}

@@ -14,6 +14,8 @@ import { cn } from "@/lib/utils";
 import { useSmoothScroll } from "../useSmoothScroll";
 import { DEMO_JOB, MARQUEE_SKILLS, MATCH_TOKENS, STEP_SCORES, TRACKER_STAGES, breakdownAfter } from "../shared";
 import styles from "./kinetic.module.css";
+import { Closing, CompanySection, FaqTeaser, FreeSection, LoopSection, StartSection } from "./sections";
+import { APPLICATION_STATUS_CONFIG } from "@/const/applicationStatusConfig";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -157,14 +159,59 @@ export default function KineticLab() {
           });
         });
 
-        /* 6. Giant section headings: a slow horizontal slide while in view. */
-        gsap.utils.toArray<HTMLElement>("[data-slide]").forEach((el) => {
-          gsap.fromTo(
-            el,
-            { xPercent: 6 },
-            { xPercent: -6, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } }
-          );
+        /* 7. Start: rows wipe in left-to-right (one beat), the onboarding panel drifts. */
+        gsap.from("[data-need]", {
+          clipPath: "inset(0 100% 0 0)",
+          duration: 1,
+          ease: "expo.out",
+          stagger: 0.08,
+          scrollTrigger: { trigger: "[data-need]", start: "top 80%" },
         });
+        gsap.fromTo("[data-start-panel]", { y: 60 }, { y: -40, ease: "none", scrollTrigger: { trigger: "[data-start-panel]", start: "top bottom", end: "bottom top", scrub: true } });
+
+        /* 8. Loop: three columns at three speeds. */
+        if (window.matchMedia("(min-width: 768px)").matches) gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((col) => {
+          const speed = Number(col.dataset.parallax ?? 0);
+          gsap.fromTo(col, { y: -speed * 14 }, { y: speed * 14, ease: "none", scrollTrigger: { trigger: col, start: "top bottom", end: "bottom top", scrub: true } });
+        });
+
+        /* 9. Companies: ranked cards slide in (lead first), scores count up with them. */
+        gsap.from("[data-rank]", {
+          x: 90,
+          opacity: 0,
+          duration: 0.9,
+          ease: "expo.out",
+          stagger: 0.1,
+          scrollTrigger: { trigger: "[data-rank]", start: "top 80%" },
+        });
+        gsap.utils.toArray<HTMLElement>("[data-rank-score]").forEach((el, i) => {
+          const target = Number(el.dataset.rankScore ?? 0);
+          const c = { v: 0 };
+          gsap.to(c, {
+            v: target,
+            duration: 1.1,
+            delay: 0.15 + i * 0.1,
+            ease: "power3.out",
+            onUpdate: () => {
+              el.textContent = String(Math.round(c.v));
+            },
+            scrollTrigger: { trigger: el, start: "top 85%" },
+          });
+        });
+
+        /* 10. ₱0 grows into place across the section. */
+        gsap.fromTo(
+          "[data-zero]",
+          { scale: 0.55, rotate: -8, xPercent: -6 },
+          { scale: 1, rotate: 0, xPercent: 0, ease: "none", transformOrigin: "0% 100%", scrollTrigger: { trigger: "[data-free]", start: "top bottom", end: "center center", scrub: 0.6 } }
+        );
+
+        /* 11. Closing: letters rise from the centre out, then the CTAs; wordmark lifts at the end. */
+        const close = gsap.timeline({ scrollTrigger: { trigger: "[data-closing]", start: "top 70%" } });
+        close
+          .from("[data-char]", { yPercent: 110, duration: 1, ease: "expo.out", stagger: { each: 0.03, from: "center" } })
+          .from("[data-closing-cta] > *", { y: 20, opacity: 0, duration: 0.8, ease: "expo.out", stagger: 0.08 }, 0.45);
+        gsap.fromTo("[data-wordmark]", { yPercent: 60 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: "[data-closing]", start: "bottom bottom+=500", end: "bottom bottom", scrub: true } });
 
         return () => setStep(MATCH_TOKENS.length);
       });
@@ -236,7 +283,7 @@ export default function KineticLab() {
 
       {/* ───────── MATCH (pinned) ───────── */}
       <section id="match" data-match data-pin data-bg={SIGNAL} className="relative h-[100svh] overflow-hidden text-[#0C0C0E]">
-        <div className="mx-auto grid h-full max-w-[1400px] grid-rows-[auto_1fr] gap-4 px-4 py-6 sm:px-8 lg:grid-cols-[1.1fr_1fr] lg:grid-rows-1 lg:items-center lg:gap-10">
+        <div className="mx-auto grid h-full max-w-[1400px] grid-cols-[minmax(0,1fr)] grid-rows-[auto_1fr] gap-4 px-4 py-6 sm:px-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:grid-rows-1 lg:items-center lg:gap-10">
           <div data-match-title className={styles.displayMd}>
             <span className="block">COURSE&nbsp;40.</span>
             <span className="block">SKILLS&nbsp;60.</span>
@@ -245,7 +292,7 @@ export default function KineticLab() {
             </span>
           </div>
 
-          <div className="flex min-h-0 flex-col items-stretch justify-center gap-4">
+          <div className="flex min-h-0 min-w-0 flex-col items-stretch justify-center gap-4">
             <div className="flex items-end justify-between gap-4">
               <p className="text-xs font-semibold uppercase tracking-[0.18em]">Match</p>
               <p className={styles.score} aria-live="polite">
@@ -254,7 +301,7 @@ export default function KineticLab() {
                 <span className="text-[0.35em] align-top">%</span>
               </p>
             </div>
-            <div className="origin-top rounded-xl bg-[#EFEBE3] p-1 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.6)]">
+            <div className="min-w-0 origin-top overflow-hidden rounded-xl bg-[#EFEBE3] p-1 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.6)] [&_[class*=gap-1]]:flex-wrap">
               <div inert>
                 <JobPostPreview job={job} isSelected={breakdown.score >= 70} className="hover:scale-100" />
               </div>
@@ -283,9 +330,11 @@ export default function KineticLab() {
         </div>
       </section>
 
+      <StartSection />
+
       {/* ───────── AFTER YOU APPLY (stacking cards) ───────── */}
       <section id="after" data-lower data-bg={BONE} className="relative overflow-x-clip pb-[16vh] pt-[14vh] text-[#0C0C0E]">
-        <h2 data-slide className={cn(styles.displayMd, "whitespace-nowrap px-4 sm:px-8")}>
+        <h2 className={cn(styles.displayMd, "px-4 sm:px-8")}>
           AFTER YOU APPLY →
         </h2>
         <div className="mx-auto mt-10 max-w-[1200px] px-3 sm:px-6">
@@ -337,13 +386,17 @@ export default function KineticLab() {
           })}
         </div>
 
-        <div className="mx-auto mt-[6vh] flex max-w-[1200px] flex-wrap items-end justify-between gap-6 px-4 sm:px-8">
-          <p className={styles.displaySm}>Free for QCU students.</p>
-          <Link href="/signup?type=applicant" className={cn(styles.pill, styles.pillLarge, "bg-[#0C0C0E] text-[#EFEBE3]")}>
-            Create student account <ArrowUpRight className="size-5" aria-hidden />
-          </Link>
-        </div>
+        <p className="mx-auto mt-[4vh] max-w-[1200px] px-4 text-sm opacity-70 sm:px-8">
+          A company can also mark an application {APPLICATION_STATUS_CONFIG[3].label}, and you can choose{" "}
+          {APPLICATION_STATUS_CONFIG[12].label.toLowerCase()}.
+        </p>
       </section>
+
+      <LoopSection />
+      <CompanySection />
+      <FreeSection />
+      <FaqTeaser />
+      <Closing />
     </div>
   );
 }

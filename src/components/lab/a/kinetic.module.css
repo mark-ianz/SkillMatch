@@ -158,3 +158,82 @@
     animation: none;
   }
 }
+
+/* ─── Round 4 sections ─── */
+.rowTitle,
+.colTitle,
+.rankScore,
+.zero,
+.closing,
+.wordmark,
+.faqQ {
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.rowTitle {
+  display: inline-block;
+  font-size: clamp(1.8rem, 4.5vw, 3.6rem);
+  font-variation-settings: "wdth" 75;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+.colTitle {
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  font-variation-settings: "wdth" 80;
+  letter-spacing: -0.01em;
+}
+.rankScore {
+  min-width: 2.2ch;
+  font-size: clamp(2.6rem, 6vw, 5.5rem);
+  font-variation-settings: "wdth" 66;
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.zero {
+  font-size: clamp(9rem, 38vw, 34rem);
+  font-variation-settings: "wdth" 62;
+  line-height: 0.78;
+  letter-spacing: -0.06em;
+  transform-origin: 0% 100%;
+}
+.faqQ {
+  font-size: clamp(1.25rem, 2.6vw, 2.2rem);
+  font-variation-settings: "wdth" 82;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+.closing {
+  font-size: clamp(3.4rem, 13.5vw, 13rem);
+  font-variation-settings: "wdth" 68;
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+}
+.wordmark {
+  font-size: clamp(4rem, 19vw, 19rem);
+  font-variation-settings: "wdth" 70;
+  line-height: 1;
+  padding-top: 0.04em;
+  letter-spacing: -0.045em;
+  text-align: center;
+  color: #ff4f1a;
+  white-space: nowrap;
+}
+.pillXL {
+  padding: 1em 1.6em;
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+}
+.footLink {
+  color: rgba(239, 235, 227, 0.8);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: color 200ms ease, text-decoration-color 200ms ease;
+}
+.footLink:hover,
+.footLink:focus-visible {
+  color: #efebe3;
+  text-decoration-color: currentColor;
+}
