@@ -230,7 +230,7 @@ export function FreeSection() {
         </p>
         <div className="max-w-md pb-4">
           <p className={styles.displaySm}>No fees.</p>
-          <p className="mt-3 text-lg leading-snug">Not for students. Not for companies. Nothing on SkillMatch is paid.</p>
+          <p className="mt-3 text-lg leading-snug">Not for students. Not for companies partnered with QCU and approved by an admin. Nothing on SkillMatch is paid.</p>
         </div>
       </div>
     </section>
