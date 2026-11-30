@@ -6,6 +6,7 @@ import { calculateMatchPercentage } from "@/lib/applicant-matching.utils";
 import { DemoFrame } from "@/components/site/Section";
 import { cn } from "@/lib/utils";
 import { ApplicantCard } from "@/components/page_specific/company/view_job_post/ApplicantCard";
+import styles from "./companyLandingDemo.module.css";
 
 const noop = () => {};
 
@@ -19,7 +20,7 @@ export function CompanyLandingDemo() {
       <div className="mt-5 grid gap-3 sm:grid-cols-2"><label className="text-xs font-semibold">Job title<div className="mt-1 rounded-xl border border-border bg-background p-3 text-sm font-normal">Data Analyst Intern</div></label><label className="text-xs font-semibold">Work arrangement<div className="mt-1 rounded-xl border border-border bg-background p-3 text-sm font-normal">On-site · Quezon City</div></label><label className="text-xs font-semibold sm:col-span-2">Required skills<div className="mt-1 rounded-xl border border-border bg-background p-3 text-sm font-normal">SQL, Excel, Python, Power BI</div></label></div>
       <p className="mt-4 text-sm text-muted-foreground">Your post goes live after admin approval.</p>
     </DemoFrame>
-    <DemoFrame className="overflow-hidden border border-border p-5 sm:p-7">
+    <DemoFrame className={cn(styles.applicantCards, "overflow-hidden border border-border p-5 sm:p-7")}>
       <div className="flex items-center justify-between gap-3"><div><p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Example · Applicants</p><h3 className="mt-1 font-display text-2xl">Best fit, at the top.</h3></div><button onClick={() => setBest(!best)} aria-pressed={best} className="rounded-pill bg-ink px-4 py-2 text-xs font-semibold text-bone transition-transform active:scale-[.97]">{best ? "Best matches" : "Recent first"}</button></div>
       <ol className="mt-4 space-y-3">{applicants.slice(0, 3).map(({ applicant, score }) => <li key={applicant.application_id}><ApplicantCard applicant={applicant} showMatchPercentage={best} matchPercentage={score} onScheduleInterview={noop} onViewProfile={noop} onStatusChange={noop} onSelectApplicant={noop} onReject={noop} /></li>)}</ol>
       <p className="mt-3 text-xs text-muted-foreground">Course fit 40% · Required skills 60%</p>

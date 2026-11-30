@@ -13,8 +13,21 @@ export const metadata: Metadata = {
 export default function CompanyLandingPage() {
   return <>
     <Section tone="ink" className="min-h-[76vh] py-[10vh] md:py-[14vh]">
-        <div className="grid min-w-0 items-center gap-10 lg:grid-cols-[.85fr_1.15fr]">
-        <div className="min-w-0"><p className="type-eyebrow text-butter">For QCU partner companies</p><h1 className="type-display mt-5 max-w-2xl break-words text-[clamp(2.1rem,11vw,3rem)] sm:text-[clamp(3.6rem,min(17vw,20svh),18rem)]">Meet your next <span className="text-signal">great intern.</span></h1><p className="mt-6 max-w-lg text-lg leading-relaxed text-bone/80">Post OJT roles. See applicants ranked by course and skills. Build your next team with QCU.</p><div className="mt-8 flex flex-wrap gap-3"><PillLink href="/signup?type=company" size="lg">Register your company</PillLink><PillLink href="/signin?type=company" variant="outline" size="lg">Company sign in</PillLink></div><p className="mt-5 text-sm text-bone/70">Partnered with Quezon City University.</p></div>
+        <div className="grid min-w-0 items-start gap-10 lg:grid-cols-[.85fr_1.15fr]">
+        <div className="@container min-w-0">
+          <p className="type-eyebrow text-butter">For QCU partner companies</p>
+          <h1 className="type-display mt-5 max-w-2xl text-[clamp(2.1rem,16cqw,9rem)]">
+            Meet your next <span className="text-signal">great intern.</span>
+          </h1>
+          <p className="mt-6 max-w-lg text-lg leading-relaxed text-bone/80">
+            Post OJT roles. See applicants ranked by course and skills. Build your next team with QCU.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <PillLink href="/signup?type=company" size="lg">Register your company</PillLink>
+            <PillLink href="/signin?type=company" variant="outline" size="lg">Company sign in</PillLink>
+          </div>
+          <p className="mt-5 text-sm text-bone/70">Partnered with Quezon City University.</p>
+        </div>
         <div className="min-w-0 rounded-panel bg-cobalt p-4 sm:p-6"><CompanyLandingDemo /></div>
       </div>
     </Section>
