@@ -14,6 +14,7 @@ import { cn } from "@/lib/utils";
 import { useSmoothScroll } from "../useSmoothScroll";
 import { DEMO_JOB, MARQUEE_SKILLS, MATCH_TOKENS, STEP_SCORES, TRACKER_STAGES, breakdownAfter } from "../shared";
 import styles from "./kinetic.module.css";
+import ClientOnly from "../ClientOnly";
 import { Closing, CompanySection, FaqTeaser, FreeSection, LoopSection, StartSection } from "./sections";
 import { APPLICATION_STATUS_CONFIG } from "@/const/applicationStatusConfig";
 
@@ -202,8 +203,8 @@ export default function KineticLab() {
         /* 10. ₱0 grows into place across the section. */
         gsap.fromTo(
           "[data-zero]",
-          { scale: 0.55, rotate: -8, xPercent: -6 },
-          { scale: 1, rotate: 0, xPercent: 0, ease: "none", transformOrigin: "0% 100%", scrollTrigger: { trigger: "[data-free]", start: "top bottom", end: "center center", scrub: 0.6 } }
+          { scale: 0.55, rotate: -8 },
+          { scale: 1, rotate: 0, ease: "none", transformOrigin: "0% 100%", scrollTrigger: { trigger: "[data-free]", start: "top bottom", end: "center center", scrub: 0.6 } }
         );
 
         /* 11. Closing: letters rise from the centre out, then the CTAs; wordmark lifts at the end. */
@@ -233,7 +234,23 @@ export default function KineticLab() {
 
       ScrollTrigger.refresh();
     }, root);
-    return () => ctx.revert();
+    // Client-only demo content and late fonts change the page height after the
+    // triggers are measured; re-measure (debounced) whenever it does.
+    let raf = 0;
+    let lastH = 0;
+    const ro = new ResizeObserver(() => {
+      const h = root.current?.offsetHeight ?? 0;
+      if (Math.abs(h - lastH) < 2) return;
+      lastH = h;
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => ScrollTrigger.refresh());
+    });
+    if (root.current) ro.observe(root.current);
+    return () => {
+      ro.disconnect();
+      cancelAnimationFrame(raf);
+      ctx.revert();
+    };
   }, []);
 
   const breakdown = breakdownAfter(step);
@@ -302,8 +319,10 @@ export default function KineticLab() {
               </p>
             </div>
             <div className="min-w-0 origin-top overflow-hidden rounded-xl bg-[#EFEBE3] p-1 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.6)] [&_[class*=gap-1]]:flex-wrap">
-              <div inert>
-                <JobPostPreview job={job} isSelected={breakdown.score >= 70} className="hover:scale-100" />
+              <div inert className="min-h-[9.5rem]">
+                <ClientOnly>
+                  <JobPostPreview job={job} isSelected={breakdown.score >= 70} className="hover:scale-100" />
+                </ClientOnly>
               </div>
             </div>
             <ul className="flex flex-wrap gap-2" aria-label="Your skills">
@@ -365,12 +384,16 @@ export default function KineticLab() {
                   <div className="flex items-end justify-end">
                     {s.id === 9 && (
                       <div inert className="w-full max-w-xl rotate-[-1.5deg] text-left text-foreground">
-                        <ApplicationCard application={DEMO_APPLICATIONS[0]} statusConfig={statusConfig["9"]} />
+                        <ClientOnly fallback={<div className="h-72" />}>
+                          <ApplicationCard application={DEMO_APPLICATIONS[0]} statusConfig={statusConfig["9"]} />
+                        </ClientOnly>
                       </div>
                     )}
                     {s.id === 10 && (
                       <div inert className="w-full max-w-md rotate-[1.5deg] text-left text-foreground">
-                        <NotificationCard notification={{ ...DEMO_NOTIFICATIONS[2], is_read: false }} />
+                        <ClientOnly fallback={<div className="h-28" />}>
+                          <NotificationCard notification={{ ...DEMO_NOTIFICATIONS[2], is_read: false }} />
+                        </ClientOnly>
                       </div>
                     )}
                     {s.id !== 9 && s.id !== 10 && (

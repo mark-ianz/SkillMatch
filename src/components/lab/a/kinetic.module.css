@@ -237,3 +237,29 @@
   color: #efebe3;
   text-decoration-color: currentColor;
 }
+
+/* ₱0: keep the whole glyph inside the section (its bar overhangs the stem). */
+.zero {
+  padding-left: 0.1em;
+}
+
+/* Applicant cards in the lab: A's palette instead of the app's greens.
+   Scoped to this module; the real ApplicantCard is unchanged elsewhere. */
+.applicantSkin :global([data-slot="avatar-fallback"]) {
+  background-color: #0c0c0e;
+  color: #efebe3;
+}
+.applicantSkin :global([data-slot="badge"]) {
+  background-color: transparent;
+  color: #0c0c0e;
+  border-color: rgba(12, 12, 14, 0.25);
+}
+.applicantSkin :global([data-slot="badge"][class*="font-semibold"]) {
+  background-color: #ff4f1a;
+  color: #0c0c0e;
+  border-color: #ff4f1a;
+}
+.applicantSkin :global([class*="bg-indigo-50"]),
+.applicantSkin :global([class*="bg-muted"]) {
+  background-color: #efebe3;
+}

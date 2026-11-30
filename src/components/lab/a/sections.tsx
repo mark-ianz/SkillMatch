@@ -17,6 +17,7 @@ import { faqCategories } from "@/const/faqs";
 import { calculateMatchPercentage } from "@/lib/applicant-matching.utils";
 import { cn } from "@/lib/utils";
 import styles from "./kinetic.module.css";
+import ClientOnly from "../ClientOnly";
 
 const noop = () => {};
 
@@ -150,8 +151,8 @@ function LoopColumn({
         <h3 className={styles.colTitle}>{title}</h3>
       </div>
       <p className="mb-4 text-sm text-[#EFEBE3]/65">{note}</p>
-      <div inert className="space-y-3 rounded-[22px] bg-[#EFEBE3] p-3 text-[#141B2D]">
-        {children}
+      <div inert className="min-h-64 space-y-3 rounded-[22px] bg-[#EFEBE3] p-3 text-[#141B2D]">
+        <ClientOnly>{children}</ClientOnly>
       </div>
     </div>
   );
@@ -194,7 +195,8 @@ export function CompanySection() {
                 <span className={styles.rankScore} data-rank-score={score}>
                   {score}
                 </span>
-                <div inert className="min-w-0 text-left text-[#141B2D]">
+                <div inert className={cn("min-h-40 min-w-0 text-left text-[#141B2D]", styles.applicantSkin)}>
+                  <ClientOnly>
                   <ApplicantCard
                     applicant={a}
                     showMatchPercentage
@@ -205,6 +207,7 @@ export function CompanySection() {
                     onSelectApplicant={noop}
                     onReject={noop}
                   />
+                  </ClientOnly>
                 </div>
                 <span className="sr-only">Rank {i + 1}</span>
               </li>
@@ -227,7 +230,7 @@ export function FreeSection() {
         </p>
         <div className="max-w-md pb-4">
           <p className={styles.displaySm}>No fees.</p>
-          <p className="mt-3 text-lg leading-snug">Not for students. Not for partner companies. Nothing on SkillMatch is paid.</p>
+          <p className="mt-3 text-lg leading-snug">Not for students. Not for companies. Nothing on SkillMatch is paid.</p>
         </div>
       </div>
     </section>

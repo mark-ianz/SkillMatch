@@ -9,13 +9,13 @@ export const faqCategories: FAQCategory[] = [
         id: "what-is-skillmatch",
         question: "What is SkillMatch?",
         answer:
-          "An OJT and internship board for Quezon City University students. QCU-partnered companies post openings; students apply and follow each application through to an offer.",
+          "An OJT and internship board for Quezon City University students. Companies approved by a SkillMatch admin post openings; students apply and follow each application through to an offer.",
       },
       {
         id: "who-can-use-skillmatch",
         question: "Who can sign up?",
         answer:
-          "Students whose email is on QCU's student records, and companies that are partnered with QCU and approved by a SkillMatch admin.",
+          "Students whose email is on QCU's student records, and companies approved by a SkillMatch admin.",
       },
       {
         id: "how-to-create-account",
@@ -104,8 +104,7 @@ export const faqCategories: FAQCategory[] = [
         id: "company-partnership",
         question: "How can my company join?",
         answer:
-          "SkillMatch is for companies partnered with QCU. Register, then upload your MOU, letter of intent, company profile and business documents (business permit, mayor's permit, DTI and BIR registration). An admin reviews them before you can post. Not yet a partner? Contact QCU first.",
-        link: { href: "https://qcu.edu.ph/contact-us/", label: "qcu.edu.ph/contact-us" },
+          "Register, then upload your MOU, letter of intent, company profile and business documents (business permit, mayor's permit, DTI and BIR registration). An admin reviews them before you can post.",
       },
       {
         id: "company-rejected",
