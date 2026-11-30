@@ -5,7 +5,7 @@ import TextLogo from "./TextLogo";
 import { Roles } from "@/types/role.types";
 import { Badge } from "../ui/badge";
 
-export default function DynamicLogo({ role }: { role?: Roles }) {
+export default function DynamicLogo({ role, showTag = true }: { role?: Roles; showTag?: boolean }) {
   const text = {
     applicant: "For students",
     company: "For companies",
@@ -24,7 +24,7 @@ export default function DynamicLogo({ role }: { role?: Roles }) {
         <LogoOnly />
         <TextLogo />
       </Link>
-      {role && (
+      {role && showTag && (
         <Badge
           variant="outline"
           className="m-0 hidden rounded-sm border-border text-[0.65rem] font-medium uppercase tracking-[0.08em] text-muted-foreground sm:inline-flex"
