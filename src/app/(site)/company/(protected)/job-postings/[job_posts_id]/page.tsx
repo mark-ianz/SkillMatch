@@ -191,7 +191,7 @@ export default function JobDetailsPage() {
   if (isLoading || isLoadingJobPost) {
     return (
       <div className="min-h-screen container max-w-5xl px-3 sm:px-4">
-        <div className="border-b bg-white">
+        <div className="border-b bg-card">
           <div className="py-4">
             <Skeleton className="h-10 w-32" />
           </div>

@@ -76,7 +76,7 @@ export function ApplicationCard({
               src={application.company_image || undefined}
               alt={application.company_name}
             />
-            <AvatarFallback className="rounded-lg bg-gradient-to-br from-green-600 to-emerald-600 text-white">
+            <AvatarFallback className="rounded-lg bg-signal text-ink">
               {application.company_name
                 .split(" ")
                 .map((n) => n[0])

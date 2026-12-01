@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Menu, Home, Search, Briefcase, Building2, FileText, Bell, Info, Users, Rss, ClipboardList, Settings, Sparkles, Bookmark, LogOut, Clock } from "lucide-react";
+import { Menu, Home, Search, Briefcase, Building2, FileText, Bell, Info, Users, Rss, ClipboardList, Settings, Sparkles, Bookmark, LogOut, Clock, HelpCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -18,8 +18,8 @@ import { useNotifications } from "@/hooks/query/useNotifications";
 import { useHeaderProfile } from "@/hooks/query/useProfile";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import Image from "next/image";
-import logo from "@/images/logo/SkillMatch.png";
+import LogoSkillMatch from "@/components/global/LogoSkillMatch";
+import ThemeToggle from "@/components/site/ThemeToggle";
 
 export default function MobileMenu() {
   const [open, setOpen] = useState(false);
@@ -29,7 +29,8 @@ export default function MobileMenu() {
   const status_id = session?.user?.status_id;
   const role = getRoleName(role_id);
   const isActive = status_id === 1 || role_id === 2;
-  const { data: notifications = [] } = useNotifications(20);
+  // signed-out visitors have no notifications to poll
+  const { data: notifications = [] } = useNotifications(20, Boolean(session?.user));
   const unreadCount = notifications.filter((n) => !n.is_read).length;
 
   // Get profile data for authenticated users
@@ -82,14 +83,11 @@ export default function MobileMenu() {
       </SheetTrigger>
       <SheetContent side="right" className="w-[300px] sm:w-[340px] p-0 flex flex-col">
         {/* Header with Logo */}
-        <div className={cn(
-          "p-4 border-b",
-          isCompany ? "bg-gradient-to-r from-skillmatch-primary-blue/10 to-transparent" : "bg-gradient-to-r from-skillmatch-primary-green/10 to-transparent"
-        )}>
+        <div className="p-4 border-b border-border">
           <SheetHeader className="text-left">
             <div className="flex items-center gap-3">
-              <Image src={logo} alt="SkillMatch" width={32} height={32} className="rounded-lg" />
-              <SheetTitle className="text-lg">SkillMatch</SheetTitle>
+              <LogoSkillMatch className="[&_svg]:size-8 [&>span]:text-[1.35rem]" />
+              <SheetTitle className="sr-only">SkillMatch menu</SheetTitle>
             </div>
           </SheetHeader>
         </div>
@@ -135,14 +133,17 @@ export default function MobileMenu() {
                     </>
                   )}
                   <NavLink href="/about" icon={Info}>
-                    About Us
+                    About
+                  </NavLink>
+                  <NavLink href="/faqs" icon={HelpCircle}>
+                    FAQs
                   </NavLink>
                   {isCompanyPath && (
                     <NavLink href="/company#benefits" icon={Sparkles}>
                       Benefits
                     </NavLink>
                   )}
-                  <NavLink href={isCompanyPath ? "/company#how-it-works" : "/#how-it-works"} icon={Info}>
+                  <NavLink href={isCompanyPath ? "/company#how-it-works" : "/#match"} icon={Info}>
                     How It Works
                   </NavLink>
                   <NavLink href={isCompanyPath ? "/" : "/company"} icon={Users}>
@@ -246,21 +247,21 @@ export default function MobileMenu() {
             <>
               {!role_id ? (
                 <div className="space-y-2">
+                  <div className="flex items-center justify-between px-1 pb-1 text-sm font-medium">
+                    Theme
+                    <ThemeToggle />
+                  </div>
                   <Button asChild variant="outline" className="w-full">
                     <Link href={`/signin?type=${userType}`} onClick={handleLinkClick}>
-                      Sign In
+                      Sign in
                     </Link>
                   </Button>
                   <Button
                     asChild
-                    className={cn(
-                      "w-full bg-skillmatch-primary-green text-skillmatch-light hover:bg-skillmatch-primary-green/90",
-                      userType === "company" &&
-                        "bg-skillmatch-primary-blue hover:bg-skillmatch-primary-blue/90"
-                    )}
+                    className="w-full bg-primary text-primary-foreground transition-colors hover:bg-brand hover:text-brand-foreground"
                   >
                     <Link href={`/signup?type=${userType}`} onClick={handleLinkClick}>
-                      Get Started
+                      {userType === "company" ? "Register company" : "Create account"}
                     </Link>
                   </Button>
                 </div>
@@ -281,8 +282,8 @@ export default function MobileMenu() {
                       )}>
                         <AvatarImage src={profile?.avatarUrl || ""} alt={profile?.name || "User"} />
                         <AvatarFallback className={cn(
-                          "text-white font-medium",
-                          isCompany ? "bg-skillmatch-primary-blue" : "bg-skillmatch-primary-green"
+                          "font-medium",
+                          isCompany ? "bg-cobalt text-bone" : "bg-signal text-ink"
                         )}>
                           {profile?.name?.charAt(0)?.toUpperCase() || "U"}
                         </AvatarFallback>
@@ -300,8 +301,8 @@ export default function MobileMenu() {
                       )}>
                         <AvatarImage src={profile?.avatarUrl || ""} alt={profile?.name || "User"} />
                         <AvatarFallback className={cn(
-                          "text-white font-medium",
-                          isCompany ? "bg-skillmatch-primary-blue" : "bg-skillmatch-primary-green"
+                          "font-medium",
+                          isCompany ? "bg-cobalt text-bone" : "bg-signal text-ink"
                         )}>
                           {profile?.name?.charAt(0)?.toUpperCase() || "U"}
                         </AvatarFallback>

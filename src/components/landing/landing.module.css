@@ -1,0 +1,326 @@
+.root {
+  overflow-x: clip;
+}
+
+/* Film grain: a static noise tile, not a gradient. */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+.display,
+.displayMd,
+.displaySm,
+.stageTitle,
+.score,
+.heroType,
+.matchType,
+.stageNumber {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.display {
+  font-size: clamp(4.2rem, min(21vw, 22svh), 21rem);
+  font-stretch: 72%;
+  font-variation-settings: "wdth" 72;
+  line-height: 0.8;
+  letter-spacing: -0.035em;
+}
+
+.displayMd {
+  font-size: clamp(3rem, 10vw, 9.5rem);
+  font-variation-settings: "wdth" 75;
+  line-height: 0.84;
+  letter-spacing: -0.03em;
+}
+
+.displaySm {
+  font-size: clamp(2.2rem, 6vw, 5.5rem);
+  font-variation-settings: "wdth" 78;
+  line-height: 0.9;
+  letter-spacing: -0.025em;
+}
+
+.stageTitle {
+  font-size: clamp(2.6rem, 7vw, 6.5rem);
+  font-variation-settings: "wdth" 70;
+  line-height: 0.86;
+  letter-spacing: -0.03em;
+}
+
+.stageNumber {
+  font-size: clamp(8rem, 26vw, 22rem);
+  font-variation-settings: "wdth" 62;
+  line-height: 0.75;
+  opacity: 0.18;
+}
+
+.score {
+  font-size: clamp(3.4rem, 13vw, 12rem);
+  font-variation-settings: "wdth" 66;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Buttons: instant press feedback, hover only on real pointers. */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  border-radius: 999px;
+  padding: 0.6em 1.1em;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: transform 160ms var(--ease-out), background-color 200ms ease, color 200ms ease;
+}
+.pillLarge {
+  padding: 0.85em 1.4em;
+  font-size: 1.05rem;
+}
+.pill:active {
+  transform: scale(0.97);
+}
+.pill:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pill:hover {
+    transform: translateY(-2px);
+  }
+  .pill:hover:active {
+    transform: scale(0.97);
+  }
+}
+
+.navLink {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: transparent;
+  transition: text-decoration-color 200ms ease, color 200ms ease;
+}
+.navLink:hover,
+.navLink:focus-visible {
+  color: #efebe3;
+  text-decoration-color: currentColor;
+}
+
+/* ─── Round 4 sections ─── */
+.rowTitle,
+.colTitle,
+.rankScore,
+.zero,
+.closing,
+.wordmark,
+.faqQ {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.rowTitle {
+  display: inline-block;
+  font-size: clamp(1.8rem, 4.5vw, 3.6rem);
+  font-variation-settings: "wdth" 75;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+.colTitle {
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  font-variation-settings: "wdth" 80;
+  letter-spacing: -0.01em;
+}
+.rankScore {
+  min-width: 2.2ch;
+  font-size: clamp(2.6rem, 6vw, 5.5rem);
+  font-variation-settings: "wdth" 66;
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.zero {
+  font-size: clamp(9rem, 38vw, 34rem);
+  font-variation-settings: "wdth" 62;
+  line-height: 0.78;
+  letter-spacing: -0.06em;
+  transform-origin: 0% 100%;
+}
+.faqQ {
+  font-size: clamp(1.25rem, 2.6vw, 2.2rem);
+  font-variation-settings: "wdth" 82;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+.closing {
+  font-size: clamp(3.4rem, 13.5vw, 13rem);
+  font-variation-settings: "wdth" 68;
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+}
+.wordmark {
+  font-size: clamp(4rem, 19vw, 19rem);
+  font-variation-settings: "wdth" 70;
+  line-height: 1;
+  padding-top: 0.04em;
+  letter-spacing: -0.045em;
+  text-align: center;
+  color: #ff4f1a;
+  white-space: nowrap;
+}
+.pillXL {
+  padding: 1em 1.6em;
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+}
+.footLink {
+  color: rgba(239, 235, 227, 0.8);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: color 200ms ease, text-decoration-color 200ms ease;
+}
+.footLink:hover,
+.footLink:focus-visible {
+  color: #efebe3;
+  text-decoration-color: currentColor;
+}
+
+/* ₱0: keep the whole glyph inside the section (its bar overhangs the stem). */
+.zero {
+  padding-left: 0.1em;
+}
+
+/* Applicant cards in the lab: A's palette instead of the app's greens.
+   Rendered inside a [data-theme="light"] scope so every pair is controlled:
+   ink on card (#F8F5EF) 17:1, ink on signal 6:1, bone avatar on ink 17:1. */
+.applicantSkin :global([data-slot="avatar-fallback"]) {
+  background-color: #0c0c0e;
+  color: #efebe3;
+}
+.applicantSkin :global([data-slot="badge"]) {
+  background-color: transparent;
+  color: #0c0c0e;
+  border-color: rgba(12, 12, 14, 0.3);
+}
+.applicantSkin :global([data-slot="badge"][class*="font-semibold"]) {
+  background-color: #ff4f1a;
+  color: #0c0c0e;
+  border-color: #ff4f1a;
+}
+.applicantSkin :global([class*="bg-indigo-50"]) {
+  background-color: #efebe3;
+  border-color: rgba(12, 12, 14, 0.2);
+}
+.applicantSkin :global([class*="text-indigo-"]) {
+  color: #0c0c0e;
+}
+
+
+/* ─── Hero + match stage ─── */
+.stage {
+  height: calc(100svh - var(--header-h));
+  min-height: 540px;
+}
+.heroStatic {
+  min-height: calc(100svh - var(--header-h));
+}
+.heroType {
+  font-size: min(19vw, 15svh);
+  font-variation-settings: "wdth" 72;
+  line-height: 0.8;
+  letter-spacing: -0.035em;
+}
+.matchType {
+  font-size: clamp(2rem, min(11vw, 6svh), 4.75rem);
+  font-variation-settings: "wdth" 75;
+  line-height: 0.86;
+  letter-spacing: -0.03em;
+}
+.score {
+  font-size: clamp(3rem, min(17vw, 9svh), 7rem);
+}
+@media (min-width: 1024px) {
+  .heroType {
+    font-size: min(11.2vw, 20svh);
+  }
+  .matchType {
+    font-size: clamp(3rem, 6vw, 7.5rem);
+  }
+  .score {
+    font-size: clamp(5rem, 10vw, 11rem);
+  }
+}
+
+/* Keycap size: one value for hero and slot (the hero scales it up). */
+.stage,
+.tray {
+  --key: 50px;
+}
+@media (max-width: 359px) {
+  .stage,
+  .tray {
+    --key: 46px;
+  }
+}
+@media (min-width: 1024px) {
+  .stage,
+  .tray {
+    --key: 68px;
+  }
+}
+/* The tray is a strict grid: one column per key, wide (text) keys span two.
+   Each slot includes the keycap's extrusion, so a landed key fills it exactly. */
+.tray {
+  --key-gap: 10px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, var(--key));
+  gap: calc(var(--key) * 0.12 + 10px) var(--key-gap);
+  grid-auto-flow: row dense;
+  justify-content: start;
+  padding: 14px 12px 12px;
+}
+.slot {
+  position: relative;
+  width: var(--key);
+  height: calc(var(--key) * 1.11);
+  border-radius: calc(var(--key) * 0.24);
+  outline: 2px dashed rgba(12, 12, 14, 0.4);
+  outline-offset: -2px;
+}
+.slotWide {
+  grid-column: span 2;
+  width: auto;
+}
+.slot[data-state="hit"],
+.slot[data-state="miss"] {
+  outline-color: transparent;
+}
+
+/* Idle float in the hero only; stops the moment the scene starts moving. */
+.stage[data-phase="hero"] .bob {
+  animation: bob 5.5s ease-in-out infinite;
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+
+/* Onboarding rail on the ink panel: its step chip pairs the accent with a
+   light chip; use the light-scope accent there (5.6:1 on the chip). */
+.stepsRail :global(.text-skillmatch-primary-green) {
+  color: #b33410;
+}

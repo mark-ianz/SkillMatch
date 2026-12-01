@@ -17,11 +17,11 @@ import {
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { CompanyProfile as CompanyProfileType } from "@/types/company.types";
-import { formatDate } from "date-fns";
 import CompanyEmptyImage from "./CompanyEmptyImage";
 import { CopyLinkButton } from "@/components/common/button/CopyLinkButton";
 import LinkWithIcon from "@/components/global/LinkWithIcon";
 import { SaveCompanyButton } from "./SaveCompanyButton";
+import { useEffect, useState } from "react";
 
 export function CompanyProfile({
   className,
@@ -32,10 +32,23 @@ export function CompanyProfile({
   company: CompanyProfileType;
   isFullView?: boolean;
 }) {
-  const baseUrl =
-    process.env.NEXT_PUBLIC_FRONTEND_BASE_URL ||
-    (typeof window !== "undefined" ? window.location.origin : "");
+  const [baseUrl, setBaseUrl] = useState(
+    process.env.NEXT_PUBLIC_FRONTEND_BASE_URL || ""
+  );
+  useEffect(() => {
+    if (!process.env.NEXT_PUBLIC_FRONTEND_BASE_URL) {
+      setBaseUrl(window.location.origin);
+    }
+  }, []);
   const companyUrl = `${baseUrl}/view/company/${company.company_id}`;
+  const foundedDate = company.date_founded
+    ? new Intl.DateTimeFormat("en-US", {
+        timeZone: "UTC",
+        month: "long",
+        day: "2-digit",
+        year: "numeric",
+      }).format(new Date(company.date_founded))
+    : "Not provided";
 
   return (
     <Card className={cn("p-4 sm:p-6 shadow-sm", className)}>
@@ -220,10 +233,7 @@ export function CompanyProfile({
                 Founded
               </p>
               <p className="text-sm text-foreground">
-                {formatDate(
-                  company?.date_founded || new Date(),
-                  "MMMM dd, yyyy"
-                )}
+                {foundedDate}
               </p>
             </div>
           </div>

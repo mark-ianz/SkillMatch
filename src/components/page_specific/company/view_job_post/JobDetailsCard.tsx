@@ -12,6 +12,7 @@ import {
   XCircle,
   Building2,
 } from "lucide-react";
+import { CompanyFallbackSVG } from "@/components/common/fallback/ImageFallback";
 import Image from "next/image";
 import Location from "@/components/page_specific/explore/job-postings/sub-components/Location";
 import { getJobStatusConfig } from "@/const/jobStatusConfig";
@@ -50,13 +51,19 @@ export function JobDetailsCard({
             <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 flex-1">
               {/* Company Logo */}
               <div className="relative flex-shrink-0">
-                <Image
-                  width={80}
-                  height={80}
-                  src={jobPost.company_image || ""}
-                  alt={jobPost.company_name || "Company Logo"}
-                  className="w-16 h-16 sm:w-20 sm:h-20 rounded-lg object-cover border shadow-sm"
-                />
+                {jobPost.company_image ? (
+                  <Image
+                    width={80}
+                    height={80}
+                    src={jobPost.company_image}
+                    alt={jobPost.company_name || "Company Logo"}
+                    className="w-16 h-16 sm:w-20 sm:h-20 rounded-lg object-cover border shadow-sm"
+                  />
+                ) : (
+                  <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-lg border bg-muted">
+                    <CompanyFallbackSVG />
+                  </div>
+                )}
               </div>
 
               {/* Company Info & Job Title */}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import type { CompanyPost as CompanyPostType } from "@/types/company_post.types";
@@ -26,9 +26,14 @@ export function CompanyPost({ post, isViewing = false }: CompanyPostProps) {
   const [showReactionsModal, setShowReactionsModal] = useState(false);
   const [isContentExpanded, setIsContentExpanded] = useState(false);
 
-  const baseUrl =
-    process.env.NEXT_PUBLIC_FRONTEND_BASE_URL ||
-    (typeof window !== "undefined" ? window.location.origin : "");
+  const [baseUrl, setBaseUrl] = useState(
+    process.env.NEXT_PUBLIC_FRONTEND_BASE_URL || ""
+  );
+  useEffect(() => {
+    if (!process.env.NEXT_PUBLIC_FRONTEND_BASE_URL) {
+      setBaseUrl(window.location.origin);
+    }
+  }, []);
   const postUrl = `${baseUrl}/view/feed/${post.post_id}`;
 
   return (
@@ -42,7 +47,7 @@ export function CompanyPost({ post, isViewing = false }: CompanyPostProps) {
                 src={post.company_image}
                 alt={post.company_name}
               />
-              <AvatarFallback className="bg-primary/10 text-primary font-semibold">
+              <AvatarFallback className="bg-cobalt text-bone font-semibold">
                 {post.company_name.charAt(0).toUpperCase()}
               </AvatarFallback>
             </Avatar>
@@ -65,7 +70,7 @@ export function CompanyPost({ post, isViewing = false }: CompanyPostProps) {
                 )}
               </div>
               <DateDifference
-                className="text-xs text-muted-foreground block"
+                className="text-xs text-bone/80 block"
                 date={post.created_at}
               />
             </div>

@@ -34,7 +34,7 @@ export default async function Layout({ children }: { children: ReactNode }) {
     <>
       <UniversalHeader role="Company"/>
       <MainLayout
-        className="items-center"
+        className="items-center private-app"
         wrapperClassName="items-center flex-col w-full py-0 px-4 sm:px-6"
       >
         <div className="container max-w-5xl py-6 sm:py-10">

@@ -77,22 +77,22 @@ export function SigninForm({ mode }: SigninFormProps) {
     <div className="w-full max-w-md mx-auto flex flex-col items-center">
       {/* Logo */}
       <div className="mb-8 flex justify-center">
-        <LogoSkillMatch className="w-[140px] h-[70px] lg:w-[180px] lg:h-[90px]" />
+        <LogoSkillMatch />
       </div>
 
       {/* Heading */}
       <div className="mb-8 flex items-start flex-col w-full">
-        <h1 className="text-xl lg:text-2xl text-skillmatch-muted-dark">
+        <h1 className="text-xl lg:text-2xl text-foreground font-semibold tracking-[-0.02em]">
           Sign in to SkillMatch as {isApplicant ? "an applicant" : "a company"}
         </h1>
-        <p className="text-skillmatch-muted-dark/60 text-sm lg:text-base">Please enter your credentials to continue</p>
+        <p className="text-muted-foreground text-sm lg:text-base">Please enter your credentials to continue</p>
       </div>
 
       {/* Sign In Form */}
       <form onSubmit={handlePasswordSignin} className="w-full space-y-4">
         {/* Email Input */}
         <div className="space-y-2">
-          <label htmlFor="email" className="text-sm font-medium text-gray-700">
+          <label htmlFor="email" className="text-sm font-medium text-foreground">
             Email
           </label>
           <Input
@@ -113,7 +113,7 @@ export function SigninForm({ mode }: SigninFormProps) {
         <div className="space-y-2">
           <label
             htmlFor="password"
-            className="text-sm font-medium text-gray-700"
+            className="text-sm font-medium text-foreground"
           >
             Password
           </label>
@@ -133,7 +133,7 @@ export function SigninForm({ mode }: SigninFormProps) {
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
               tabIndex={-1}
             >
               {showPassword ? (
@@ -150,7 +150,7 @@ export function SigninForm({ mode }: SigninFormProps) {
           <Link
             target="_blank"
             href="/faqs#forgot-password"
-            className="text-sm text-gray-600 hover:text-gray-900"
+            className="text-sm text-muted-foreground hover:text-foreground"
           >
             Forgot Password?
           </Link>
@@ -163,8 +163,8 @@ export function SigninForm({ mode }: SigninFormProps) {
           className={cn(
             "w-full h-11 text-base font-medium",
             isApplicant
-              ? "bg-skillmatch-primary-green hover:bg-skillmatch-primary-green/90"
-              : "bg-skillmatch-primary-blue hover:bg-skillmatch-primary-blue/90"
+              ? "bg-foreground text-background hover:bg-brand hover:text-brand-foreground"
+              : "bg-foreground text-background hover:bg-brand hover:text-brand-foreground"
           )}
         >
           {isLoading ? (
@@ -181,10 +181,10 @@ export function SigninForm({ mode }: SigninFormProps) {
       {/* Divider */}
       <div className="relative w-full my-6">
         <div className="absolute inset-0 flex items-center">
-          <span className="w-full border-t border-gray-200" />
+          <span className="w-full border-t border-border" />
         </div>
         <div className="relative flex justify-center text-sm">
-          <span className="bg-white px-3 text-gray-500">Or Sign in With</span>
+          <span className="bg-background px-3 text-muted-foreground">Or Sign in With</span>
         </div>
       </div>
 
@@ -193,7 +193,7 @@ export function SigninForm({ mode }: SigninFormProps) {
       <button
         type="button"
         onClick={handleGoogleSignin}
-        className="w-12 h-12 rounded-full border border-gray-200 flex items-center justify-center hover:bg-gray-50 transition-colors mb-6 cursor-pointer"
+        className="w-12 h-12 rounded-full border border-border flex items-center justify-center hover:bg-accent transition-colors mb-6 cursor-pointer"
         aria-label="Sign in with Google"
       >
         <svg className="w-5 h-5" viewBox="0 0 24 24">
@@ -217,15 +217,15 @@ export function SigninForm({ mode }: SigninFormProps) {
       </button>
 
       {/* Sign up link */}
-      <div className="text-sm text-gray-600 text-center">
+      <div className="text-sm text-muted-foreground text-center">
         Don&apos;t have an account?{" "}
         <Link
           href={`/signup?type=${isApplicant ? "applicant" : "company"}`}
           className={cn(
             "font-semibold hover:underline",
             isApplicant
-              ? "text-skillmatch-primary-green"
-              : "text-skillmatch-primary-blue"
+              ? "text-brand-strong"
+              : "text-brand-strong"
           )}
         >
           Sign Up

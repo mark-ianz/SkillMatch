@@ -53,7 +53,7 @@ export default function JobPostsFilter({
           <Filter className="mr-2 h-4 w-4" />
           Filter by Status
           {activeFilterCount > 0 && (
-            <span className="ml-2 bg-primary-blue text-white rounded-full px-2 py-0.5 text-xs">
+            <span className="ml-2 rounded-pill bg-ink px-2 py-0.5 text-xs text-bone">
               {activeFilterCount}
             </span>
           )}

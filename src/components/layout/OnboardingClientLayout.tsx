@@ -2,10 +2,10 @@
 
 import MainLayout from "@/components/layout/MainLayout";
 import RenderSteps from "@/components/page_specific/onboarding/RenderSteps";
-import Image from "next/image";
 import ErrorArray from "@/components/common/ErrorArray";
 import { cn, getStepDetails } from "@/lib/utils";
 import TextLogo from "@/components/global/TextLogo";
+import LogoOnly from "@/components/global/LogoOnly";
 import { useEffect, useState } from "react";
 import useOnboardingStore from "@/store/onboarding/shared.onboarding.store";
 import { steps, employer_steps } from "@/const/steps";
@@ -34,15 +34,11 @@ export default function OnboardingClientLayout({
   }, [currentStep, type]);
 
   return (
-    <MainLayout className="items-center" wrapperClassName="w-full px-3 sm:px-6">
-      <div className="flex flex-col lg:flex-row container border rounded-md shadow-md min-h-[600px] max-w-7xl">
+    <MainLayout className="items-center private-app" wrapperClassName="w-full px-3 sm:px-6">
+      <div className="flex flex-col lg:flex-row container border border-border rounded-panel shadow-md min-h-[600px] max-w-7xl overflow-hidden">
         <div
-          className={cn(
-            "lg:w-1/3 shrink-0 rounded-t-md lg:rounded-l-md lg:rounded-tr-none",
-            type === "applicant"
-              ? " bg-skillmatch-primary-green "
-              : " bg-skillmatch-primary-blue"
-          )}
+          data-theme="dark"
+          className="lg:w-1/3 shrink-0 bg-ink text-bone border border-border"
         >
           <div className="flex flex-col gap-4 py-4 px-4 lg:py-10 lg:px-10">
             <div className="flex flex-col gap-4 lg:gap-12">
@@ -78,13 +74,7 @@ export default function OnboardingClientLayout({
         <div className="grow p-4 lg:p-10 flex flex-col gap-4 lg:gap-6">
           <div className="flex flex-col">
             <div className="flex items-center justify-end">
-              <Image
-                width={75}
-                height={75}
-                src="/logo/SkillMatch.png"
-                alt="SkillMatch Logo"
-                className="w-12 h-12 sm:w-16 sm:h-16 lg:w-[75px] lg:h-[75px]"
-              />
+              <LogoOnly className="size-10 sm:size-12" />
             </div>
             <p className="text-xl sm:text-2xl lg:text-3xl">{currentStepDetails?.title}</p>
           </div>

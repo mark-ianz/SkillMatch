@@ -32,13 +32,13 @@ const statusColors: Record<
   number,
   { bg: string; text: string; label: string }
 > = {
-  1: { bg: "bg-green-100", text: "text-green-700", label: "Active" },
-  2: { bg: "bg-yellow-100", text: "text-yellow-700", label: "Pending" },
-  3: { bg: "bg-red-100", text: "text-red-700", label: "Rejected" },
-  4: { bg: "bg-gray-100", text: "text-gray-700", label: "Disabled" },
-  5: { bg: "bg-blue-100", text: "text-blue-700", label: "Filled" },
-  6: { bg: "bg-gray-100", text: "text-gray-700", label: "Closed" },
-  7: { bg: "bg-purple-100", text: "text-purple-700", label: "Onboarding" },
+  1: { bg: "bg-signal", text: "text-ink", label: "Active" },
+  2: { bg: "bg-butter", text: "text-ink", label: "Pending" },
+  3: { bg: "bg-ink", text: "text-bone", label: "Rejected" },
+  4: { bg: "bg-muted", text: "text-muted-foreground", label: "Disabled" },
+  5: { bg: "bg-cobalt", text: "text-bone", label: "Filled" },
+  6: { bg: "bg-muted", text: "text-muted-foreground", label: "Closed" },
+  7: { bg: "bg-butter", text: "text-ink", label: "Onboarding" },
 };
 
 export default function CompanyJobPostsPage() {
@@ -74,7 +74,7 @@ export default function CompanyJobPostsPage() {
       <div className="container max-w-7xl py-8">
         <div className="mb-8">
           <Skeleton className="h-10 w-64 mb-2" />
-          <Skeleton className="h-5 w-96" />
+          <Skeleton className="h-5 w-full max-w-96" />
         </div>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 mb-8">
           {[1, 2, 3, 4].map((i) => (
@@ -128,7 +128,7 @@ export default function CompanyJobPostsPage() {
             Manage your job posts and track applications
           </p>
         </div>
-        <div className="flex gap-2 sm:gap-3">
+        <div className="flex flex-wrap gap-2 sm:gap-3">
           <JobPostsFilter
             selectedStatuses={selectedStatuses}
             onStatusChange={setSelectedStatuses}

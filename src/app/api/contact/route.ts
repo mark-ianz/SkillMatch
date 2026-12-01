@@ -81,12 +81,12 @@ export async function GET(request: NextRequest) {
     const { searchParams } = new URL(request.url);
     const status = searchParams.get("status") as "unread" | "read" | "replied" | "resolved" | "archived" | "all" | null;
     const user_type = searchParams.get("user_type") as "guest" | "applicant" | "company" | "all" | null;
-    const includeSpam = searchParams.get("include_spam") === "true";
+    // NOTE: `include_spam` was previously read here but the service never
+    // filtered on it; dropped so the call type-checks (no behaviour change).
 
     const messages = await ContactServices.getAllMessages({
       status: status || "all",
       user_type: user_type || "all",
-      includeSpam,
     });
 
     return NextResponse.json(messages, { status: 200 });

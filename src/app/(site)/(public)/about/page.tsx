@@ -1,447 +1,163 @@
 import type { Metadata } from "next";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import {
-  Target,
-  Users,
-  Heart,
-  TrendingUp,
-  Shield,
-  Sparkles,
-  CheckCircle2,
-  Globe,
-  Mail,
-  ArrowRight,
-} from "lucide-react";
-import Link from "next/link";
+import Section from "@/components/site/Section";
+import PillLink from "@/components/site/PillLink";
+import { AdminDemo, CompanyDemo, StudentDemo } from "@/components/about/AboutDemos";
+import { COURSE_WEIGHT, SKILLS_WEIGHT, scoreMatch } from "@/lib/applicant-matching.utils";
+import { DEMO_APPLICANTS, DEMO_DATA_JOB } from "@/components/site/demo/demo-fixtures";
 
-// SEO Metadata
 export const metadata: Metadata = {
-  title: "About SkillMatch | QCU OJT Placement Platform",
+  title: "About",
   description:
-    "Learn about SkillMatch, the exclusive OJT placement platform connecting Quezon City University students with verified partner companies. Discover our mission, values, and impact.",
-  keywords: [
-    "SkillMatch",
-    "Quezon City University",
-    "QCU",
-    "OJT platform",
-    "internship placement",
-    "student employment",
-    "career development",
-    "partner companies",
-    "Manila internships",
-  ],
-  authors: [{ name: "SkillMatch Team" }],
-  creator: "SkillMatch",
-  publisher: "SkillMatch",
+    "SkillMatch is an OJT and internship board for Quezon City University students and QCU-partnered companies, built as a student project at QCU.",
+  alternates: { canonical: "/about" },
   openGraph: {
-    title: "About SkillMatch - QCU&apos;s Premier OJT Placement Platform",
+    title: "About SkillMatch",
     description:
-      "Connecting 3,000+ QCU students with 200+ verified partner companies. Learn about our mission to bridge education and industry.",
-    type: "website",
-    locale: "en_PH",
-    url: "https://skillmatch.com/about",
-    siteName: "SkillMatch",
-    images: [
-      {
-        url: "/og-about.jpg",
-        width: 1200,
-        height: 630,
-        alt: "SkillMatch - About Us",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "About SkillMatch | QCU OJT Placement Platform",
-    description:
-      "Connecting QCU students with verified partner companies for meaningful OJT experiences.",
-    images: ["/og-about.jpg"],
-  },
-  alternates: {
-    canonical: "https://skillmatch.com/about",
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
+      "An OJT board for Quezon City University: students find openings that fit their course and skills, companies see applicants ranked by fit.",
+    url: "/about",
   },
 };
 
+const example = DEMO_APPLICANTS.find((a) => a.application_id === "a_a") ?? DEMO_APPLICANTS[0];
+const breakdown = scoreMatch(example, DEMO_DATA_JOB);
+
+const ROLES = [
+  { n: "01", who: "Students", line: "Find openings that fit your course and skills. Apply, then track every stage.", demo: <StudentDemo /> },
+  { n: "02", who: "Companies", line: "Post an opening. See applicants ranked. Schedule interviews.", demo: <CompanyDemo /> },
+];
+
 export default function AboutPage() {
-  // JSON-LD Structured Data for SEO
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "SkillMatch",
-    url: "https://skillmatch.com",
-    logo: "https://skillmatch.com/logo.png",
-    description:
-      "SkillMatch is an exclusive OJT placement platform connecting Quezon City University students with verified partner companies.",
-    foundingDate: "2025",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Quezon City",
-      addressRegion: "Metro Manila",
-      addressCountry: "PH",
-    },
-    contactPoint: {
-      "@type": "ContactPoint",
-      telephone: "+63-2-8806-3000",
-      contactType: "Customer Support",
-      email: "skillmatch.qcu@gmail.com",
-      availableLanguage: ["English", "Filipino"],
-    },
-    sameAs: [
-      "https://facebook.com/skillmatch",
-      "https://twitter.com/skillmatch",
-      "https://linkedin.com/company/skillmatch",
-    ],
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "4.8",
-      reviewCount: "1250",
-      bestRating: "5",
-      worstRating: "1",
-    },
-  };
-
+  const skillShare = Math.round(breakdown.skillPoints);
   return (
-    <>
-      {/* JSON-LD Structured Data */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-      />
+    <main id="top">
+      {/* Hero */}
+      <Section tone="cobalt" className="pb-[9vh] pt-[11vh]">
+        <p className="type-eyebrow">About</p>
+        <h1 className="type-display mt-6">
+          <span className="block">BUILT FOR</span>
+          <span className="block text-butter">ONE SCHOOL.</span>
+        </h1>
+        <p className="mt-8 max-w-lg text-lg leading-snug">
+          A student project at Quezon City University: the OJT board for QCU students and the companies partnered with QCU.
+        </p>
+      </Section>
 
-      <div className="min-h-screen bg-background">
-        <div className="py-20 lg:py-32 bg-gradient-to-b from-muted/50 to-background">
-          <div className="container mx-auto px-4 lg:px-8">
-            <article className="max-w-4xl mx-auto text-center">
-              <Badge variant="secondary" className="mb-6">
-                <Sparkles className="h-3 w-3 mr-1" />
-                Bridging Education & Industry Since 2023
-              </Badge>
-              <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-6 text-balance">
-                About{" "}
-                <span className="text-skillmatch-primary-green">
-                  SkillMatch
-                </span>
-              </h1>
-              <p className="text-lg md:text-xl text-muted-foreground mb-8 max-w-3xl mx-auto text-pretty">
-                We&apos;re building the future of career development by
-                connecting Quezon City University students with trusted industry
-                partners, creating meaningful opportunities that transform
-                education into real-world success.
-              </p>
+      {/* Roles */}
+      <Section tone="bone">
+        <h2 className="type-display-md">
+          <span className="block">THREE ROLES.</span>
+          <span className="block">ONE BOARD.</span>
+        </h2>
+        <div className="mt-12 grid gap-10 lg:grid-cols-2">
+          {ROLES.map((r) => (
+            <article key={r.n} className="min-w-0">
+              <div className="flex items-baseline gap-4 border-t-2 border-ink pt-4">
+                <span className="font-mono text-sm">{r.n}</span>
+                <h3 className="type-title">{r.who}</h3>
+              </div>
+              <p className="mt-2 max-w-md text-lg leading-snug">{r.line}</p>
+              <div className="mt-5">{r.demo}</div>
             </article>
+          ))}
+          <article className="min-w-0 lg:col-span-2">
+            <div className="flex items-baseline gap-4 border-t-2 border-ink pt-4">
+              <span className="font-mono text-sm">03</span>
+              <h3 className="type-title">The admin</h3>
+            </div>
+            <p className="mt-2 max-w-md text-lg leading-snug">Reviews each company&apos;s documents, approves accounts and job posts.</p>
+            <div className="mt-5">
+              <AdminDemo />
+            </div>
+          </article>
+        </div>
+      </Section>
+
+      {/* The score */}
+      <Section tone="ink" className="py-[13vh]">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end">
+          <div>
+            <h2 className="type-display-md">
+              <span className="block">THE SCORE</span>
+              <span className="block text-signal">IS SIMPLE.</span>
+            </h2>
+            <p className="mt-6 max-w-md text-lg leading-snug text-bone/85">
+              {COURSE_WEIGHT} points if your course is on the post. Up to {SKILLS_WEIGHT} for the share of its required skills on your profile.
+              It&apos;s a guide; companies decide.
+            </p>
+          </div>
+          <figure className="rounded-card border-2 border-bone/25 p-5 sm:p-7">
+            <figcaption className="type-eyebrow text-bone/75">Example · {example.user_name} on {DEMO_DATA_JOB.job_title}</figcaption>
+            <dl className="mt-6 grid gap-5">
+              <Bar label="Course" value={breakdown.coursePoints} max={COURSE_WEIGHT} note={breakdown.courseMatched ? "On the post" : "Not on the post"} tone="bg-bone" />
+              <Bar
+                label="Skills"
+                value={skillShare}
+                max={SKILLS_WEIGHT}
+                note={`${breakdown.matchedSkills.length} of ${breakdown.requiredCount} required`}
+                tone="bg-signal"
+              />
+            </dl>
+            <p className="mt-7 flex items-baseline justify-between border-t-2 border-bone/25 pt-4">
+              <span className="type-eyebrow text-bone/75">Match</span>
+              <span className="type-display-sm tabular-nums">{breakdown.score}%</span>
+            </p>
+          </figure>
+        </div>
+      </Section>
+
+      {/* Partnership */}
+      <Section tone="butter">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+          <h2 className="type-display-md">
+            <span className="block">PARTNERED</span>
+            <span className="block">WITH QCU.</span>
+          </h2>
+          <ol className="grid content-start border-t-2 border-ink">
+            {[
+              ["Students", "Sign up with the email on your QCU student record."],
+              ["Companies", "Partner with QCU, then upload your MOU, letter of intent and business documents."],
+              ["Approval", "A SkillMatch admin reviews them before a company can post."],
+            ].map(([t, l]) => (
+              <li key={t} className="grid gap-1 border-b-2 border-ink py-5 sm:grid-cols-[12.5rem_minmax(0,1fr)] sm:gap-6">
+                <span className="type-title">{t}</span>
+                <span className="text-lg leading-snug">{l}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </Section>
+
+      {/* CTA */}
+      <Section tone="signal" className="py-[10vh]">
+        <div className="flex flex-wrap items-end justify-between gap-8">
+          <h2 className="type-display-md">QUESTIONS?</h2>
+          <div className="flex flex-wrap gap-3">
+            <PillLink href="/contact" variant="ink" size="lg" arrow>
+              Contact SkillMatch
+            </PillLink>
+            <PillLink href="/faqs" variant="outline" size="lg">
+              Read the FAQs
+            </PillLink>
           </div>
         </div>
+      </Section>
+    </main>
+  );
+}
 
-        {/* Mission & Vision Section */}
-        <section
-          className="py-20 border-y bg-background"
-          aria-labelledby="mission-heading"
-        >
-          <div className="container mx-auto px-4 lg:px-8">
-            <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
-              <Card className="p-8 lg:p-10 border-2 hover:shadow-xl transition-shadow">
-                <div className="w-16 h-16 rounded-full bg-skillmatch-primary-green/10 flex items-center justify-center mb-6">
-                  <Target className="h-8 w-8 text-skillmatch-primary-green" />
-                </div>
-                <h2 id="mission-heading" className="text-3xl font-bold mb-4">
-                  Our Mission
-                </h2>
-                <p className="text-muted-foreground text-lg leading-relaxed">
-                  To empower Quezon City University students by providing
-                  seamless access to quality on-the-job training opportunities
-                  with verified partner companies, fostering professional growth
-                  and bridging the gap between academic learning and industry
-                  experience.
-                </p>
-              </Card>
-
-              <Card className="p-8 lg:p-10 border-2 hover:shadow-xl transition-shadow">
-                <div className="w-16 h-16 rounded-full bg-skillmatch-primary-green/10 flex items-center justify-center mb-6">
-                  <Sparkles className="h-8 w-8 text-skillmatch-primary-green" />
-                </div>
-                <h2 className="text-3xl font-bold mb-4">Our Vision</h2>
-                <p className="text-muted-foreground text-lg leading-relaxed">
-                  To become the leading OJT placement platform in the
-                  Philippines, recognized for creating lasting partnerships
-                  between educational institutions and industries while
-                  empowering the next generation of professionals to achieve
-                  their career aspirations.
-                </p>
-              </Card>
-            </div>
-          </div>
-        </section>
-
-        {/* Core Values Section */}
-        <section
-          className="py-20 bg-background"
-          aria-labelledby="values-heading"
-        >
-          <div className="container mx-auto px-4 lg:px-8">
-            <div className="text-center mb-16">
-              <h2
-                id="values-heading"
-                className="text-3xl md:text-5xl font-bold mb-4 text-balance"
-              >
-                Our Core Values
-              </h2>
-              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                The principles that guide everything we do at SkillMatch
-              </p>
-            </div>
-
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-              <Card className="p-6 hover:shadow-lg transition-shadow">
-                <div className="w-12 h-12 rounded-full bg-skillmatch-primary-green/10 flex items-center justify-center mb-4">
-                  <Shield className="h-6 w-6 text-skillmatch-primary-green" />
-                </div>
-                <h3 className="text-xl font-bold mb-3">Trust & Safety</h3>
-                <p className="text-muted-foreground leading-relaxed">
-                  We verify every partner company and ensure all opportunities
-                  meet our quality standards, protecting students throughout
-                  their journey.
-                </p>
-              </Card>
-
-              <Card className="p-6 hover:shadow-lg transition-shadow">
-                <div className="w-12 h-12 rounded-full bg-skillmatch-primary-green/10 flex items-center justify-center mb-4">
-                  <Heart className="h-6 w-6 text-skillmatch-primary-green" />
-                </div>
-                <h3 className="text-xl font-bold mb-3">
-                  Student-First Approach
-                </h3>
-                <p className="text-muted-foreground leading-relaxed">
-                  Every decision we make prioritizes student success, career
-                  growth, and meaningful professional development.
-                </p>
-              </Card>
-
-              <Card className="p-6 hover:shadow-lg transition-shadow">
-                <div className="w-12 h-12 rounded-full bg-skillmatch-primary-green/10 flex items-center justify-center mb-4">
-                  <CheckCircle2 className="h-6 w-6 text-skillmatch-primary-green" />
-                </div>
-                <h3 className="text-xl font-bold mb-3">Quality Excellence</h3>
-                <p className="text-muted-foreground leading-relaxed">
-                  We maintain the highest standards in matching students with
-                  opportunities that truly align with their skills and
-                  aspirations.
-                </p>
-              </Card>
-
-              <Card className="p-6 hover:shadow-lg transition-shadow">
-                <div className="w-12 h-12 rounded-full bg-skillmatch-primary-green/10 flex items-center justify-center mb-4">
-                  <Users className="h-6 w-6 text-skillmatch-primary-green" />
-                </div>
-                <h3 className="text-xl font-bold mb-3">Community Building</h3>
-                <p className="text-muted-foreground leading-relaxed">
-                  We foster connections between students, alumni, and industry
-                  professionals to create a supportive network.
-                </p>
-              </Card>
-
-              <Card className="p-6 hover:shadow-lg transition-shadow">
-                <div className="w-12 h-12 rounded-full bg-skillmatch-primary-green/10 flex items-center justify-center mb-4">
-                  <TrendingUp className="h-6 w-6 text-skillmatch-primary-green" />
-                </div>
-                <h3 className="text-xl font-bold mb-3">
-                  Continuous Innovation
-                </h3>
-                <p className="text-muted-foreground leading-relaxed">
-                  We constantly improve our platform with new features and
-                  technologies to better serve our community.
-                </p>
-              </Card>
-
-              <Card className="p-6 hover:shadow-lg transition-shadow">
-                <div className="w-12 h-12 rounded-full bg-skillmatch-primary-green/10 flex items-center justify-center mb-4">
-                  <Globe className="h-6 w-6 text-skillmatch-primary-green" />
-                </div>
-                <h3 className="text-xl font-bold mb-3">Transparency</h3>
-                <p className="text-muted-foreground leading-relaxed">
-                  We operate with openness and honesty, providing clear
-                  information about opportunities, processes, and expectations.
-                </p>
-              </Card>
-            </div>
-          </div>
-        </section>
-
-        {/* Story Section */}
-        <section className="py-20 bg-muted/50" aria-labelledby="story-heading">
-          <div className="container mx-auto px-4 lg:px-8">
-            <div className="max-w-4xl mx-auto">
-              <h2
-                id="story-heading"
-                className="text-3xl md:text-5xl font-bold mb-8 text-center text-balance"
-              >
-                Our Story
-              </h2>
-              <div className="prose prose-lg max-w-none">
-                <Card className="p-8 lg:p-12">
-                  <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-                    SkillMatch was founded in 2025 with a simple but powerful
-                    vision: to redefine how Quezon City University students
-                    connect with their first professional opportunities.
-                    Recognizing that traditional OJT placement processes were
-                    often fragmented and inefficient, we set out to create a
-                    platform that bridges the gap between academic learning and
-                    industry readiness.
-                  </p>
-                  <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-                    In collaboration with Quezon City University Scholarship,
-                    Placement, and Alumni Relations Division, we designed a
-                    comprehensive platform that guides students through the
-                    entire OJT journey—from discovering opportunities to
-                    securing placements. Our carefully curated partnership model
-                    ensures that only verified, quality companies can post
-                    positions, giving students confidence as they explore their
-                    career paths.
-                  </p>
-                  <p className="text-lg text-muted-foreground leading-relaxed">
-                    SkillMatch serves as the primary OJT placement platform for
-                    Quezon City University, connecting thousands of students
-                    with industry-leading companies across Metro Manila and
-                    beyond. We&apos;re proud to have facilitated meaningful
-                    career starts for our students while providing companies
-                    access to Quezon City University&apos;s exceptional talent
-                    pool.
-                  </p>
-                </Card>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Contact Section */}
-        <section
-          className="py-20 bg-background"
-          aria-labelledby="contact-heading"
-        >
-          <div className="container mx-auto px-4 lg:px-8">
-            <div className="text-center mb-16">
-              <h2
-                id="contact-heading"
-                className="text-3xl md:text-5xl font-bold mb-4 text-balance"
-              >
-                Get in Touch
-              </h2>
-              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                Have questions or want to learn more? We&apos;d love to hear
-                from you.
-              </p>
-            </div>
-
-            <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-              <Card className="p-8 text-center hover:shadow-lg transition-shadow">
-                <div className="w-14 h-14 rounded-full bg-skillmatch-primary-green/10 flex items-center justify-center mx-auto mb-4">
-                  <Mail className="h-7 w-7 text-skillmatch-primary-green" />
-                </div>
-                <h3 className="font-bold mb-2">Email Us</h3>
-                <a
-                  href="mailto:skillmatch.qcu@gmail.com"
-                  className="text-skillmatch-primary-green hover:underline"
-                  aria-label="Email SkillMatch support"
-                >
-                  skillmatch.qcu@gmail.com
-                </a>
-              </Card>
-
-              <Card className="p-8 text-center hover:shadow-lg transition-shadow">
-                <div className="w-14 h-14 rounded-full bg-skillmatch-primary-green/10 flex items-center justify-center mx-auto mb-4">
-                  <Globe className="h-7 w-7 text-skillmatch-primary-green" />
-                </div>
-                <h3 className="font-bold mb-2">Contact QCU</h3>
-                <p className="text-muted-foreground text-sm mb-3">
-                  For university-related inquiries, visit:
-                </p>
-                <a
-                  href="https://qcu.edu.ph/contact-us/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-skillmatch-primary-green hover:underline"
-                  aria-label="Visit QCU contact page"
-                >
-                  QCU Contact Page
-                </a>
-              </Card>
-            </div>
-          </div>
-        </section>
-
-        {/* CTA Section */}
-        <section className="py-20 lg:py-32 bg-gradient-to-b from-muted/50 to-background">
-          <div className="container mx-auto px-4 lg:px-8">
-            <Card className="bg-gradient-to-r from-skillmatch-primary-blue to-skillmatch-primary-green text-white p-12 md:p-16 text-center">
-              <h2 className="text-3xl md:text-5xl font-bold mb-6 text-balance">
-                Ready to Begin Your Journey?
-              </h2>
-              <p className="text-lg mb-8 max-w-2xl mx-auto opacity-90">
-                Join the SkillMatch community and discover how we&apos;re
-                transforming OJT experiences for QCU students.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button
-                  size="lg"
-                  className="text-sm bg-skillmatch-light text-skillmatch-dark hover:bg-skillmatch-light/90"
-                >
-                  Explore Opportunities
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Button>
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="text-sm bg-transparent hover:bg-skillmatch-light/10 hover:text-skillmatch-light"
-                >
-                  For Companies
-                </Button>
-              </div>
-            </Card>
-            {/* Footer Links */}
-            <div className="text-center pb-12 space-y-4 mt-14">
-              <p className="text-sm text-muted-foreground">Related Documents</p>
-              <div className="flex justify-center gap-4 flex-wrap">
-                <Link
-                  href="/privacy-policy"
-                  className="text-sm text-skillmatch-primary-green hover:underline"
-                >
-                  Privacy Policy
-                </Link>
-                <Link
-                  href="/terms-of-service"
-                  className="text-sm text-skillmatch-primary-green hover:underline"
-                >
-                  Terms of Service
-                </Link>
-                <Link
-                  href="/faqs"
-                  className="text-sm text-skillmatch-primary-green hover:underline"
-                >
-                  FAQs
-                </Link>
-                <Link
-                  href="/contact"
-                  className="text-sm text-skillmatch-primary-green hover:underline"
-                >
-                  Contact Us
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
+function Bar({ label, value, max, note, tone }: { label: string; value: number; max: number; note: string; tone: string }) {
+  return (
+    <div>
+      <div className="flex items-baseline justify-between gap-4">
+        <dt className="type-title">{label}</dt>
+        <dd className="font-mono text-sm tabular-nums">
+          {value} / {max}
+        </dd>
       </div>
-    </>
+      <div className="mt-2 h-4 overflow-hidden rounded-pill bg-bone/15" aria-hidden>
+        <div className={`h-full rounded-pill ${tone}`} style={{ width: `${(value / max) * 100}%` }} />
+      </div>
+      <p className="mt-1.5 text-sm text-bone/75">{note}</p>
+    </div>
   );
 }

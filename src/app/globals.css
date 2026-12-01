@@ -1,25 +1,46 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
+/*
+ * SkillMatch theme, app-wide (direction A: kinetic type, colour blocks).
+ *
+ * next-themes writes data-theme="light|dark" on <html>; `dark:` follows it.
+ * Any element can open a nested scope with data-theme="light|dark": the
+ * semantic tokens below are re-declared on it, and `dark:` honours the
+ * nearest scope (a light island inside a dark scope opts out). The site
+ * header and footer are fixed ink blocks (data-theme="dark") in both themes.
+ *
+ * Tokens (use these, not hex):
+ *   raw palette   bg-ink, bg-bone, bg-signal, bg-cobalt, bg-butter (fixed in both themes)
+ *   semantic      background, foreground, card, muted(-foreground), border, brand, brand-strong, ring
+ *   fonts         font-display (Archivo, condensed via the type-* utilities), font-sans (Inter Tight), font-mono
+ *   type          type-display, type-display-md, type-display-sm, type-title, type-eyebrow
+ *   radii         rounded-pill, rounded-card, rounded-panel (and rounded-sm/md/lg from --radius)
+ *   motion        ease-out, ease-in-out, ease-drawer; var(--dur-press|--dur-ui|--dur-reveal)
+ *   layout        var(--header-h): height of the sticky site header
+ */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *):not(:where([data-theme="dark"] [data-theme="light"], [data-theme="dark"] [data-theme="light"] *)));
 
 @theme {
-  --color-skillmatch-primary-blue: #4F6899;
-  --color-skillmatch-primary-green: #5AAC5D;
-  --color-skillmatch-primary-yellow: #EFC858;
-  --color-skillmatch-muted-blue: #A3B1CC;
-  --color-skillmatch-muted-green: #A8D1AA;
-  --color-skillmatch-muted-yellow: #F5E3B0;
-  --color-skillmatch-light: #F4F4F4;
-  --color-skillmatch-dark: #1a1a1f;
-  --color-skillmatch-muted-light: #bfbfbf;
-  --color-skillmatch-muted-dark: #56565c;
-  --color-skillmatch-secondary-dark: #2C2D36;
-  --font-sansation: "Sansation", sans-serif;
-  --font-geist-sans: "Geist Sans", sans-serif;
   --font-geist-mono: "Geist Mono", monospace;
-  
-  /* Font weights */
+
+  /* Direction A raw palette (fixed in both themes; used for colour blocks) */
+  --color-ink: #0C0C0E;
+  --color-signal: #FF4F1A;
+  --color-bone: #EFEBE3;
+  --color-cobalt: #3D3BFF;
+  --color-butter: #FFD23F;
+
+  /* Radii */
+  --radius-pill: 999px;
+  --radius-card: 22px;
+  --radius-panel: 28px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
   --font-weight-thin: 100;
   --font-weight-extralight: 200;
   --font-weight-light: 300;
@@ -34,8 +55,10 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -65,87 +88,410 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
   --radius-xl: calc(var(--radius) + 4px);
+
+  /* Semantic brand tokens */
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-rule: var(--rule);
+
+  /* Legacy SkillMatch colours, re-pointed at the Match Ledger tokens so
+     existing classes (bg-skillmatch-primary-green, ...) follow the theme. */
+  --color-skillmatch-primary-green: var(--sm-accent);
+  --color-skillmatch-primary-blue: var(--sm-ink-accent);
+  --color-skillmatch-primary-yellow: var(--hue-amber);
+  --color-skillmatch-primary-purple: var(--hue-purple);
+  --color-skillmatch-primary-light: var(--muted);
+  --color-skillmatch-muted-green: color-mix(in oklab, var(--sm-accent) 30%, var(--background));
+  --color-skillmatch-muted-blue: color-mix(in oklab, var(--sm-ink-accent) 35%, var(--background));
+  --color-skillmatch-muted-yellow: color-mix(in oklab, var(--hue-amber) 30%, var(--background));
+  --color-skillmatch-light: #F6F2EA;
+  --color-skillmatch-dark: var(--foreground);
+  --color-skillmatch-muted-light: color-mix(in oklab, var(--foreground) 62%, var(--background));
+  --color-skillmatch-muted-dark: var(--muted-foreground);
+  --color-skillmatch-secondary-dark: var(--foreground);
+
+  /* Tailwind palette harmonised with the theme (yellow/amber deep shades sit
+     closer to the ink, since the hue itself is light): tints mix toward the page
+     background, deep shades toward the ink, so status colours work in dark. */
+  --color-red-500: var(--hue-red);
+  --color-red-50: color-mix(in oklab, var(--hue-red) 8%, var(--background));
+  --color-red-100: color-mix(in oklab, var(--hue-red) 14%, var(--background));
+  --color-red-200: color-mix(in oklab, var(--hue-red) 24%, var(--background));
+  --color-red-300: color-mix(in oklab, var(--hue-red) 38%, var(--background));
+  --color-red-400: color-mix(in oklab, var(--hue-red) 62%, var(--background));
+  --color-red-600: color-mix(in oklab, var(--hue-red) 88%, var(--foreground));
+  --color-red-700: color-mix(in oklab, var(--hue-red) 74%, var(--foreground));
+  --color-red-800: color-mix(in oklab, var(--hue-red) 60%, var(--foreground));
+  --color-red-900: color-mix(in oklab, var(--hue-red) 48%, var(--foreground));
+  --color-red-950: color-mix(in oklab, var(--hue-red) 38%, var(--foreground));
+  --color-rose-500: var(--hue-rose);
+  --color-rose-50: color-mix(in oklab, var(--hue-rose) 8%, var(--background));
+  --color-rose-100: color-mix(in oklab, var(--hue-rose) 14%, var(--background));
+  --color-rose-200: color-mix(in oklab, var(--hue-rose) 24%, var(--background));
+  --color-rose-300: color-mix(in oklab, var(--hue-rose) 38%, var(--background));
+  --color-rose-400: color-mix(in oklab, var(--hue-rose) 62%, var(--background));
+  --color-rose-600: color-mix(in oklab, var(--hue-rose) 88%, var(--foreground));
+  --color-rose-700: color-mix(in oklab, var(--hue-rose) 74%, var(--foreground));
+  --color-rose-800: color-mix(in oklab, var(--hue-rose) 60%, var(--foreground));
+  --color-rose-900: color-mix(in oklab, var(--hue-rose) 48%, var(--foreground));
+  --color-rose-950: color-mix(in oklab, var(--hue-rose) 38%, var(--foreground));
+  --color-pink-500: var(--hue-pink);
+  --color-pink-50: color-mix(in oklab, var(--hue-pink) 8%, var(--background));
+  --color-pink-100: color-mix(in oklab, var(--hue-pink) 14%, var(--background));
+  --color-pink-200: color-mix(in oklab, var(--hue-pink) 24%, var(--background));
+  --color-pink-300: color-mix(in oklab, var(--hue-pink) 38%, var(--background));
+  --color-pink-400: color-mix(in oklab, var(--hue-pink) 62%, var(--background));
+  --color-pink-600: color-mix(in oklab, var(--hue-pink) 88%, var(--foreground));
+  --color-pink-700: color-mix(in oklab, var(--hue-pink) 74%, var(--foreground));
+  --color-pink-800: color-mix(in oklab, var(--hue-pink) 60%, var(--foreground));
+  --color-pink-900: color-mix(in oklab, var(--hue-pink) 48%, var(--foreground));
+  --color-pink-950: color-mix(in oklab, var(--hue-pink) 38%, var(--foreground));
+  --color-fuchsia-500: var(--hue-fuchsia);
+  --color-fuchsia-50: color-mix(in oklab, var(--hue-fuchsia) 8%, var(--background));
+  --color-fuchsia-100: color-mix(in oklab, var(--hue-fuchsia) 14%, var(--background));
+  --color-fuchsia-200: color-mix(in oklab, var(--hue-fuchsia) 24%, var(--background));
+  --color-fuchsia-300: color-mix(in oklab, var(--hue-fuchsia) 38%, var(--background));
+  --color-fuchsia-400: color-mix(in oklab, var(--hue-fuchsia) 62%, var(--background));
+  --color-fuchsia-600: color-mix(in oklab, var(--hue-fuchsia) 88%, var(--foreground));
+  --color-fuchsia-700: color-mix(in oklab, var(--hue-fuchsia) 74%, var(--foreground));
+  --color-fuchsia-800: color-mix(in oklab, var(--hue-fuchsia) 60%, var(--foreground));
+  --color-fuchsia-900: color-mix(in oklab, var(--hue-fuchsia) 48%, var(--foreground));
+  --color-fuchsia-950: color-mix(in oklab, var(--hue-fuchsia) 38%, var(--foreground));
+  --color-orange-500: var(--hue-orange);
+  --color-orange-50: color-mix(in oklab, var(--hue-orange) 8%, var(--background));
+  --color-orange-100: color-mix(in oklab, var(--hue-orange) 14%, var(--background));
+  --color-orange-200: color-mix(in oklab, var(--hue-orange) 24%, var(--background));
+  --color-orange-300: color-mix(in oklab, var(--hue-orange) 38%, var(--background));
+  --color-orange-400: color-mix(in oklab, var(--hue-orange) 62%, var(--background));
+  --color-orange-600: color-mix(in oklab, var(--hue-orange) 88%, var(--foreground));
+  --color-orange-700: color-mix(in oklab, var(--hue-orange) 74%, var(--foreground));
+  --color-orange-800: color-mix(in oklab, var(--hue-orange) 60%, var(--foreground));
+  --color-orange-900: color-mix(in oklab, var(--hue-orange) 48%, var(--foreground));
+  --color-orange-950: color-mix(in oklab, var(--hue-orange) 38%, var(--foreground));
+  --color-amber-500: var(--hue-amber);
+  --color-amber-50: color-mix(in oklab, var(--hue-amber) 8%, var(--background));
+  --color-amber-100: color-mix(in oklab, var(--hue-amber) 14%, var(--background));
+  --color-amber-200: color-mix(in oklab, var(--hue-amber) 24%, var(--background));
+  --color-amber-300: color-mix(in oklab, var(--hue-amber) 38%, var(--background));
+  --color-amber-400: color-mix(in oklab, var(--hue-amber) 62%, var(--background));
+  --color-amber-600: color-mix(in oklab, var(--hue-amber) 88%, var(--foreground));
+  --color-amber-700: color-mix(in oklab, var(--hue-amber) 58%, var(--foreground));
+  --color-amber-800: color-mix(in oklab, var(--hue-amber) 48%, var(--foreground));
+  --color-amber-900: color-mix(in oklab, var(--hue-amber) 40%, var(--foreground));
+  --color-amber-950: color-mix(in oklab, var(--hue-amber) 38%, var(--foreground));
+  --color-yellow-500: var(--hue-yellow);
+  --color-yellow-50: color-mix(in oklab, var(--hue-yellow) 8%, var(--background));
+  --color-yellow-100: color-mix(in oklab, var(--hue-yellow) 14%, var(--background));
+  --color-yellow-200: color-mix(in oklab, var(--hue-yellow) 24%, var(--background));
+  --color-yellow-300: color-mix(in oklab, var(--hue-yellow) 38%, var(--background));
+  --color-yellow-400: color-mix(in oklab, var(--hue-yellow) 62%, var(--background));
+  --color-yellow-600: color-mix(in oklab, var(--hue-yellow) 88%, var(--foreground));
+  --color-yellow-700: color-mix(in oklab, var(--hue-yellow) 58%, var(--foreground));
+  --color-yellow-800: color-mix(in oklab, var(--hue-yellow) 48%, var(--foreground));
+  --color-yellow-900: color-mix(in oklab, var(--hue-yellow) 40%, var(--foreground));
+  --color-yellow-950: color-mix(in oklab, var(--hue-yellow) 38%, var(--foreground));
+  --color-lime-500: var(--hue-lime);
+  --color-lime-50: color-mix(in oklab, var(--hue-lime) 8%, var(--background));
+  --color-lime-100: color-mix(in oklab, var(--hue-lime) 14%, var(--background));
+  --color-lime-200: color-mix(in oklab, var(--hue-lime) 24%, var(--background));
+  --color-lime-300: color-mix(in oklab, var(--hue-lime) 38%, var(--background));
+  --color-lime-400: color-mix(in oklab, var(--hue-lime) 62%, var(--background));
+  --color-lime-600: color-mix(in oklab, var(--hue-lime) 88%, var(--foreground));
+  --color-lime-700: color-mix(in oklab, var(--hue-lime) 74%, var(--foreground));
+  --color-lime-800: color-mix(in oklab, var(--hue-lime) 60%, var(--foreground));
+  --color-lime-900: color-mix(in oklab, var(--hue-lime) 48%, var(--foreground));
+  --color-lime-950: color-mix(in oklab, var(--hue-lime) 38%, var(--foreground));
+  --color-green-500: var(--hue-green);
+  --color-green-50: color-mix(in oklab, var(--hue-green) 8%, var(--background));
+  --color-green-100: color-mix(in oklab, var(--hue-green) 14%, var(--background));
+  --color-green-200: color-mix(in oklab, var(--hue-green) 24%, var(--background));
+  --color-green-300: color-mix(in oklab, var(--hue-green) 38%, var(--background));
+  --color-green-400: color-mix(in oklab, var(--hue-green) 62%, var(--background));
+  --color-green-600: color-mix(in oklab, var(--hue-green) 88%, var(--foreground));
+  --color-green-700: color-mix(in oklab, var(--hue-green) 74%, var(--foreground));
+  --color-green-800: color-mix(in oklab, var(--hue-green) 60%, var(--foreground));
+  --color-green-900: color-mix(in oklab, var(--hue-green) 48%, var(--foreground));
+  --color-green-950: color-mix(in oklab, var(--hue-green) 38%, var(--foreground));
+  --color-emerald-500: var(--hue-emerald);
+  --color-emerald-50: color-mix(in oklab, var(--hue-emerald) 8%, var(--background));
+  --color-emerald-100: color-mix(in oklab, var(--hue-emerald) 14%, var(--background));
+  --color-emerald-200: color-mix(in oklab, var(--hue-emerald) 24%, var(--background));
+  --color-emerald-300: color-mix(in oklab, var(--hue-emerald) 38%, var(--background));
+  --color-emerald-400: color-mix(in oklab, var(--hue-emerald) 62%, var(--background));
+  --color-emerald-600: color-mix(in oklab, var(--hue-emerald) 88%, var(--foreground));
+  --color-emerald-700: color-mix(in oklab, var(--hue-emerald) 74%, var(--foreground));
+  --color-emerald-800: color-mix(in oklab, var(--hue-emerald) 60%, var(--foreground));
+  --color-emerald-900: color-mix(in oklab, var(--hue-emerald) 48%, var(--foreground));
+  --color-emerald-950: color-mix(in oklab, var(--hue-emerald) 38%, var(--foreground));
+  --color-teal-500: var(--hue-teal);
+  --color-teal-50: color-mix(in oklab, var(--hue-teal) 8%, var(--background));
+  --color-teal-100: color-mix(in oklab, var(--hue-teal) 14%, var(--background));
+  --color-teal-200: color-mix(in oklab, var(--hue-teal) 24%, var(--background));
+  --color-teal-300: color-mix(in oklab, var(--hue-teal) 38%, var(--background));
+  --color-teal-400: color-mix(in oklab, var(--hue-teal) 62%, var(--background));
+  --color-teal-600: color-mix(in oklab, var(--hue-teal) 88%, var(--foreground));
+  --color-teal-700: color-mix(in oklab, var(--hue-teal) 74%, var(--foreground));
+  --color-teal-800: color-mix(in oklab, var(--hue-teal) 60%, var(--foreground));
+  --color-teal-900: color-mix(in oklab, var(--hue-teal) 48%, var(--foreground));
+  --color-teal-950: color-mix(in oklab, var(--hue-teal) 38%, var(--foreground));
+  --color-cyan-500: var(--hue-cyan);
+  --color-cyan-50: color-mix(in oklab, var(--hue-cyan) 8%, var(--background));
+  --color-cyan-100: color-mix(in oklab, var(--hue-cyan) 14%, var(--background));
+  --color-cyan-200: color-mix(in oklab, var(--hue-cyan) 24%, var(--background));
+  --color-cyan-300: color-mix(in oklab, var(--hue-cyan) 38%, var(--background));
+  --color-cyan-400: color-mix(in oklab, var(--hue-cyan) 62%, var(--background));
+  --color-cyan-600: color-mix(in oklab, var(--hue-cyan) 88%, var(--foreground));
+  --color-cyan-700: color-mix(in oklab, var(--hue-cyan) 74%, var(--foreground));
+  --color-cyan-800: color-mix(in oklab, var(--hue-cyan) 60%, var(--foreground));
+  --color-cyan-900: color-mix(in oklab, var(--hue-cyan) 48%, var(--foreground));
+  --color-cyan-950: color-mix(in oklab, var(--hue-cyan) 38%, var(--foreground));
+  --color-sky-500: var(--hue-sky);
+  --color-sky-50: color-mix(in oklab, var(--hue-sky) 8%, var(--background));
+  --color-sky-100: color-mix(in oklab, var(--hue-sky) 14%, var(--background));
+  --color-sky-200: color-mix(in oklab, var(--hue-sky) 24%, var(--background));
+  --color-sky-300: color-mix(in oklab, var(--hue-sky) 38%, var(--background));
+  --color-sky-400: color-mix(in oklab, var(--hue-sky) 62%, var(--background));
+  --color-sky-600: color-mix(in oklab, var(--hue-sky) 88%, var(--foreground));
+  --color-sky-700: color-mix(in oklab, var(--hue-sky) 74%, var(--foreground));
+  --color-sky-800: color-mix(in oklab, var(--hue-sky) 60%, var(--foreground));
+  --color-sky-900: color-mix(in oklab, var(--hue-sky) 48%, var(--foreground));
+  --color-sky-950: color-mix(in oklab, var(--hue-sky) 38%, var(--foreground));
+  --color-blue-500: var(--hue-blue);
+  --color-blue-50: color-mix(in oklab, var(--hue-blue) 8%, var(--background));
+  --color-blue-100: color-mix(in oklab, var(--hue-blue) 14%, var(--background));
+  --color-blue-200: color-mix(in oklab, var(--hue-blue) 24%, var(--background));
+  --color-blue-300: color-mix(in oklab, var(--hue-blue) 38%, var(--background));
+  --color-blue-400: color-mix(in oklab, var(--hue-blue) 62%, var(--background));
+  --color-blue-600: color-mix(in oklab, var(--hue-blue) 88%, var(--foreground));
+  --color-blue-700: color-mix(in oklab, var(--hue-blue) 74%, var(--foreground));
+  --color-blue-800: color-mix(in oklab, var(--hue-blue) 60%, var(--foreground));
+  --color-blue-900: color-mix(in oklab, var(--hue-blue) 48%, var(--foreground));
+  --color-blue-950: color-mix(in oklab, var(--hue-blue) 38%, var(--foreground));
+  --color-indigo-500: var(--hue-indigo);
+  --color-indigo-50: color-mix(in oklab, var(--hue-indigo) 8%, var(--background));
+  --color-indigo-100: color-mix(in oklab, var(--hue-indigo) 14%, var(--background));
+  --color-indigo-200: color-mix(in oklab, var(--hue-indigo) 24%, var(--background));
+  --color-indigo-300: color-mix(in oklab, var(--hue-indigo) 38%, var(--background));
+  --color-indigo-400: color-mix(in oklab, var(--hue-indigo) 62%, var(--background));
+  --color-indigo-600: color-mix(in oklab, var(--hue-indigo) 88%, var(--foreground));
+  --color-indigo-700: color-mix(in oklab, var(--hue-indigo) 74%, var(--foreground));
+  --color-indigo-800: color-mix(in oklab, var(--hue-indigo) 60%, var(--foreground));
+  --color-indigo-900: color-mix(in oklab, var(--hue-indigo) 48%, var(--foreground));
+  --color-indigo-950: color-mix(in oklab, var(--hue-indigo) 38%, var(--foreground));
+  --color-violet-500: var(--hue-violet);
+  --color-violet-50: color-mix(in oklab, var(--hue-violet) 8%, var(--background));
+  --color-violet-100: color-mix(in oklab, var(--hue-violet) 14%, var(--background));
+  --color-violet-200: color-mix(in oklab, var(--hue-violet) 24%, var(--background));
+  --color-violet-300: color-mix(in oklab, var(--hue-violet) 38%, var(--background));
+  --color-violet-400: color-mix(in oklab, var(--hue-violet) 62%, var(--background));
+  --color-violet-600: color-mix(in oklab, var(--hue-violet) 88%, var(--foreground));
+  --color-violet-700: color-mix(in oklab, var(--hue-violet) 74%, var(--foreground));
+  --color-violet-800: color-mix(in oklab, var(--hue-violet) 60%, var(--foreground));
+  --color-violet-900: color-mix(in oklab, var(--hue-violet) 48%, var(--foreground));
+  --color-violet-950: color-mix(in oklab, var(--hue-violet) 38%, var(--foreground));
+  --color-purple-500: var(--hue-purple);
+  --color-purple-50: color-mix(in oklab, var(--hue-purple) 8%, var(--background));
+  --color-purple-100: color-mix(in oklab, var(--hue-purple) 14%, var(--background));
+  --color-purple-200: color-mix(in oklab, var(--hue-purple) 24%, var(--background));
+  --color-purple-300: color-mix(in oklab, var(--hue-purple) 38%, var(--background));
+  --color-purple-400: color-mix(in oklab, var(--hue-purple) 62%, var(--background));
+  --color-purple-600: color-mix(in oklab, var(--hue-purple) 88%, var(--foreground));
+  --color-purple-700: color-mix(in oklab, var(--hue-purple) 74%, var(--foreground));
+  --color-purple-800: color-mix(in oklab, var(--hue-purple) 60%, var(--foreground));
+  --color-purple-900: color-mix(in oklab, var(--hue-purple) 48%, var(--foreground));
+  --color-purple-950: color-mix(in oklab, var(--hue-purple) 38%, var(--foreground));
+  --color-gray-50: color-mix(in oklab, var(--foreground) 3%, var(--background));
+  --color-gray-100: color-mix(in oklab, var(--foreground) 6%, var(--background));
+  --color-gray-200: color-mix(in oklab, var(--foreground) 12%, var(--background));
+  --color-gray-300: color-mix(in oklab, var(--foreground) 20%, var(--background));
+  --color-gray-400: color-mix(in oklab, var(--foreground) 38%, var(--background));
+  --color-gray-500: color-mix(in oklab, var(--foreground) 52%, var(--background));
+  --color-gray-600: color-mix(in oklab, var(--foreground) 64%, var(--background));
+  --color-gray-700: color-mix(in oklab, var(--foreground) 76%, var(--background));
+  --color-gray-800: color-mix(in oklab, var(--foreground) 86%, var(--background));
+  --color-gray-900: color-mix(in oklab, var(--foreground) 93%, var(--background));
+  --color-gray-950: color-mix(in oklab, var(--foreground) 97%, var(--background));
+  --color-slate-50: color-mix(in oklab, var(--foreground) 3%, var(--background));
+  --color-slate-100: color-mix(in oklab, var(--foreground) 6%, var(--background));
+  --color-slate-200: color-mix(in oklab, var(--foreground) 12%, var(--background));
+  --color-slate-300: color-mix(in oklab, var(--foreground) 20%, var(--background));
+  --color-slate-400: color-mix(in oklab, var(--foreground) 38%, var(--background));
+  --color-slate-500: color-mix(in oklab, var(--foreground) 52%, var(--background));
+  --color-slate-600: color-mix(in oklab, var(--foreground) 64%, var(--background));
+  --color-slate-700: color-mix(in oklab, var(--foreground) 76%, var(--background));
+  --color-slate-800: color-mix(in oklab, var(--foreground) 86%, var(--background));
+  --color-slate-900: color-mix(in oklab, var(--foreground) 93%, var(--background));
+  --color-slate-950: color-mix(in oklab, var(--foreground) 97%, var(--background));
+  --color-zinc-50: color-mix(in oklab, var(--foreground) 3%, var(--background));
+  --color-zinc-100: color-mix(in oklab, var(--foreground) 6%, var(--background));
+  --color-zinc-200: color-mix(in oklab, var(--foreground) 12%, var(--background));
+  --color-zinc-300: color-mix(in oklab, var(--foreground) 20%, var(--background));
+  --color-zinc-400: color-mix(in oklab, var(--foreground) 38%, var(--background));
+  --color-zinc-500: color-mix(in oklab, var(--foreground) 52%, var(--background));
+  --color-zinc-600: color-mix(in oklab, var(--foreground) 64%, var(--background));
+  --color-zinc-700: color-mix(in oklab, var(--foreground) 76%, var(--background));
+  --color-zinc-800: color-mix(in oklab, var(--foreground) 86%, var(--background));
+  --color-zinc-900: color-mix(in oklab, var(--foreground) 93%, var(--background));
+  --color-zinc-950: color-mix(in oklab, var(--foreground) 97%, var(--background));
+  --color-neutral-50: color-mix(in oklab, var(--foreground) 3%, var(--background));
+  --color-neutral-100: color-mix(in oklab, var(--foreground) 6%, var(--background));
+  --color-neutral-200: color-mix(in oklab, var(--foreground) 12%, var(--background));
+  --color-neutral-300: color-mix(in oklab, var(--foreground) 20%, var(--background));
+  --color-neutral-400: color-mix(in oklab, var(--foreground) 38%, var(--background));
+  --color-neutral-500: color-mix(in oklab, var(--foreground) 52%, var(--background));
+  --color-neutral-600: color-mix(in oklab, var(--foreground) 64%, var(--background));
+  --color-neutral-700: color-mix(in oklab, var(--foreground) 76%, var(--background));
+  --color-neutral-800: color-mix(in oklab, var(--foreground) 86%, var(--background));
+  --color-neutral-900: color-mix(in oklab, var(--foreground) 93%, var(--background));
+  --color-neutral-950: color-mix(in oklab, var(--foreground) 97%, var(--background));
+  --color-stone-50: color-mix(in oklab, var(--foreground) 3%, var(--background));
+  --color-stone-100: color-mix(in oklab, var(--foreground) 6%, var(--background));
+  --color-stone-200: color-mix(in oklab, var(--foreground) 12%, var(--background));
+  --color-stone-300: color-mix(in oklab, var(--foreground) 20%, var(--background));
+  --color-stone-400: color-mix(in oklab, var(--foreground) 38%, var(--background));
+  --color-stone-500: color-mix(in oklab, var(--foreground) 52%, var(--background));
+  --color-stone-600: color-mix(in oklab, var(--foreground) 64%, var(--background));
+  --color-stone-700: color-mix(in oklab, var(--foreground) 76%, var(--background));
+  --color-stone-800: color-mix(in oklab, var(--foreground) 86%, var(--background));
+  --color-stone-900: color-mix(in oklab, var(--foreground) 93%, var(--background));
+  --color-stone-950: color-mix(in oklab, var(--foreground) 97%, var(--background));
 }
 
-:root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+[data-theme="light"], :root {
+  color-scheme: light;
+  --radius: 0.5rem;
+  --background: #EFEBE3;
+  --foreground: #0C0C0E;
+  --card: #F8F5EF;
+  --card-foreground: #0C0C0E;
+  --popover: #F8F5EF;
+  --popover-foreground: #0C0C0E;
+  --primary: #0C0C0E;
+  --primary-foreground: #EFEBE3;
+  --secondary: #E3DDD1;
+  --secondary-foreground: #0C0C0E;
+  --muted: #E3DDD1;
+  --muted-foreground: #4D4C52;
+  --accent: #E3DDD1;
+  --accent-foreground: #0C0C0E;
+  --destructive: #B3261E;
+  --border: #CEC6B6;
+  --input: #BDB4A2;
+  --ring: #FF4F1A;
+  --rule: #0C0C0E;
+  --brand: #FF4F1A;
+  /* signal orange dark enough for small text on bone (AA 5:1) */
+  --brand-strong: #B33410;
+  --brand-foreground: #0C0C0E;
+  /* where the app had its green / blue accents */
+  --sm-accent: #B33410;
+  --sm-ink-accent: #3D3BFF;
+  --dur-press: 160ms;
+  --dur-ui: 220ms;
+  --dur-reveal: 900ms;
+  --header-h: 4rem;
+  --chart-1: #FF4F1A;
+  --chart-2: #0C0C0E;
+  --chart-3: #3D3BFF;
+  --chart-4: #FFD23F;
+  --chart-5: #2F7D55;
+  --sidebar: #E8E3D9;
+  --sidebar-foreground: #0C0C0E;
+  --sidebar-primary: #0C0C0E;
+  --sidebar-primary-foreground: #EFEBE3;
+  --sidebar-accent: #DDD6C8;
+  --sidebar-accent-foreground: #0C0C0E;
+  --sidebar-border: #CEC6B6;
+  --sidebar-ring: #FF4F1A;
+  --hue-red: #C0392B;
+  --hue-rose: #C0392B;
+  --hue-pink: #B84A72;
+  --hue-fuchsia: #9A4B8F;
+  --hue-orange: #FF4F1A;
+  --hue-amber: #B7861F;
+  --hue-yellow: #B7861F;
+  --hue-lime: #5E8A2C;
+  --hue-green: #2F7D55;
+  --hue-emerald: #2F7D55;
+  --hue-teal: #2A7F7A;
+  --hue-cyan: #2A7F8C;
+  --hue-sky: #3B6FA0;
+  --hue-blue: #3B5B9A;
+  --hue-indigo: #4A5394;
+  --hue-violet: #64509C;
+  --hue-purple: #6B4FA0;
 }
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+[data-theme="dark"] {
+  --background: #0C0C0E;
+  --foreground: #EFEBE3;
+  --card: #17171B;
+  --card-foreground: #EFEBE3;
+  --popover: #17171B;
+  --popover-foreground: #EFEBE3;
+  --primary: #EFEBE3;
+  --primary-foreground: #0C0C0E;
+  --secondary: #222227;
+  --secondary-foreground: #EFEBE3;
+  --muted: #222227;
+  --muted-foreground: #A9A59D;
+  --accent: #222227;
+  --accent-foreground: #EFEBE3;
+  --destructive: #F0705A;
+  --border: #2E2E34;
+  --input: #3A3A41;
+  --ring: #FF4F1A;
+  --rule: #EFEBE3;
+  --brand: #FF4F1A;
+  --brand-strong: #FF7A50;
+  --brand-foreground: #0C0C0E;
+  --sm-accent: #E2481A;
+  --sm-ink-accent: #8A88FF;
+  --chart-2: #EFEBE3;
+  --chart-3: #8A88FF;
+  --sidebar: #121215;
+  --sidebar-foreground: #EFEBE3;
+  --sidebar-primary: #EFEBE3;
+  --sidebar-primary-foreground: #0C0C0E;
+  --sidebar-accent: #222227;
+  --sidebar-accent-foreground: #EFEBE3;
+  --sidebar-border: #2E2E34;
+  --sidebar-ring: #FF4F1A;
+  --hue-red: #E06A55;
+  --hue-rose: #E06A55;
+  --hue-green: #4FAE7E;
+  --hue-emerald: #4FAE7E;
+  --hue-blue: #7D96D0;
+  --hue-sky: #6FA3D0;
+  --hue-indigo: #8A92D4;
+  --hue-violet: #9A88D0;
+  --hue-purple: #A08AD6;
+  --hue-cyan: #4FB0BD;
+  --hue-teal: #4FB0A8;
+  --hue-amber: #D9A93E;
+  --hue-yellow: #D9A93E;
+  color-scheme: dark;
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    scroll-behavior: smooth;
+  }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "ss01", "cv11";
+  }
+  ::selection {
+    background: var(--brand);
+    color: var(--brand-foreground);
   }
 }
 
@@ -163,6 +509,175 @@
   display: none;
 }
 
-html {
-  scroll-behavior: smooth;
+/* Legal pages: lists and emphasis inside LegalDocument */
+.legal-prose ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+.legal-prose li + li {
+  margin-top: 0.375rem;
+}
+.legal-prose strong {
+  color: var(--foreground);
+  font-weight: 600;
+}
+.legal-prose a {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--border);
+}
+.legal-prose a:hover {
+  text-decoration-color: var(--brand);
+}
+
+/* ─── Direction A type scale: condensed Archivo display, uppercase ─── */
+@utility type-display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-variation-settings: "wdth" 72;
+  font-size: clamp(3.6rem, min(17vw, 20svh), 18rem);
+  line-height: 0.82;
+  letter-spacing: -0.035em;
+}
+@utility type-display-md {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-variation-settings: "wdth" 75;
+  font-size: clamp(2.6rem, 8.5vw, 8.5rem);
+  line-height: 0.86;
+  letter-spacing: -0.03em;
+}
+@utility type-display-sm {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-variation-settings: "wdth" 78;
+  font-size: clamp(2rem, 5.5vw, 5rem);
+  line-height: 0.9;
+  letter-spacing: -0.025em;
+}
+@utility type-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-variation-settings: "wdth" 80;
+  font-size: clamp(1.35rem, 2.4vw, 2rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+@utility type-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+
+/* Private workspaces use the same type and card language as the public A pages. */
+.private-app h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-variation-settings: "wdth" 78;
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+  line-height: 0.94;
+  font-size: clamp(1.5rem, 4.5vw, 4.5rem);
+  text-wrap: balance;
+  color: var(--color-ink);
+  background: var(--color-butter);
+  border-radius: var(--radius-panel);
+  padding: 0.7em 0.8em 0.75em;
+  margin-bottom: 0.35em;
+}
+.private-app h2 {
+  font-family: var(--font-display);
+  font-weight: 750;
+  font-variation-settings: "wdth" 80;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+  line-height: 1;
+}
+.private-app :where(button, [role="button"], a[class*="button"], input[type="submit"]) {
+  transition-property: transform, background-color, color, border-color;
+  transition-duration: var(--dur-press);
+  transition-timing-function: var(--ease-out);
+}
+.private-app [data-slot="card"] {
+  border-radius: var(--radius-card);
+  border-color: var(--border);
+  box-shadow: 0 8px 24px rgb(12 12 14 / 5%);
+}
+.private-app [data-slot="card-header"] {
+  margin-inline: 1rem;
+  padding: 0.9rem 1rem;
+  border-radius: 16px;
+  background: var(--color-ink);
+  color: var(--color-bone);
+}
+.private-app [data-slot="card-header"] [data-slot="card-description"] {
+  color: var(--color-bone);
+  opacity: 0.82;
+}
+.private-app [data-slot="card-header"] .text-muted-foreground {
+  color: var(--color-bone);
+  opacity: 0.82;
+}
+.private-app [data-slot="card-title"] {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 80;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+.private-app [data-slot="badge"] {
+  border-radius: var(--radius-pill);
+}
+.private-app :where(table) {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.private-app :where(thead th) {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.private-app [data-slot="skeleton"] {
+  border-radius: var(--radius-card);
+}
+.private-app :where(button, [role="button"], input[type="submit"]):active {
+  transform: scale(0.98);
+}
+.private-app :where(button, [role="button"], a, input, select, textarea):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .private-app *, .private-app *::before, .private-app *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 22.5rem) {
+  .private-app h1 {
+    padding-inline: 0.55em;
+  }
+}
+
+/* Reduced motion: no smooth-scroll inertia, no CSS loops. */
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="dialog-overlay"], [data-slot="dialog-content"] {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
 }

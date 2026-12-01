@@ -18,7 +18,7 @@ export default async function FeedPage() {
   const status_id = session?.user?.status_id;
 
   return (
-    <MainLayout className="items-center pb-20" wrapperClassName="p-2 sm:p-4 w-full">
+    <MainLayout className="items-center pb-20 private-app" wrapperClassName="p-2 sm:p-4 w-full">
       <div className="flex flex-col lg:flex-row gap-4 lg:gap-6 container max-w-7xl mt-2 lg:mt-4">
         {/* Left Sidebar - Profile (hidden on mobile) */}
         <div className="hidden lg:block flex-1">

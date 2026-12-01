@@ -160,37 +160,37 @@ export function ContactForm() {
   // Show loading skeleton while fetching prefill data
   if (isLoadingPrefill) {
     return (
-      <Card className="p-6 sm:p-8">
+      <Card className="rounded-card border-2 border-foreground bg-card p-5 shadow-none sm:p-8">
         <div className="space-y-6 animate-pulse">
           <div className="grid gap-6 sm:grid-cols-2">
             <div className="space-y-2">
-              <div className="h-4 w-20 bg-gray-200 rounded"></div>
-              <div className="h-10 bg-gray-200 rounded"></div>
+              <div className="h-4 w-20 bg-muted rounded"></div>
+              <div className="h-10 bg-muted rounded"></div>
             </div>
             <div className="space-y-2">
-              <div className="h-4 w-24 bg-gray-200 rounded"></div>
-              <div className="h-10 bg-gray-200 rounded"></div>
+              <div className="h-4 w-24 bg-muted rounded"></div>
+              <div className="h-10 bg-muted rounded"></div>
             </div>
           </div>
           <div className="grid gap-6 sm:grid-cols-2">
             <div className="space-y-2">
-              <div className="h-4 w-28 bg-gray-200 rounded"></div>
-              <div className="h-10 bg-gray-200 rounded"></div>
+              <div className="h-4 w-28 bg-muted rounded"></div>
+              <div className="h-10 bg-muted rounded"></div>
             </div>
             <div className="space-y-2">
-              <div className="h-4 w-16 bg-gray-200 rounded"></div>
-              <div className="h-10 bg-gray-200 rounded"></div>
+              <div className="h-4 w-16 bg-muted rounded"></div>
+              <div className="h-10 bg-muted rounded"></div>
             </div>
           </div>
           <div className="space-y-2">
-            <div className="h-4 w-16 bg-gray-200 rounded"></div>
-            <div className="h-10 bg-gray-200 rounded"></div>
+            <div className="h-4 w-16 bg-muted rounded"></div>
+            <div className="h-10 bg-muted rounded"></div>
           </div>
           <div className="space-y-2">
-            <div className="h-4 w-16 bg-gray-200 rounded"></div>
-            <div className="h-32 bg-gray-200 rounded"></div>
+            <div className="h-4 w-16 bg-muted rounded"></div>
+            <div className="h-32 bg-muted rounded"></div>
           </div>
-          <div className="h-10 w-40 bg-gray-200 rounded"></div>
+          <div className="h-10 w-40 bg-muted rounded"></div>
         </div>
       </Card>
     );
@@ -198,13 +198,13 @@ export function ContactForm() {
 
   if (isSuccess) {
     return (
-      <Card className="p-8 text-center">
+      <Card className="rounded-card border-2 border-foreground bg-card p-8 text-center shadow-none">
         <div className="flex flex-col items-center gap-4">
-          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-green-100">
-            <CheckCircle2 className="h-8 w-8 text-green-600" />
+          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-brand">
+            <CheckCircle2 className="h-7 w-7 text-brand-foreground" />
           </div>
-          <h3 className="text-xl font-semibold text-gray-900">
-            Message Sent Successfully!
+          <h3 className="type-title">
+            Message sent
           </h3>
           <p className="text-muted-foreground max-w-md">
             Thank you for reaching out. Our team will review your message and
@@ -213,9 +213,9 @@ export function ContactForm() {
           <Button
             variant="outline"
             onClick={() => setIsSuccess(false)}
-            className="mt-4"
+            className="mt-4 rounded-pill border-2 border-foreground hover:bg-accent"
           >
-            Send Another Message
+            Send another message
           </Button>
         </div>
       </Card>
@@ -223,7 +223,7 @@ export function ContactForm() {
   }
 
   return (
-    <Card className="p-6 sm:p-8">
+    <Card className="rounded-card border-2 border-foreground bg-card p-5 shadow-none sm:p-8">
       <form onSubmit={onSubmit} className="space-y-6">
         {/* Honeypot field - hidden from users, bots will fill it */}
         <div
@@ -247,7 +247,7 @@ export function ContactForm() {
           {/* Name */}
           <div className="space-y-2">
             <Label htmlFor="name">
-              Full Name <span className="text-red-500">*</span>
+              Full Name <span className="text-destructive">*</span>
             </Label>
             <Input
               id="name"
@@ -255,17 +255,17 @@ export function ContactForm() {
               placeholder="Juan Dela Cruz"
               value={formData.name}
               onChange={handleInputChange}
-              className={errors.name ? "border-red-500" : ""}
+              className={errors.name ? "border-destructive" : ""}
             />
             {errors.name && (
-              <p className="text-sm text-red-500">{errors.name}</p>
+              <p className="text-sm text-destructive">{errors.name}</p>
             )}
           </div>
 
           {/* Email */}
           <div className="space-y-2">
             <Label htmlFor="email">
-              Email Address <span className="text-red-500">*</span>
+              Email Address <span className="text-destructive">*</span>
             </Label>
             <Input
               id="email"
@@ -274,10 +274,10 @@ export function ContactForm() {
               placeholder="your@email.com"
               value={formData.email}
               onChange={handleInputChange}
-              className={errors.email ? "border-red-500" : ""}
+              className={errors.email ? "border-destructive" : ""}
             />
             {errors.email && (
-              <p className="text-sm text-red-500">{errors.email}</p>
+              <p className="text-sm text-destructive">{errors.email}</p>
             )}
           </div>
         </div>
@@ -293,10 +293,10 @@ export function ContactForm() {
               placeholder="09XX XXX XXXX"
               value={formData.phone_number}
               onChange={handleInputChange}
-              className={errors.phone_number ? "border-red-500" : ""}
+              className={errors.phone_number ? "border-destructive" : ""}
             />
             {errors.phone_number && (
-              <p className="text-sm text-red-500">
+              <p className="text-sm text-destructive">
                 {errors.phone_number}
               </p>
             )}
@@ -309,7 +309,7 @@ export function ContactForm() {
               value={formData.user_type}
               onValueChange={handleUserTypeChange}
             >
-              <SelectTrigger>
+              <SelectTrigger className="w-full">
                 <SelectValue placeholder="Select your role" />
               </SelectTrigger>
               <SelectContent>
@@ -324,7 +324,7 @@ export function ContactForm() {
         {/* Subject */}
         <div className="space-y-2">
           <Label htmlFor="subject">
-            Subject <span className="text-red-500">*</span>
+            Subject <span className="text-destructive">*</span>
           </Label>
           <Input
             id="subject"
@@ -332,17 +332,17 @@ export function ContactForm() {
             placeholder="What is your message about?"
             value={formData.subject}
             onChange={handleInputChange}
-            className={errors.subject ? "border-red-500" : ""}
+            className={errors.subject ? "border-destructive" : ""}
           />
           {errors.subject && (
-            <p className="text-sm text-red-500">{errors.subject}</p>
+            <p className="text-sm text-destructive">{errors.subject}</p>
           )}
         </div>
 
         {/* Message */}
         <div className="space-y-2">
           <Label htmlFor="message">
-            Message <span className="text-red-500">*</span>
+            Message <span className="text-destructive">*</span>
           </Label>
           <Textarea
             id="message"
@@ -351,10 +351,10 @@ export function ContactForm() {
             placeholder="Tell us how we can help you..."
             value={formData.message}
             onChange={handleInputChange}
-            className={`resize-none ${errors.message ? "border-red-500" : ""}`}
+            className={`resize-none ${errors.message ? "border-destructive" : ""}`}
           />
           {errors.message && (
-            <p className="text-sm text-red-500">{errors.message}</p>
+            <p className="text-sm text-destructive">{errors.message}</p>
           )}
         </div>
 
@@ -362,7 +362,7 @@ export function ContactForm() {
           type="submit"
           size="lg"
           disabled={isSubmitting}
-          className="w-full sm:w-auto"
+          className="w-full rounded-pill bg-signal px-7 font-semibold text-ink transition-transform duration-[var(--dur-press)] ease-out hover:bg-signal active:scale-[0.97] sm:w-auto"
         >
           {isSubmitting ? (
             <>
@@ -372,7 +372,7 @@ export function ContactForm() {
           ) : (
             <>
               <Send className="mr-2 h-4 w-4" />
-              Send Message
+              Send message
             </>
           )}
         </Button>

@@ -1,5 +1,7 @@
 "use client";
 
+import LogoMark from "@/components/global/brand/LogoMark";
+import Wordmark from "@/components/global/brand/Wordmark";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
@@ -69,10 +71,13 @@ export default function AdminSidebar() {
     <>
       <div className="mb-8">
         <div className="flex items-center gap-2 mb-2">
-          <ShieldCheck className="h-6 w-6 text-primary" />
-          <h2 className="text-xl font-bold">Admin Panel</h2>
+          <LogoMark className="size-7" />
+          <Wordmark />
         </div>
-        <p className="text-sm text-muted-foreground">SkillMatch Management</p>
+        <p className="flex items-center gap-1.5 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-muted-foreground">
+          <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
+          Admin panel
+        </p>
       </div>
 
       <nav className="space-y-2">
@@ -87,7 +92,7 @@ export default function AdminSidebar() {
               href={item.href}
               onClick={() => setIsOpen(false)}
               className={cn(
-                "flex items-center gap-3 px-4 py-3 rounded-lg transition-colors",
+                "flex items-center gap-3 px-4 py-3 rounded-pill transition-[background-color,color,transform] duration-[var(--dur-ui)] ease-out active:scale-[0.98]",
                 isActive
                   ? "bg-primary text-primary-foreground"
                   : "hover:bg-muted text-muted-foreground hover:text-foreground"
@@ -120,15 +125,15 @@ export default function AdminSidebar() {
   return (
     <>
       {/* Desktop Sidebar */}
-      <aside className="hidden md:flex w-64 border-r bg-muted/40 p-6 flex-col">
+      <aside data-theme="dark" className="hidden md:flex w-64 border-r border-border bg-ink text-bone p-6 flex-col">
         <SidebarContent />
       </aside>
 
       {/* Mobile Header with Menu */}
-      <div className="md:hidden fixed top-0 left-0 right-0 z-50 bg-background border-b px-4 py-3 flex items-center justify-between">
+      <div data-theme="dark" className="md:hidden fixed top-0 left-0 right-0 z-50 bg-ink text-bone border-b border-bone/15 px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <ShieldCheck className="h-5 w-5 text-primary" />
-          <span className="font-bold">Admin Panel</span>
+          <LogoMark className="size-6" />
+          <span className="font-semibold tracking-[-0.01em]">Admin</span>
         </div>
         <Sheet open={isOpen} onOpenChange={setIsOpen}>
           <SheetTrigger asChild>
@@ -136,15 +141,13 @@ export default function AdminSidebar() {
               <Menu className="h-5 w-5" />
             </Button>
           </SheetTrigger>
-          <SheetContent side="left" className="w-64 p-6">
+          <SheetContent side="left" data-theme="dark" className="w-64 p-6">
             <SheetTitle className="sr-only">Admin Navigation</SheetTitle>
             <SidebarContent />
           </SheetContent>
         </Sheet>
       </div>
 
-      {/* Mobile spacer */}
-      <div className="md:hidden h-14" />
     </>
   );
 }

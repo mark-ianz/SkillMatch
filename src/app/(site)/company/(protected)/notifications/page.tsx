@@ -80,12 +80,12 @@ export default function CompanyNotificationsPage() {
             >
               <Card>
                 <CardHeader className="pb-3">
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="flex items-start gap-3 flex-1">
+                  <div className="flex min-w-0 flex-wrap items-start justify-between gap-x-4 gap-y-2">
+                    <div className="flex min-w-0 flex-1 items-start gap-3">
                       <Skeleton className="h-6 w-6 mt-1 rounded-md" />
                       <div className="flex-1 min-w-0 space-y-2">
                         <div className="flex items-center gap-2">
-                          <Skeleton className="h-5 w-48" />
+                        <Skeleton className="h-5 w-48 max-w-full" />
                           <Skeleton className="h-5 w-12" />
                         </div>
                         <Skeleton className="h-4 w-full" />
@@ -158,7 +158,7 @@ export default function CompanyNotificationsPage() {
               transition={{ duration: 0.3, delay: index * 0.05 }}
             >
               <Card
-                className={`cursor-pointer transition-all hover:shadow-md ${
+                className={`cursor-pointer transition-[transform,box-shadow] duration-[var(--dur-ui)] ease-out hover:-translate-y-0.5 hover:shadow-md ${
                 !notification.is_read
                   ? "border-l-4 border-l-skillmatch-primary-green bg-green-50/30"
                   : ""
@@ -172,14 +172,14 @@ export default function CompanyNotificationsPage() {
                       {getNotificationIcon(notification.type)}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2 mb-1">
+                    <div className="flex min-w-0 flex-wrap items-center gap-2 mb-1">
                         <CardTitle className="text-base">
                           {notification.title}
                         </CardTitle>
                         {!notification.is_read && (
                           <Badge
                             variant="default"
-                            className="bg-skillmatch-primary-green text-xs"
+                            className="bg-signal text-ink text-xs"
                           >
                             New
                           </Badge>
@@ -190,7 +190,7 @@ export default function CompanyNotificationsPage() {
                       </CardDescription>
                     </div>
                   </div>
-                  <span className="text-xs text-muted-foreground whitespace-nowrap">
+                  <span className="max-w-full text-xs text-muted-foreground sm:whitespace-nowrap">
                     {formatTime(notification.created_at)}
                   </span>
                 </div>

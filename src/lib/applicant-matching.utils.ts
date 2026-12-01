@@ -2,6 +2,7 @@ import { ApplicationWithUserDetails } from "@/types/application.types";
 import { JobPost } from "@/types/job_post.types";
 import { StatusCategory } from "@/const/applicationStatusConfig";
 import { APPLICATION_STATUS_CONFIG } from "@/const/applicationStatusConfig";
+import { getCourseByAbbr } from "@/lib/utils";
 
 /**
  * Calculate match percentage for an applicant based on course and skills
@@ -12,45 +13,82 @@ import { APPLICATION_STATUS_CONFIG } from "@/const/applicationStatusConfig";
 export const calculateMatchPercentage = (
   applicant: ApplicationWithUserDetails,
   jobPost: JobPost
-): number => {
-  let totalPoints = 0;
-  let earnedPoints = 0;
+): number => scoreMatch(applicant, jobPost).score;
 
-  // Course matching (40% weight)
-  const courseWeight = 40;
-  totalPoints += courseWeight;
-  if (applicant.course && jobPost.courses_required.includes(applicant.course)) {
-    earnedPoints += courseWeight;
-  }
+export const COURSE_WEIGHT = 40;
+export const SKILLS_WEIGHT = 60;
 
-  // Skills matching (60% weight)
-  const skillsWeight = 60;
-  totalPoints += skillsWeight;
+export type MatchProfile = {
+  course?: string | null;
+  /** Comma-separated skills, as stored on applicant_profile.skills */
+  skills?: string | null;
+};
 
-  if (
-    applicant.skills &&
-    (jobPost.technical_skills.length > 0 || jobPost.soft_skills.length > 0)
-  ) {
-    const applicantSkills = applicant.skills
+export type MatchRequirements = Pick<
+  JobPost,
+  "courses_required" | "technical_skills" | "soft_skills"
+>;
+
+export type MatchBreakdown = {
+  /** Rounded 0-100 score */
+  score: number;
+  coursePoints: number;
+  skillPoints: number;
+  courseMatched: boolean;
+  /** Applicant skills (lowercased) that matched a requirement */
+  matchedSkills: string[];
+  requiredCount: number;
+};
+
+/**
+ * Pure scoring rule used for applicant ranking: course match 40%, skill
+ * overlap 60%. `calculateMatchPercentage` delegates here so the public demo
+ * and the company dashboard share one implementation.
+ */
+export const scoreMatch = (
+  profile: MatchProfile,
+  requirements: MatchRequirements
+): MatchBreakdown => {
+  const totalPoints = COURSE_WEIGHT + SKILLS_WEIGHT;
+
+  // applicant_profile.course stores the abbreviation (e.g. "BSIT") while posts
+  // list full course names; resolve it the same way /api/explore does.
+  const course = profile.course ? getCourseByAbbr(profile.course) ?? profile.course : null;
+  const courseMatched = Boolean(
+    course &&
+      requirements.courses_required.some((c) => c.toLowerCase() === course.toLowerCase())
+  );
+  const coursePoints = courseMatched ? COURSE_WEIGHT : 0;
+
+  const requiredSkills = [
+    ...requirements.technical_skills,
+    ...requirements.soft_skills,
+  ].map((s) => s.toLowerCase());
+
+  let skillPoints = 0;
+  let matchedSkills: string[] = [];
+
+  if (profile.skills && requiredSkills.length > 0) {
+    const applicantSkills = profile.skills
       .split(",")
       .map((s) => s.trim().toLowerCase());
-    const requiredSkills = [
-      ...jobPost.technical_skills,
-      ...jobPost.soft_skills,
-    ].map((s) => s.toLowerCase());
 
-    if (requiredSkills.length > 0) {
-      const matchedSkills = applicantSkills.filter((skill) =>
-        requiredSkills.some(
-          (reqSkill) => reqSkill.includes(skill) || skill.includes(reqSkill)
-        )
-      );
-      const skillMatchRate = matchedSkills.length / requiredSkills.length;
-      earnedPoints += skillsWeight * skillMatchRate;
-    }
+    matchedSkills = applicantSkills.filter((skill) =>
+      requiredSkills.some(
+        (reqSkill) => reqSkill.includes(skill) || skill.includes(reqSkill)
+      )
+    );
+    skillPoints = SKILLS_WEIGHT * (matchedSkills.length / requiredSkills.length);
   }
 
-  return Math.round((earnedPoints / totalPoints) * 100);
+  return {
+    score: Math.round(((coursePoints + skillPoints) / totalPoints) * 100),
+    coursePoints,
+    skillPoints,
+    courseMatched,
+    matchedSkills,
+    requiredCount: requiredSkills.length,
+  };
 };
 
 /**

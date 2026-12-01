@@ -147,7 +147,7 @@ export default function ApplicationDetailsPage() {
                 src={application.company_image || undefined}
                 alt={application.company_name}
               />
-              <AvatarFallback className="rounded-xl bg-gradient-to-br from-green-600 to-emerald-600 text-white text-xl sm:text-2xl">
+              <AvatarFallback className="rounded-xl bg-signal text-ink text-xl sm:text-2xl">
                 {application.company_name
                   .split(" ")
                   .map((n) => n[0])
