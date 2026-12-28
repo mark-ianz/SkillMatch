@@ -9,6 +9,7 @@
     "start": "next start",
     "build_start": "next build && next start",
     "lint": "eslint",
+    "db:setup": "node --env-file-if-exists=.env.local db/setup.js",
     "check": "tsc --noEmit && eslint ."
   },
   "dependencies": {

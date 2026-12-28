@@ -129,7 +129,7 @@
 ### Backend
 - **Runtime:** Node.js
 - **API:** Next.js API Routes
-- **Database:** MySQL (Aiven Cloud)
+- **Database:** MySQL (TiDB Cloud)
 - **Authentication:** NextAuth.js
 - **Password Hashing:** bcrypt
 - **HTTP Client:** Axios
@@ -143,7 +143,7 @@
 
 ### Deployment
 - **Platform:** Vercel
-- **Database:** Aiven MySQL (Cloud)
+- **Database:** TiDB Cloud (MySQL compatible), free plan
 - **Environment:** Production and development configurations
 
 ---
@@ -170,36 +170,18 @@
    ```
 
 3. **Set up environment variables:**
-   
-   Create a `.env` file in the root directory:
-   ```env
-   # Database
-   DB_HOST=your_database_host
-   DB_USER=your_database_user
-   DB_PASSWORD=your_database_password
-   DB_NAME=skillmatch
-   DB_PORT=3306
 
-   # NextAuth
-   NEXTAUTH_URL=http://localhost:3000
-   NEXTAUTH_SECRET=your_nextauth_secret
-
-   # Google OAuth
-   GOOGLE_CLIENT_ID=your_google_client_id
-   GOOGLE_CLIENT_SECRET=your_google_client_secret
-   GOOGLE_OAUTH_CLIENT_WEB_CREDENTIALS=your_oauth_credentials_json
-
-   # Application
-   NEXT_PUBLIC_BASE_URL=http://localhost:3000
-   ```
+   Copy `.env.example` to `.env.local` and fill it in.
 
 4. **Set up the database:**
    
-   Import the database schema:
+   Make an empty database called `skillmatch`, then run:
+
    ```bash
-   # Use the provided SQL file
-   mysql -u your_user -p skillmatch < docs/skillmatch_aiven.sql
+   npm run db:setup
    ```
+
+   It creates every table (`db/schema.sql`) and, only when the database is empty, adds demo data. Uploaded files are kept in the database too.
 
 5. **Run the development server:**
    ```bash

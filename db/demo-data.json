@@ -1,0 +1,697 @@
+{
+  "skills": [
+    "React",
+    "TypeScript",
+    "JavaScript",
+    "CSS",
+    "HTML",
+    "Node.js",
+    "Next.js",
+    "PHP",
+    "Laravel",
+    "Python",
+    "Java",
+    "C",
+    "C++",
+    "C#",
+    "SQL",
+    "MySQL",
+    "PostgreSQL",
+    "Git",
+    "Docker",
+    "Linux",
+    "Figma",
+    "Canva",
+    "Adobe Photoshop",
+    "Excel",
+    "Power BI",
+    "Manual Testing",
+    "Test Automation",
+    "Android Development",
+    "Flutter",
+    "Networking",
+    "Cybersecurity",
+    "Bookkeeping",
+    "Auditing",
+    "Taxation",
+    "Payroll",
+    "Circuit Design",
+    "Soldering",
+    "PLC Programming",
+    "AutoCAD",
+    "Process Mapping",
+    "Quality Control",
+    "Inventory Management",
+    "Lesson Planning",
+    "Classroom Management",
+    "Social Media Marketing",
+    "SEO",
+    "Copywriting",
+    "Video Editing"
+  ],
+  "soft_skills": [
+    "Communication",
+    "Teamwork",
+    "Problem Solving",
+    "Critical Thinking",
+    "Time Management",
+    "Attention to Detail",
+    "Creativity",
+    "Adaptability",
+    "Leadership",
+    "Patience"
+  ],
+  "companies": [
+    {
+      "company_name": "Banyan Software (Demo)",
+      "company_email": "company@demo.skillmatch.example",
+      "industry": [
+        "Information Technology"
+      ],
+      "city_municipality": "Quezon City",
+      "barangay": "Bagumbayan",
+      "phone_number": "09000000000",
+      "date_founded": "2016-04-12",
+      "description": "We build booking and inventory tools for small shops. Interns join a product team from the first week and ship work that customers use.",
+      "login": true,
+      "jobs": [
+        {
+          "job_title": "Front-end Developer Intern",
+          "work_arrangement": "Hybrid",
+          "job_categories": [
+            "Web Development"
+          ],
+          "courses_required": [
+            "Bachelor of Science in Information Technology",
+            "Bachelor of Science in Computer Science"
+          ],
+          "available_positions": 2,
+          "job_overview": "Help build the screens our shop owners use every day. You will take small features from a design to a finished page, with a senior developer reviewing your work.",
+          "job_responsibilities": [
+            "Build pages from ready designs",
+            "Fix bugs reported by shop owners",
+            "Write short notes on what you changed"
+          ],
+          "technical_skills": [
+            "React",
+            "TypeScript",
+            "CSS",
+            "Git"
+          ],
+          "soft_skills": [
+            "Communication",
+            "Teamwork"
+          ],
+          "preferred_qualifications": "A small project you can show us, finished or not.",
+          "is_paid": true,
+          "allowance_description": "₱6,000 monthly allowance"
+        },
+        {
+          "job_title": "Back-end Developer Intern",
+          "work_arrangement": "Hybrid",
+          "job_categories": [
+            "Web Development",
+            "Software Engineering"
+          ],
+          "courses_required": [
+            "Bachelor of Science in Information Technology",
+            "Bachelor of Science in Computer Science"
+          ],
+          "available_positions": 1,
+          "job_overview": "Work on the services behind our booking tool: saving orders, sending reminders and keeping stock counts right.",
+          "job_responsibilities": [
+            "Add and test API endpoints",
+            "Write database queries",
+            "Join code reviews"
+          ],
+          "technical_skills": [
+            "Node.js",
+            "SQL",
+            "Git"
+          ],
+          "soft_skills": [
+            "Problem Solving",
+            "Attention to Detail"
+          ],
+          "preferred_qualifications": "You have written a query or an API before, in class or on your own.",
+          "is_paid": true,
+          "allowance_description": "₱6,000 monthly allowance"
+        },
+        {
+          "job_title": "Quality Assurance Intern",
+          "work_arrangement": "On-site",
+          "job_categories": [
+            "Quality Assurance / Testing"
+          ],
+          "courses_required": [
+            "Bachelor of Science in Information Technology",
+            "Bachelor of Science in Information Systems"
+          ],
+          "available_positions": 2,
+          "job_overview": "Be the person who finds the problem before a customer does. You will test each release and learn to write automated checks.",
+          "job_responsibilities": [
+            "Test new features before release",
+            "Write clear bug reports",
+            "Keep the test checklist up to date"
+          ],
+          "technical_skills": [
+            "Manual Testing",
+            "SQL",
+            "Git"
+          ],
+          "soft_skills": [
+            "Attention to Detail",
+            "Communication"
+          ],
+          "preferred_qualifications": "Patience, and the habit of asking what happens if.",
+          "is_paid": false,
+          "allowance_description": null
+        }
+      ],
+      "posts": [
+        {
+          "title": "What an intern's first week looks like with us",
+          "content": "Day one is setup and lunch with the team. By day three you fix a small bug, and on Friday you show it to everyone. We keep the first task small on purpose, so you learn how we work before the hard parts."
+        },
+        {
+          "title": "Three things that help an application stand out",
+          "content": "Show one project and say what you did in it. Tell us what went wrong and how you fixed it. Keep the resume to one page."
+        }
+      ]
+    },
+    {
+      "company_name": "Harbor Data Studio (Demo)",
+      "company_email": "hello@harbordata.example",
+      "industry": [
+        "Information Technology",
+        "Information Systems and Business Technology"
+      ],
+      "city_municipality": "Pasig City",
+      "barangay": "San Antonio",
+      "phone_number": "09000000000",
+      "date_founded": "2019-09-02",
+      "description": "A small team that turns messy spreadsheets into reports people can act on, mostly for schools and clinics.",
+      "login": false,
+      "jobs": [
+        {
+          "job_title": "Data Analyst Intern",
+          "work_arrangement": "Remote",
+          "job_categories": [
+            "Data Analytics",
+            "Business Intelligence"
+          ],
+          "courses_required": [
+            "Bachelor of Science in Information Technology",
+            "Bachelor of Science in Information Systems",
+            "Bachelor of Science in Computer Science"
+          ],
+          "available_positions": 2,
+          "job_overview": "Clean data, find the pattern and explain it in plain words. Each intern owns one report from start to finish.",
+          "job_responsibilities": [
+            "Clean and check data files",
+            "Build charts for weekly reports",
+            "Present one finding each month"
+          ],
+          "technical_skills": [
+            "Python",
+            "SQL",
+            "Excel"
+          ],
+          "soft_skills": [
+            "Communication",
+            "Critical Thinking"
+          ],
+          "preferred_qualifications": "Comfort with spreadsheets and curiosity about numbers.",
+          "is_paid": true,
+          "allowance_description": "₱5,000 monthly allowance"
+        },
+        {
+          "job_title": "Systems Analyst Intern",
+          "work_arrangement": "Hybrid",
+          "job_categories": [
+            "Systems Analysis and Design",
+            "Technical Documentation"
+          ],
+          "courses_required": [
+            "Bachelor of Science in Information Systems",
+            "Bachelor of Science in Information Technology"
+          ],
+          "available_positions": 1,
+          "job_overview": "Sit with the people who use our tools, write down what they need and turn it into a plan the developers can build.",
+          "job_responsibilities": [
+            "Interview users and take notes",
+            "Draw process diagrams",
+            "Write short requirement documents"
+          ],
+          "technical_skills": [
+            "Figma",
+            "SQL",
+            "Excel"
+          ],
+          "soft_skills": [
+            "Communication",
+            "Time Management"
+          ],
+          "preferred_qualifications": "You enjoy asking questions as much as answering them.",
+          "is_paid": false,
+          "allowance_description": null
+        }
+      ],
+      "posts": [
+        {
+          "title": "Your spreadsheet is a good place to start",
+          "content": "You do not need fancy tools to practice data work. Take a list you already keep, like your expenses, and answer one question with it. That is a project you can show."
+        }
+      ]
+    },
+    {
+      "company_name": "Ledgerline Accounting (Demo)",
+      "company_email": "people@ledgerline.example",
+      "industry": [
+        "Accounting and Finance"
+      ],
+      "city_municipality": "City of Makati",
+      "barangay": "Poblacion",
+      "phone_number": "09000000000",
+      "date_founded": "2008-01-21",
+      "description": "We keep the books for restaurants and small stores, and we teach every intern how a full month closes.",
+      "login": false,
+      "jobs": [
+        {
+          "job_title": "Accounting Intern",
+          "work_arrangement": "On-site",
+          "job_categories": [
+            "Accounting and Auditing",
+            "Book Keeping"
+          ],
+          "courses_required": [
+            "Bachelor of Science in Accountancy"
+          ],
+          "available_positions": 3,
+          "job_overview": "Follow real books from the first receipt to the month-end report, with a certified accountant beside you.",
+          "job_responsibilities": [
+            "Record daily transactions",
+            "Match bank statements",
+            "Prepare files for the monthly report"
+          ],
+          "technical_skills": [
+            "Excel",
+            "Bookkeeping"
+          ],
+          "soft_skills": [
+            "Attention to Detail",
+            "Time Management"
+          ],
+          "preferred_qualifications": "You have finished your basic accounting subjects.",
+          "is_paid": true,
+          "allowance_description": "₱4,500 monthly allowance"
+        },
+        {
+          "job_title": "Payroll Assistant Intern",
+          "work_arrangement": "Hybrid",
+          "job_categories": [
+            "Payroll Management"
+          ],
+          "courses_required": [
+            "Bachelor of Science in Accountancy",
+            "Bachelor of Science in Entrepreneurship"
+          ],
+          "available_positions": 1,
+          "job_overview": "Help make sure people are paid the right amount on the right day.",
+          "job_responsibilities": [
+            "Check time records",
+            "Prepare payroll sheets",
+            "Answer simple payroll questions"
+          ],
+          "technical_skills": [
+            "Excel"
+          ],
+          "soft_skills": [
+            "Attention to Detail",
+            "Communication"
+          ],
+          "preferred_qualifications": "Care with private information.",
+          "is_paid": false,
+          "allowance_description": null
+        }
+      ],
+      "posts": [
+        {
+          "title": "Month-end, explained in one minute",
+          "content": "Every sale and bill gets recorded, then matched with the bank. What does not match gets a question. Interns ask most of those questions, and that is how they learn the business."
+        }
+      ]
+    },
+    {
+      "company_name": "Kalye Goods (Demo)",
+      "company_email": "team@kalyegoods.example",
+      "industry": [
+        "Business and Entrepreneurship"
+      ],
+      "city_municipality": "Sampaloc",
+      "barangay": "Barangay 395",
+      "phone_number": "09000000000",
+      "date_founded": "2021-06-15",
+      "description": "An online store for things made by neighborhood sellers. We are a team of nine, so interns see every part of the business.",
+      "login": false,
+      "jobs": [
+        {
+          "job_title": "E-Commerce Intern",
+          "work_arrangement": "Hybrid",
+          "job_categories": [
+            "E-Commerce Management",
+            "Sales and Marketing"
+          ],
+          "courses_required": [
+            "Bachelor of Science in Entrepreneurship"
+          ],
+          "available_positions": 2,
+          "job_overview": "Run a small part of the store: photos, descriptions, prices and the messages that come after.",
+          "job_responsibilities": [
+            "Write product descriptions",
+            "Update listings and stock",
+            "Reply to customer questions"
+          ],
+          "technical_skills": [
+            "Excel",
+            "Canva"
+          ],
+          "soft_skills": [
+            "Communication",
+            "Creativity"
+          ],
+          "preferred_qualifications": "You have sold something before, even to friends.",
+          "is_paid": true,
+          "allowance_description": "₱4,000 monthly allowance"
+        },
+        {
+          "job_title": "Operations Intern",
+          "work_arrangement": "On-site",
+          "job_categories": [
+            "Operations Management"
+          ],
+          "courses_required": [
+            "Bachelor of Science in Entrepreneurship",
+            "Bachelor of Science in Industrial Engineering"
+          ],
+          "available_positions": 1,
+          "job_overview": "Help orders leave on time, and find out why when they do not.",
+          "job_responsibilities": [
+            "Track daily orders",
+            "Plan courier pickups",
+            "Suggest one improvement each month"
+          ],
+          "technical_skills": [
+            "Excel"
+          ],
+          "soft_skills": [
+            "Problem Solving",
+            "Teamwork"
+          ],
+          "preferred_qualifications": "You like checklists.",
+          "is_paid": false,
+          "allowance_description": null
+        }
+      ],
+      "posts": [
+        {
+          "title": "We ask our interns to sell one thing",
+          "content": "In the first month every intern picks one product and tries to sell it better. Some rewrite the text, some retake the photo. We talk about what worked over merienda."
+        }
+      ]
+    },
+    {
+      "company_name": "Volta Works (Demo)",
+      "company_email": "careers@voltaworks.example",
+      "industry": [
+        "Electronics and Electrical Engineering",
+        "Industrial and Manufacturing Engineering"
+      ],
+      "city_municipality": "Caloocan City",
+      "barangay": "Barangay 175",
+      "phone_number": "09000000000",
+      "date_founded": "2012-11-05",
+      "description": "We design and assemble control boards for pumps, fans and small machines.",
+      "login": false,
+      "jobs": [
+        {
+          "job_title": "Electronics Engineering Intern",
+          "work_arrangement": "On-site",
+          "job_categories": [
+            "Circuit Design and Prototyping",
+            "Hardware Testing and Calibration"
+          ],
+          "courses_required": [
+            "Bachelor of Science in Electronics Engineering"
+          ],
+          "available_positions": 2,
+          "job_overview": "Build, test and fix boards on the bench, then see them running in a machine.",
+          "job_responsibilities": [
+            "Assemble and test sample boards",
+            "Record test results",
+            "Help trace faults"
+          ],
+          "technical_skills": [
+            "Circuit Design",
+            "Soldering",
+            "C"
+          ],
+          "soft_skills": [
+            "Problem Solving",
+            "Attention to Detail"
+          ],
+          "preferred_qualifications": "You have built a circuit outside of class.",
+          "is_paid": true,
+          "allowance_description": "₱5,500 monthly allowance"
+        },
+        {
+          "job_title": "Process Improvement Intern",
+          "work_arrangement": "On-site",
+          "job_categories": [
+            "Process Engineering",
+            "Lean Manufacturing"
+          ],
+          "courses_required": [
+            "Bachelor of Science in Industrial Engineering"
+          ],
+          "available_positions": 1,
+          "job_overview": "Watch how a board moves through the shop, time each step and find the one that slows everything down.",
+          "job_responsibilities": [
+            "Time each step on the line",
+            "Draw the current process",
+            "Test one change and measure it"
+          ],
+          "technical_skills": [
+            "Excel",
+            "Process Mapping"
+          ],
+          "soft_skills": [
+            "Critical Thinking",
+            "Communication"
+          ],
+          "preferred_qualifications": "You notice waste.",
+          "is_paid": true,
+          "allowance_description": "₱5,500 monthly allowance"
+        },
+        {
+          "job_title": "Embedded Systems Intern",
+          "work_arrangement": "Hybrid",
+          "job_categories": [
+            "Embedded Systems Development",
+            "IoT Device Integration"
+          ],
+          "courses_required": [
+            "Bachelor of Science in Electronics Engineering",
+            "Bachelor of Science in Computer Science"
+          ],
+          "available_positions": 1,
+          "job_overview": "Write the small programs that live inside our boards and teach them to report when something is wrong.",
+          "job_responsibilities": [
+            "Write and test firmware",
+            "Read sensor data",
+            "Document each release"
+          ],
+          "technical_skills": [
+            "C",
+            "Python",
+            "Git"
+          ],
+          "soft_skills": [
+            "Problem Solving",
+            "Teamwork"
+          ],
+          "preferred_qualifications": "Any microcontroller project counts.",
+          "is_paid": false,
+          "allowance_description": null
+        }
+      ],
+      "posts": [
+        {
+          "title": "Break it on the bench first",
+          "content": "New boards spend a week being pushed too far on purpose: too hot, too long, wrong plug. Interns run most of those tests, because fresh eyes find the strangest ways to break things."
+        }
+      ]
+    }
+  ],
+  "applicants": [
+    {
+      "first_name": "Alex",
+      "last_name": "Sample",
+      "gender": "prefer not to say",
+      "birthdate": "2004-05-14",
+      "phone_number": "09000000000",
+      "house_number": "1",
+      "street_name": "Sample Street",
+      "postal_code": "1116",
+      "barangay": "San Bartolome",
+      "city_municipality": "Quezon City",
+      "email": "applicant@demo.skillmatch.example",
+      "login": true,
+      "profile": {
+        "student_number": "00-0001",
+        "college": "College of Computer Studies",
+        "course": "Bachelor of Science in Information Technology",
+        "year_level": "4",
+        "expected_graduation_year": "2027",
+        "skills": [
+          "React",
+          "TypeScript",
+          "SQL",
+          "Git",
+          "Communication"
+        ],
+        "visibility": "public",
+        "required_hours": 486,
+        "preferred_schedule": "Monday,Wednesday,Friday"
+      }
+    },
+    {
+      "first_name": "Bea",
+      "last_name": "Sample",
+      "gender": "female",
+      "birthdate": "2004-08-02",
+      "phone_number": "09000000000",
+      "house_number": "1",
+      "street_name": "Sample Street",
+      "postal_code": "1116",
+      "barangay": "San Bartolome",
+      "city_municipality": "Quezon City",
+      "email": "bea@demo.skillmatch.example",
+      "login": false,
+      "profile": {
+        "student_number": "00-0002",
+        "college": "College of Computer Studies",
+        "course": "Bachelor of Science in Computer Science",
+        "year_level": "4",
+        "expected_graduation_year": "2027",
+        "skills": [
+          "Python",
+          "SQL",
+          "Git",
+          "Critical Thinking"
+        ],
+        "visibility": "public",
+        "required_hours": 486,
+        "preferred_schedule": "Monday,Wednesday,Friday"
+      }
+    },
+    {
+      "first_name": "Carlo",
+      "last_name": "Sample",
+      "gender": "male",
+      "birthdate": "2003-12-19",
+      "phone_number": "09000000000",
+      "house_number": "1",
+      "street_name": "Sample Street",
+      "postal_code": "1116",
+      "barangay": "San Bartolome",
+      "city_municipality": "Quezon City",
+      "email": "carlo@demo.skillmatch.example",
+      "login": false,
+      "profile": {
+        "student_number": "00-0003",
+        "college": "College of Computer Studies",
+        "course": "Bachelor of Science in Information Systems",
+        "year_level": "4",
+        "expected_graduation_year": "2027",
+        "skills": [
+          "Figma",
+          "SQL",
+          "Excel",
+          "Communication"
+        ],
+        "visibility": "public",
+        "required_hours": 486,
+        "preferred_schedule": "Monday,Wednesday,Friday"
+      }
+    },
+    {
+      "first_name": "Dina",
+      "last_name": "Sample",
+      "gender": "female",
+      "birthdate": "2004-03-30",
+      "phone_number": "09000000000",
+      "house_number": "1",
+      "street_name": "Sample Street",
+      "postal_code": "1116",
+      "barangay": "San Bartolome",
+      "city_municipality": "Quezon City",
+      "email": "dina@demo.skillmatch.example",
+      "login": false,
+      "profile": {
+        "student_number": "00-0004",
+        "college": "College of Business Administration and Accountancy",
+        "course": "Bachelor of Science in Accountancy",
+        "year_level": "4",
+        "expected_graduation_year": "2027",
+        "skills": [
+          "Excel",
+          "Bookkeeping",
+          "Attention to Detail"
+        ],
+        "visibility": "public",
+        "required_hours": 486,
+        "preferred_schedule": "Monday,Wednesday,Friday"
+      }
+    }
+  ],
+  "applications": [
+    {
+      "person": 0,
+      "job": 0,
+      "status": 9,
+      "extra": "interview"
+    },
+    {
+      "person": 1,
+      "job": 0,
+      "status": 8
+    },
+    {
+      "person": 2,
+      "job": 0,
+      "status": 13
+    },
+    {
+      "person": 0,
+      "job": 3,
+      "status": 8
+    },
+    {
+      "person": 0,
+      "job": 1,
+      "status": 10,
+      "extra": "offer"
+    },
+    {
+      "person": 3,
+      "job": 5,
+      "status": 8
+    },
+    {
+      "person": 2,
+      "job": 2,
+      "status": 8
+    }
+  ]
+}
