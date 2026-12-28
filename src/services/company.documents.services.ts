@@ -1,15 +1,9 @@
-import path from "path";
-import fs from "fs";
 import { ServiceError } from "@/lib/errors";
+import { companyOwner, MAX_UPLOAD_BYTES, saveUpload } from "@/lib/uploads";
 
 const ALLOWED = ["application/pdf", "image/jpeg", "image/png"];
-const MAX_BYTES = 5 * 1024 * 1024; // 5MB
 
-function sanitizeFileName(name?: string) {
-  return name ? name.replace(/[^a-zA-Z0-9._-]/g, "_") : "file";
-}
-
-async function upload_local(request: Request) {
+async function upload_local(request: Request, company_id: string) {
   const contentType = request.headers.get("content-type") || "";
   if (!contentType.includes("multipart/form-data")) {
     throw new ServiceError("Invalid content-type", 400);
@@ -32,24 +26,13 @@ async function upload_local(request: Request) {
 
   const arrayBuffer = await fileObj.arrayBuffer!();
   const buffer = Buffer.from(arrayBuffer);
-  if (buffer.length > MAX_BYTES) throw new ServiceError("File too large", 413);
+  if (buffer.length > MAX_UPLOAD_BYTES) throw new ServiceError("File too large", 413);
 
-  const uploadsDir = path.join(
-    process.cwd(),
-    "public",
-    "uploads",
-    "company",
-    "documents"
+  return saveUpload(
+    "company/documents",
+    { name: fileObj.name, type: fileType, data: buffer },
+    companyOwner(company_id)
   );
-  fs.mkdirSync(uploadsDir, { recursive: true });
-
-  const safeName = sanitizeFileName(fileObj.name);
-  const fileName = `${Date.now()}-${safeName}`;
-  const filePath = path.join(uploadsDir, fileName);
-  fs.writeFileSync(filePath, buffer);
-  const public_path = path.join("/uploads/company/documents/", fileName);
-
-  return public_path;
 }
 
 /* async function upload_path_to_db(

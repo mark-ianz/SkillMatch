@@ -1,15 +1,9 @@
-import path from "path";
-import fs from "fs";
 import { ServiceError } from "@/lib/errors";
+import { companyOwner, MAX_UPLOAD_BYTES, saveUpload } from "@/lib/uploads";
 
 const ALLOWED = ["image/jpeg", "image/png", "image/jpg", "image/webp"];
-const MAX_BYTES = 5 * 1024 * 1024; // 5MB
 
-function sanitizeFileName(name?: string) {
-  return name ? name.replace(/[^a-zA-Z0-9._-]/g, "_") : "image";
-}
-
-async function upload_local(request: Request) {
+async function upload_local(request: Request, company_id: string) {
   const contentType = request.headers.get("content-type") || "";
   if (!contentType.includes("multipart/form-data")) {
     throw new ServiceError("Invalid content-type", 400);
@@ -32,26 +26,13 @@ async function upload_local(request: Request) {
 
   const arrayBuffer = await fileObj.arrayBuffer!();
   const buffer = Buffer.from(arrayBuffer);
-  if (buffer.length > MAX_BYTES) throw new ServiceError("File too large. Maximum size is 5MB", 413);
+  if (buffer.length > MAX_UPLOAD_BYTES) throw new ServiceError("File too large. Maximum size is 4MB", 413);
 
-  const uploadsDir = path.join(
-    process.cwd(),
-    "public",
-    "uploads",
-    "company",
-    "cover-image"
+  return saveUpload(
+    "company/cover-image",
+    { name: fileObj.name, type: fileType, data: buffer },
+    companyOwner(company_id)
   );
-  fs.mkdirSync(uploadsDir, { recursive: true });
-
-  const safeName = sanitizeFileName(fileObj.name);
-  const fileName = `${Date.now()}-${safeName}`;
-  const filePath = path.join(uploadsDir, fileName);
-  fs.writeFileSync(filePath, buffer);
-  
-  // Always use forward slashes for web URLs, regardless of OS
-  const public_path = `/uploads/company/cover-image/${fileName}`;
-
-  return public_path;
 }
 
 const CompanyImageService = {

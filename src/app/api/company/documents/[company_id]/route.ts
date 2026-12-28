@@ -17,7 +17,7 @@ export async function POST(
   }
 
   try {
-    const publicPath = await CompanyDocumentsService.upload_local(request);
+    const publicPath = await CompanyDocumentsService.upload_local(request, company_id);
     return NextResponse.json({ path: publicPath });
   } catch (err) {
     console.error("Company document upload failed:", err);

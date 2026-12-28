@@ -36,7 +36,7 @@ const NEEDS = [
   { n: "01", title: "QCU email", line: "Checked against QCU's student records." },
   { n: "02", title: "Course", line: "Filled in from your QCU record." },
   { n: "03", title: "Skills", line: "What your match score is made of." },
-  { n: "04", title: "Resume", line: "PDF, JPG or PNG, up to 5 MB. You can add it later." },
+  { n: "04", title: "Resume", line: "PDF, JPG or PNG, up to 4 MB. You can add it later." },
 ];
 
 export function StartSection() {

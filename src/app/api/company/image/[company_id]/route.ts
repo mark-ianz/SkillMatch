@@ -17,7 +17,7 @@ export async function POST(
   }
 
   try {
-    const publicPath = await CompanyImageService.upload_local(request);
+    const publicPath = await CompanyImageService.upload_local(request, company_id);
     return NextResponse.json({ path: publicPath });
   } catch (err) {
     console.error("Company image upload failed:", err);

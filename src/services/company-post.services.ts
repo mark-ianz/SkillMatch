@@ -1,5 +1,4 @@
-import path from "path";
-import fs from "fs";
+import { companyOwner, deleteUpload, MAX_UPLOAD_BYTES, saveUpload } from "@/lib/uploads";
 import { nanoid } from "nanoid";
 import { db } from "@/lib/db";
 import { CompanyPostFormData } from "@/schema/company-post.schema";
@@ -14,13 +13,8 @@ const ALLOWED_IMAGE_TYPES = [
   "image/webp",
   "image/gif",
 ];
-const MAX_IMAGE_SIZE = 5 * 1024 * 1024; // 5MB
 
-function sanitizeFileName(name?: string) {
-  return name ? name.replace(/[^a-zA-Z0-9._-]/g, "_") : "cover";
-}
-
-async function uploadCoverImage(file: File): Promise<string> {
+async function uploadCoverImage(file: File, company_id: string): Promise<string> {
   const fileType = file.type || "";
   if (!ALLOWED_IMAGE_TYPES.includes(fileType)) {
     throw new ServiceError(
@@ -32,26 +26,15 @@ async function uploadCoverImage(file: File): Promise<string> {
   const arrayBuffer = await file.arrayBuffer();
   const buffer = Buffer.from(arrayBuffer);
 
-  if (buffer.length > MAX_IMAGE_SIZE) {
-    throw new ServiceError("Image too large. Maximum size is 5MB.", 413);
+  if (buffer.length > MAX_UPLOAD_BYTES) {
+    throw new ServiceError("Image too large. Maximum size is 4MB.", 413);
   }
 
-  const uploadsDir = path.join(
-    process.cwd(),
-    "public",
-    "uploads",
-    "company",
-    "cover-image"
+  return saveUpload(
+    "company/cover-image",
+    { name: file.name, type: file.type, data: buffer },
+    companyOwner(company_id)
   );
-  fs.mkdirSync(uploadsDir, { recursive: true });
-
-  const safeName = sanitizeFileName(file.name);
-  const fileName = `${Date.now()}-${safeName}`;
-  const filePath = path.join(uploadsDir, fileName);
-  fs.writeFileSync(filePath, buffer);
-
-  const publicPath = `/uploads/company/cover-image/${fileName}`;
-  return publicPath;
 }
 
 export const CompanyPostServices = {
@@ -69,7 +52,7 @@ export const CompanyPostServices = {
       // Handle file upload if file is provided
       let finalCoverImagePath = cover_image || null;
       if (coverImageFile) {
-        finalCoverImagePath = await uploadCoverImage(coverImageFile);
+        finalCoverImagePath = await uploadCoverImage(coverImageFile, company_id);
       }
 
       // Generate nano ID for post_id
@@ -517,12 +500,13 @@ export const CompanyPostServices = {
           u.user_id,
           u.first_name,
           u.last_name,
-          u.profile_picture,
+          ap.applicant_image_path AS profile_picture,
           c.company_id,
           c.company_name,
           c.company_image
          FROM company_post_reactions cpr
-         LEFT JOIN qcu_user u ON cpr.user_id = u.user_id
+         LEFT JOIN user u ON cpr.user_id = u.user_id
+         LEFT JOIN applicant_profile ap ON ap.user_id = u.user_id
          LEFT JOIN company c ON cpr.company_id = c.company_id
          WHERE cpr.post_id = ?
          ORDER BY cpr.created_at DESC`,
@@ -598,26 +582,16 @@ export const CompanyPostServices = {
 
       // Handle explicit image removal
       if (removeImage && oldCoverImage) {
-        const oldImagePath = path.join(process.cwd(), "public", oldCoverImage);
-        if (fs.existsSync(oldImagePath)) {
-          fs.unlinkSync(oldImagePath);
-        }
+        await deleteUpload(oldCoverImage, companyOwner(company_id));
         finalCoverImagePath = null;
       }
       // Handle file upload if new file is provided
       else if (coverImageFile) {
-        finalCoverImagePath = await uploadCoverImage(coverImageFile);
+        finalCoverImagePath = await uploadCoverImage(coverImageFile, company_id);
 
         // Delete old image if it exists and we're replacing it
         if (oldCoverImage && oldCoverImage !== finalCoverImagePath) {
-          const oldImagePath = path.join(
-            process.cwd(),
-            "public",
-            oldCoverImage
-          );
-          if (fs.existsSync(oldImagePath)) {
-            fs.unlinkSync(oldImagePath);
-          }
+          await deleteUpload(oldCoverImage, companyOwner(company_id));
         }
       }
       // Keep the cover_image value from data if explicitly set
@@ -685,12 +659,8 @@ export const CompanyPostServices = {
 
       await connection.commit();
 
-      // Delete cover image file if it exists
       if (coverImage) {
-        const imagePath = path.join(process.cwd(), "public", coverImage);
-        if (fs.existsSync(imagePath)) {
-          fs.unlinkSync(imagePath);
-        }
+        await deleteUpload(coverImage, companyOwner(company_id));
       }
 
       return { success: true };

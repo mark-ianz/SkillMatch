@@ -1,3 +1,4 @@
+import { MAX_UPLOAD_BYTES, saveUpload, userOwner } from "@/lib/uploads";
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authConfig } from "@/lib/auth";
@@ -5,10 +6,6 @@ import {
   updateProfilePicture,
   getUserSettings,
 } from "@/services/user-settings.services";
-import { writeFile } from "fs/promises";
-import path from "path";
-import { v4 as uuidv4 } from "uuid";
-import fs from "fs";
 
 export async function POST(req: NextRequest) {
   try {
@@ -43,32 +40,19 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Validate file size (max 5MB)
-    const maxSize = 5 * 1024 * 1024; // 5MB
-    if (file.size > maxSize) {
+    // Validate file size
+    if (file.size > MAX_UPLOAD_BYTES) {
       return NextResponse.json(
-        { error: "File size too large. Maximum size is 5MB." },
+        { error: "File size too large. Maximum size is 4MB." },
         { status: 400 }
       );
     }
 
-    // Generate unique filename
-    const extension = file.name.split(".").pop();
-    const filename = `${uuidv4()}.${extension}`;
-    const uploadDir = path.join(process.cwd(), "public", "uploads", "profile");
-    const filepath = path.join(uploadDir, filename);
-
-    if (!fs.existsSync(uploadDir)) {
-      fs.mkdirSync(uploadDir, { recursive: true });
-    }
-
-    // Convert file to buffer and save
-    const bytes = await file.arrayBuffer();
-    const buffer = Buffer.from(bytes);
-    await writeFile(filepath, buffer);
-
-    // Update database with relative path
-    const imagePath = `/uploads/profile/${filename}`;
+    const imagePath = await saveUpload(
+      "profile",
+      { name: file.name, type: file.type, data: Buffer.from(await file.arrayBuffer()) },
+      userOwner(session.user.user_id)
+    );
     await updateProfilePicture(settings.applicant_id, imagePath);
 
     const updatedSettings = await getUserSettings(session.user.user_id);

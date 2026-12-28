@@ -221,7 +221,7 @@ export default function CompanyPostForm() {
                         <span className="font-semibold">Click to upload</span>
                       </div>
                       <p className="text-xs text-muted-foreground">
-                        PNG, JPG, GIF up to 5MB
+                        PNG, JPG, GIF up to 4MB
                       </p>
                     </div>
                     <input

@@ -1,29 +1,11 @@
-import path from "path";
-import fs from "fs";
 import { db } from "@/lib/db";
 import { ServiceError } from "@/lib/errors";
 import { ApplicantProfile } from "@/types/applicant_profile.types";
 import { RowDataPacket } from "mysql2";
-import { deleteFile } from "@/lib/file";
+import { deleteUpload, MAX_UPLOAD_BYTES, saveUpload, userOwner } from "@/lib/uploads";
 
 export const ResumeService = {
   upload_local: async (request: Request, user_id: number) => {
-    // get the current resume_path from the database
-    const [row] = await db.query<(ApplicantProfile & RowDataPacket)[]>(
-      "SELECT resume_path FROM applicant_profile WHERE user_id = ?",
-      [user_id]
-    );
-
-    const current_path = row[0]?.resume_path;
-
-    if (current_path) {
-      await deleteFile(current_path);
-    }
-
-    // if there is a current_path, delete the file
-    // DB stores paths like '/uploads/resumes/xxx' — strip leading slashes so path.join doesn't treat it as absolute
-    
-
     const contentType = request.headers.get("content-type") || "";
     if (!contentType.includes("multipart/form-data")) {
       throw new ServiceError("Invalid content-type", 400);
@@ -47,24 +29,17 @@ export const ResumeService = {
       throw new ServiceError("Invalid file type", 400);
     }
 
-  const uploadsDir = path.join(process.cwd(), "public", "uploads", "resumes");
-  fs.mkdirSync(uploadsDir, { recursive: true });
-
     const arrayBuffer = await fileObj.arrayBuffer!();
     const buffer = Buffer.from(arrayBuffer);
-    const MAX_BYTES = 5 * 1024 * 1024; // 5MB
-    if (buffer.length > MAX_BYTES) {
+    if (buffer.length > MAX_UPLOAD_BYTES) {
       throw new ServiceError("File too large", 413);
     }
 
-    const safeName = fileObj.name
-      ? fileObj.name.replace(/[^a-zA-Z0-9._-]/g, "_")
-      : "resume";
-    const fileName = `${Date.now()}-${safeName}`;
-    const filePath = path.join(uploadsDir, fileName);
-    fs.writeFileSync(filePath, buffer);
-
-    return fileName;
+    return saveUpload(
+      "resumes",
+      { name: fileObj.name, type: fileType, data: buffer },
+      userOwner(user_id)
+    );
   },
   upload_path_to_db: async (user_id: number, path: string) => {
     try {
@@ -88,22 +63,24 @@ export const ResumeService = {
     const resumePath = rows[0]?.resume_path;
     if (!resumePath) return true;
 
-    // use safe delete helper
-    const deleted = await deleteFile(resumePath);
+    // companies that already received it with an application keep their copy
+    const [sent] = await db.query<RowDataPacket[]>(
+      "SELECT 1 FROM applications WHERE resume_path = ? LIMIT 1",
+      [resumePath]
+    );
+    if (sent.length === 0) await deleteUpload(resumePath, userOwner(user_id));
 
-    // remove DB reference regardless of file delete success
     try {
       await db.query("UPDATE applicant_profile SET resume_path = NULL WHERE user_id = ?", [user_id]);
-      return deleted;
+      return true;
     } catch (err) {
       console.error(err);
       return false;
     }
   },
-  // this function uploads the file locally and to the database
+  // this function saves the file and puts its address on the profile
   upload_both: async (request: Request, user_id: number) => {
-    const fileName = await ResumeService.upload_local(request, user_id);
-    const publicPath = `/uploads/resumes/${fileName}`;
+    const publicPath = await ResumeService.upload_local(request, user_id);
     const uploadSuccess = await ResumeService.upload_path_to_db(
       user_id,
       publicPath

@@ -23,7 +23,7 @@ export default function FileUploadField({
   label,
   accept,
   currentPath,
-  maxBytes = 5 * 1024 * 1024,
+  maxBytes = 4 * 1024 * 1024,
   onUpload,
   onClear,
   optional,

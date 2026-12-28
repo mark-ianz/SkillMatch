@@ -1,10 +1,8 @@
+import { companyOwner, MAX_UPLOAD_BYTES, saveUpload } from "@/lib/uploads";
 import { NextRequest, NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authConfig } from "@/lib/auth";
 import { CompanySettingsServices } from "@/services/company-settings.services";
-import { v4 as uuidv4 } from "uuid";
-import path from "path";
-import fs from "fs";
 import { ServiceError } from "@/lib/errors";
 
 export async function PATCH(req: NextRequest) {
@@ -37,33 +35,19 @@ export async function PATCH(req: NextRequest) {
       );
     }
 
-    // Validate file size (5MB max)
-    const maxSize = 5 * 1024 * 1024;
-    if (file.size > maxSize) {
+    // Validate file size
+    if (file.size > MAX_UPLOAD_BYTES) {
       return NextResponse.json(
-        { message: "File size too large. Maximum 5MB allowed" },
+        { message: "File size too large. Maximum 4MB allowed" },
         { status: 400 }
       );
     }
 
-    // Create upload directory if it doesn't exist
-    const uploadDir = path.join(process.cwd(), "public", "uploads", "company", "logos");
-    if (!fs.existsSync(uploadDir)) {
-      fs.mkdirSync(uploadDir, { recursive: true });
-    }
-
-    // Generate unique filename
-    const fileExtension = path.extname(file.name);
-    const uniqueFilename = `${session.user.company_id}-${uuidv4()}${fileExtension}`;
-    const filePath = path.join(uploadDir, uniqueFilename);
-
-    // Save file
-    const arrayBuffer = await file.arrayBuffer();
-    const buffer = Buffer.from(arrayBuffer);
-    fs.writeFileSync(filePath, buffer);
-
-    // Generate public URL
-    const publicUrl = `/uploads/company/logos/${uniqueFilename}`;
+    const publicUrl = await saveUpload(
+      "company/logos",
+      { name: file.name, type: file.type, data: Buffer.from(await file.arrayBuffer()) },
+      companyOwner(session.user.company_id)
+    );
 
     // Update database
     const result = await CompanySettingsServices.updateCompanyLogo(

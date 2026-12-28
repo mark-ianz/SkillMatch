@@ -212,7 +212,7 @@ export function validateImageFile(file: File): void {
     "image/webp",
     "image/gif",
   ];
-  const MAX_IMAGE_SIZE = 5 * 1024 * 1024; // 5MB
+  const MAX_IMAGE_SIZE = 4 * 1024 * 1024; // 4MB
 
   if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
     throw new ServiceError(
@@ -222,6 +222,6 @@ export function validateImageFile(file: File): void {
   }
 
   if (file.size > MAX_IMAGE_SIZE) {
-    throw new ServiceError("Image too large. Maximum size is 5MB.", 413);
+    throw new ServiceError("Image too large. Maximum size is 4MB.", 413);
   }
 }

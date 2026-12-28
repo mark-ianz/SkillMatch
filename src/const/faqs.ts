@@ -73,7 +73,7 @@ export const faqCategories: FAQCategory[] = [
       {
         id: "upload-resume",
         question: "What resume formats are accepted?",
-        answer: "PDF, JPG or PNG, up to 5 MB. You can replace or delete it in Settings.",
+        answer: "PDF, JPG or PNG, up to 4 MB. You can replace or delete it in Settings.",
       },
       {
         id: "update-profile",
