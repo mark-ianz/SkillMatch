@@ -89,11 +89,11 @@ export default function CompaniesTable() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
+      <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex w-full flex-col items-start gap-2 sm:w-auto sm:flex-row sm:items-center">
           <span className="text-sm font-medium">Filter by Status:</span>
           <Select value={statusFilter} onValueChange={setStatusFilter}>
-            <SelectTrigger className="w-[180px]">
+            <SelectTrigger className="w-full sm:w-[180px]">
               <SelectValue placeholder="All Statuses" />
             </SelectTrigger>
             <SelectContent>
@@ -111,7 +111,7 @@ export default function CompaniesTable() {
         </div>
       </div>
 
-      <div className="border rounded-lg">
+      <div className="hidden border rounded-lg sm:block">
         <Table>
           <TableHeader>
             <TableRow>
@@ -187,6 +187,49 @@ export default function CompaniesTable() {
             )}
           </TableBody>
         </Table>
+      </div>
+
+      <div className="space-y-3 sm:hidden">
+        {companies && companies.length > 0 ? (
+          companies.map((company) => (
+            <article key={company.company_id} className="space-y-3 rounded-card border bg-card p-4 text-card-foreground">
+              <div className="flex min-w-0 items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <h2 className="break-words font-semibold">{company.company_name}</h2>
+                  <p className="break-all text-sm text-muted-foreground">{company.company_email}</p>
+                </div>
+                <Button
+                  variant="outline"
+                  size="icon"
+                  aria-label={`View ${company.company_name} details`}
+                  onClick={() => setSelectedCompany(company)}
+                >
+                  <Ellipsis className="h-4 w-4" />
+                </Button>
+              </div>
+              <dl className="grid grid-cols-2 gap-x-3 gap-y-3 text-sm">
+                <div className="min-w-0">
+                  <dt className="text-xs font-medium uppercase text-muted-foreground">Industry</dt>
+                  <dd className="break-words">{Array.isArray(company.industry) ? company.industry.join(", ") : company.industry || "Not provided"}</dd>
+                </div>
+                <div className="min-w-0">
+                  <dt className="text-xs font-medium uppercase text-muted-foreground">Location</dt>
+                  <dd className="break-words">{company.city_municipality || "Not provided"}</dd>
+                </div>
+                <div>
+                  <dt className="text-xs font-medium uppercase text-muted-foreground">Status</dt>
+                  <dd className="mt-1">{getStatusBadge(company.status_id)}</dd>
+                </div>
+                <div>
+                  <dt className="text-xs font-medium uppercase text-muted-foreground">Registered</dt>
+                  <dd>{format(new Date(company.created_at), "MMM d, yyyy")}</dd>
+                </div>
+              </dl>
+            </article>
+          ))
+        ) : (
+          <div className="rounded-card border bg-card px-4 py-10 text-center text-sm text-muted-foreground">No companies found</div>
+        )}
       </div>
 
       {selectedCompany && (

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import type { CompanyPost as CompanyPostType } from "@/types/company_post.types";
@@ -26,9 +26,14 @@ export function CompanyPost({ post, isViewing = false }: CompanyPostProps) {
   const [showReactionsModal, setShowReactionsModal] = useState(false);
   const [isContentExpanded, setIsContentExpanded] = useState(false);
 
-  const baseUrl =
-    process.env.NEXT_PUBLIC_FRONTEND_BASE_URL ||
-    (typeof window !== "undefined" ? window.location.origin : "");
+  const [baseUrl, setBaseUrl] = useState(
+    process.env.NEXT_PUBLIC_FRONTEND_BASE_URL || ""
+  );
+  useEffect(() => {
+    if (!process.env.NEXT_PUBLIC_FRONTEND_BASE_URL) {
+      setBaseUrl(window.location.origin);
+    }
+  }, []);
   const postUrl = `${baseUrl}/view/feed/${post.post_id}`;
 
   return (
@@ -42,7 +47,7 @@ export function CompanyPost({ post, isViewing = false }: CompanyPostProps) {
                 src={post.company_image}
                 alt={post.company_name}
               />
-              <AvatarFallback className="bg-primary/10 text-primary font-semibold">
+              <AvatarFallback className="bg-cobalt text-bone font-semibold">
                 {post.company_name.charAt(0).toUpperCase()}
               </AvatarFallback>
             </Avatar>
@@ -65,7 +70,7 @@ export function CompanyPost({ post, isViewing = false }: CompanyPostProps) {
                 )}
               </div>
               <DateDifference
-                className="text-xs text-muted-foreground block"
+                className="text-xs text-bone/80 block"
                 date={post.created_at}
               />
             </div>
@@ -109,23 +114,25 @@ export function CompanyPost({ post, isViewing = false }: CompanyPostProps) {
             </div>
           )}
 
-          <div className="flex items-center gap-2 pt-2 border-t">
+          <div className="flex flex-wrap items-center gap-2 pt-2 border-t">
             <ReactionButton
               post_id={post.post_id}
               onShowReactionsModal={() => setShowReactionsModal(true)}
             />
 
-            <div className="ml-auto flex items-center gap-1">
+            <div className="ml-auto flex items-center gap-1 flex-wrap justify-end">
               <SavePostButton postId={post.post_id} />
               {!isViewing && (
                 <Button
                   className="text-xs text-skillmatch-muted-dark hover:text-foreground hover:bg-muted/50 transition-colors"
                   variant={"ghost"}
+                  size="sm"
                   asChild
                 >
                   <Link href={`/view/feed/${post.post_id}`}>
-                    <MousePointerClick />
-                    View Post
+                    <MousePointerClick className="h-4 w-4" />
+                    <span className="hidden sm:inline">View Post</span>
+                    <span className="sm:hidden">View</span>
                   </Link>
                 </Button>
               )}
@@ -133,9 +140,8 @@ export function CompanyPost({ post, isViewing = false }: CompanyPostProps) {
                 url={postUrl}
                 size="sm"
                 showIcon={true}
-                showText={true}
-                text="Copy Link"
-                className="gap-2 h-9 text-xs font-medium hover:bg-muted/50"
+                showText={false}
+                className="h-9 w-9 sm:w-auto sm:px-3 hover:bg-muted/50"
               />
             </div>
           </div>

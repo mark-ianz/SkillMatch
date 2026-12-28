@@ -33,9 +33,10 @@ export default function CompanyExplore() {
     setIsCompaniesLoading(isLoading);
   }, [isLoading, setIsCompaniesLoading]);
 
-  // Set initial selected item when data loads
+  // Set initial selected item when data loads (only on desktop to prevent mobile Sheet from auto-opening)
   useEffect(() => {
-    if (companies && companies.length > 0 && selected_company === null) {
+    const isDesktop = window.innerWidth >= 1024;
+    if (companies && companies.length > 0 && selected_company === null && isDesktop) {
       setSelectedCompany(companies[0]);
     } else if (companies && companies.length === 0) {
       // Clear selection when no results

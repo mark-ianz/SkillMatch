@@ -16,18 +16,19 @@ export default function CompanyFeedPostsPage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3 }}
-          className="flex items-center justify-between mb-8"
+          className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 sm:mb-8"
         >
           <div>
-            <h1 className="text-3xl font-bold mb-2">Feed Posts</h1>
-            <p className="text-muted-foreground">
+            <h1 className="text-2xl sm:text-3xl font-bold mb-1 sm:mb-2">Feed Posts</h1>
+            <p className="text-sm sm:text-base text-muted-foreground">
               Manage your company feed posts and track engagement
             </p>
           </div>
           <Link href="/company/create-post">
-            <Button size="lg" variant={"default_employer"}>
-              <Plus className="mr-2 h-5 w-5" />
-              Create New Post
+            <Button size="default" className="sm:h-11 w-full sm:w-auto" variant={"default_employer"}>
+              <Plus className="mr-2 h-4 w-4 sm:h-5 sm:w-5" />
+              <span className="hidden sm:inline">Create New Post</span>
+              <span className="sm:hidden">New Post</span>
             </Button>
           </Link>
         </motion.div>

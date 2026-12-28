@@ -7,7 +7,7 @@ import { motion } from "framer-motion";
 
 export default function PostJobPage() {
   return (
-    <MainLayout className="items-center w-full" wrapperClassName="w-full py-0">
+    <MainLayout className="items-center w-full" wrapperClassName="w-full py-4 sm:py-0 px-4 sm:px-6">
       <div className="flex flex-col container max-w-3xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -21,10 +21,10 @@ export default function PostJobPage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3 }}
-          className="mb-8"
+          className="mb-6 sm:mb-8"
         >
-          <h1 className="text-3xl font-bold">Post a Job</h1>
-          <p className="text-muted-foreground mt-2">
+          <h1 className="text-2xl sm:text-3xl font-bold">Post a Job</h1>
+          <p className="text-sm sm:text-base text-muted-foreground mt-2">
             Create a new job posting for your company
           </p>
         </motion.div>

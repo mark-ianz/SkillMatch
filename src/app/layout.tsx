@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Sansation } from "next/font/google";
+import { Archivo, Geist_Mono, Inter_Tight } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 import QueryClientProviderWrapper from "@/components/providers/QueryClientProviderWrapper";
@@ -7,14 +7,8 @@ import SessionProviderWrapper from "@/components/providers/SessionProviderWrappe
 import OnboardingReminder from "@/components/global/OnboardingReminder";
 import PendingApprovalReminder from "@/components/global/PendingApprovalReminder";
 import RejectedAccountReminder from "@/components/global/RejectedAccountReminder";
-
-const geistSans = Geist({
-  variable: "--font-geist",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-  preload: true,
-});
+import ThemeProviderWrapper from "@/components/providers/ThemeProviderWrapper";
+import { MotionConfig } from "framer-motion";
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
@@ -24,22 +18,34 @@ const geistMono = Geist_Mono({
   preload: false,
 });
 
-const sansation = Sansation({
-  variable: "--font-sansation",
+const interTight = Inter_Tight({
+  variable: "--font-inter-tight",
   subsets: ["latin"],
-  weight: ["400", "700"],
-  adjustFontFallback: false,
-  fallback: ["system-ui", "arial"],
   display: "swap",
 });
 
+/** Display face: Archivo with its width axis, used condensed for headlines. */
+const archivo = Archivo({
+  variable: "--font-archivo",
+  subsets: ["latin"],
+  axes: ["wdth"],
+  display: "swap",
+});
+
+const siteUrl =
+  process.env.NEXTAUTH_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
-    default: "SkillMatch - Connect QCU Students with Top Companies",
+    default: "SkillMatch — OJT matching for QCU students",
     template: "%s | SkillMatch",
   },
   description:
-    "SkillMatch connects Quezon City University students with top companies for internships and OJT opportunities. Find your perfect career match today.",
+    "SkillMatch is the OJT and internship board for Quezon City University students. See how each opening fits your course and skills, apply, and track every stage.",
   keywords: [
     "QCU",
     "Quezon City University",
@@ -50,42 +56,19 @@ export const metadata: Metadata = {
     "career opportunities",
   ],
   authors: [{ name: "SkillMatch Team" }],
-  icons: {
-    icon: [
-      { url: "/logo/SkillMatch.png" },
-      { url: "/logo/SkillMatch.png", sizes: "32x32", type: "image/png" },
-      { url: "/logo/SkillMatch.png", sizes: "16x16", type: "image/png" },
-    ],
-    shortcut: "/logo/SkillMatch.png",
-    apple: "/logo/SkillMatch.png",
-    other: {
-      rel: "icon",
-      url: "/logo/SkillMatch.png",
-    },
-  },
-  manifest: "/site.webmanifest",
   openGraph: {
     type: "website",
     locale: "en_US",
     siteName: "SkillMatch",
-    title: "SkillMatch - Connect QCU Students with Top Companies",
+    title: "SkillMatch — OJT matching for QCU students",
     description:
-      "Connect with top companies partnered with Quezon City University. Find internships and OJT opportunities that match your skills.",
-    images: [
-      {
-        url: "/logo/SkillMatch.png",
-        width: 1200,
-        height: 630,
-        alt: "SkillMatch Logo",
-      },
-    ],
+      "OJT and internship openings for Quezon City University students, scored against your course and skills.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "SkillMatch - QCU Student Job Platform",
+    title: "SkillMatch — OJT matching for QCU students",
     description:
-      "Find your perfect internship or OJT opportunity at QCU partner companies.",
-    images: ["/logo/SkillMatch.png"],
+      "OJT and internship openings for Quezon City University students, scored against your course and skills.",
   },
   robots: {
     index: true,
@@ -105,19 +88,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${sansation.variable} antialiased overflow-y-scroll`}
+        className={`${geistMono.variable} ${interTight.variable} ${archivo.variable} antialiased overflow-y-scroll`}
       >
+        <ThemeProviderWrapper>
         <SessionProviderWrapper>
           <QueryClientProviderWrapper>
-            {children}
+            <MotionConfig reducedMotion="user">{children}</MotionConfig>
             <OnboardingReminder />
             <PendingApprovalReminder />
             <RejectedAccountReminder />
           </QueryClientProviderWrapper>
         </SessionProviderWrapper>
         <Toaster />
+        </ThemeProviderWrapper>
       </body>
     </html>
   );

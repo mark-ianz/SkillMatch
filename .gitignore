@@ -25,6 +25,7 @@
 .DS_Store
 *.pem
 \ignore
+/docs
 
 # debug logs
 npm-debug.log*
@@ -34,3 +35,6 @@ yarn-error.log*
 
 # Uploaded resumes (local storage)
 public/uploads
+
+# Playwright MCP artifacts
+.playwright-mcp

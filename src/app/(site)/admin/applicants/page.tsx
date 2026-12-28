@@ -9,13 +9,13 @@ export default function AdminApplicantsPage() {
   return (
     <div>
       <motion.div
-        className="mb-8"
+        className="mb-6 sm:mb-8"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.3 }}
       >
-        <h1 className="text-3xl font-bold mb-2">Applicants Management</h1>
-        <p className="text-muted-foreground">
+        <h1 className="text-2xl sm:text-3xl font-bold mb-1 sm:mb-2">Applicants Management</h1>
+        <p className="text-sm sm:text-base text-muted-foreground">
           Manage and monitor all student accounts
         </p>
       </motion.div>

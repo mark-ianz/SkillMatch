@@ -62,35 +62,35 @@ export default function SavedPage() {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
-      className="mb-8"
+      className="mb-6 sm:mb-8"
     >
-      <h1 className="text-3xl font-bold mb-2">Saved Items</h1>
-      <p className="text-muted-foreground">
+      <h1 className="text-2xl sm:text-3xl font-bold mb-1 sm:mb-2">Saved Items</h1>
+      <p className="text-sm sm:text-base text-muted-foreground">
         Manage your saved job posts, company updates, and companies of interest
       </p>
 
       <AnimatedTabsRoot
         value={activeTab}
         onValueChange={setActiveTab}
-        className="w-full"
+        className="w-full mt-4 sm:mt-6"
       >
-        <AnimatedTabsList className="grid w-full max-w-md grid-cols-3 mb-8">
-          <AnimatedTabsTrigger value="jobs">
-            <div className="flex gap-2">
-              <Bookmark className="h-4 w-4" />
-              Jobs ({savedJobs?.length || 0})
+        <AnimatedTabsList className="grid w-full max-w-md grid-cols-3 mb-6 sm:mb-8">
+          <AnimatedTabsTrigger value="jobs" className="text-xs sm:text-sm px-2 sm:px-3">
+            <div className="flex items-center gap-1 sm:gap-2">
+              <Bookmark className="h-3 w-3 sm:h-4 sm:w-4" />
+              <span className="hidden sm:inline">Jobs</span> ({savedJobs?.length || 0})
             </div>
           </AnimatedTabsTrigger>
-          <AnimatedTabsTrigger value="posts">
-            <div className="flex gap-2">
-              <TrendingUp className="h-4 w-4" />
-              Posts ({savedPosts?.length || 0})
+          <AnimatedTabsTrigger value="posts" className="text-xs sm:text-sm px-2 sm:px-3">
+            <div className="flex items-center gap-1 sm:gap-2">
+              <TrendingUp className="h-3 w-3 sm:h-4 sm:w-4" />
+              <span className="hidden sm:inline">Posts</span> ({savedPosts?.length || 0})
             </div>
           </AnimatedTabsTrigger>
-          <AnimatedTabsTrigger value="companies">
-            <div className="flex gap-2">
-              <Users className="h-4 w-4" />
-              Companies ({savedCompanies?.length || 0})
+          <AnimatedTabsTrigger value="companies" className="text-xs sm:text-sm px-2 sm:px-3">
+            <div className="flex items-center gap-1 sm:gap-2">
+              <Users className="h-3 w-3 sm:h-4 sm:w-4" />
+              <span className="hidden sm:inline">Companies</span> ({savedCompanies?.length || 0})
             </div>
           </AnimatedTabsTrigger>
         </AnimatedTabsList>

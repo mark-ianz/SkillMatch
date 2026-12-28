@@ -4,34 +4,30 @@ import LogoOnly from "./LogoOnly";
 import TextLogo from "./TextLogo";
 import { Roles } from "@/types/role.types";
 import { Badge } from "../ui/badge";
-import { cn } from "@/lib/utils";
 
-export default function DynamicLogo({ role }: { role?: Roles }) {
+export default function DynamicLogo({ role, showTag = true }: { role?: Roles; showTag?: boolean }) {
   const text = {
-    applicant: "For Applicants",
-    company: "For Companies",
-    admin: "For Admin",
+    applicant: "For students",
+    company: "For companies",
+    admin: "Admin",
   };
 
   const textToDisplay = text[role?.toLowerCase() as keyof typeof text];
 
   return (
-    <div className="flex items-center gap-4">
+    <div className="flex min-w-0 items-center gap-3">
       <Link
         href={role === "Applicant" ? "/" : role === "Company" ? "/company" : "/"}
-        className="font-sans font-semibold text-2xl flex items-center gap-2"
+        aria-label="SkillMatch home"
+        className="flex items-center gap-2 rounded-md font-sans text-2xl font-semibold transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
       >
         <LogoOnly />
-        <TextLogo className="text-skillmatch-dark" />
+        <TextLogo />
       </Link>
-      {role && (
+      {role && showTag && (
         <Badge
-          variant="secondary"
-          className={cn(
-            "m-0 hidden sm:inline-flex border-skillmatch-primary-green",
-            role === "Company" && "border-skillmatch-primary-blue",
-            role === "Admin" && "border-skillmatch-primary-purple"
-          )}
+          variant="outline"
+          className="m-0 hidden rounded-sm border-border text-[0.65rem] font-medium uppercase tracking-[0.08em] text-muted-foreground sm:inline-flex"
         >
           {textToDisplay}
         </Badge>

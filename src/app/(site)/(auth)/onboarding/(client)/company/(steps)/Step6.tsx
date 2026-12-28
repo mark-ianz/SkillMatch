@@ -104,15 +104,15 @@ export default function Step6() {
           required
         />
       </div>
-      <div className="flex items-center justify-end gap-2">
-        <Button type="button" variant={"outline"} onClick={handleSkip}>
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2">
+        <Button type="button" variant={"outline"} onClick={handleSkip} className="w-full sm:w-auto">
           Skip
         </Button>
         <Button
           disabled={isPending || password.trim() === ""}
           type="button"
           onClick={handleNext}
-          className="w-24"
+          className="w-full sm:w-24"
           variant={"default_employer"}
         >
           {isPending ? "Saving..." : "Next"}

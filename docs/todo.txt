@@ -221,3 +221,10 @@ To-Do:
 
 - remove the required hours and preferred schedule on applicant onboarding, they can only set it on the profile ✅✅
 - when applicant is applying for the job, auto fill the required hours and preferred schedule if they set it up on ther profile. ✅✅
+
+RESPONSIVENESS
+  - better sidebar
+  - notification pop up overflowing
+  - feed action buttons overflowing - good
+  - view company industry overflowing - now the save and copy link icon button overflows - good
+  - /applicant/applicatoion-tracker tabs overflowing

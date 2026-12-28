@@ -55,7 +55,7 @@ export default function ProfilePopover({ userType }: Props) {
     return (
       <Button variant="ghost" className="relative h-10 w-10 rounded-full">
         <Avatar className="h-9 w-9 border border-skillmatch-primary-green">
-          <AvatarFallback className="bg-gradient-to-br from-skillmatch-primary-green to-emerald-500 text-white">
+          <AvatarFallback className="bg-signal text-ink">
             ...
           </AvatarFallback>
         </Avatar>
@@ -84,9 +84,9 @@ export default function ProfilePopover({ userType }: Props) {
             />
             <AvatarFallback
               className={cn(
-                "bg-gradient-to-br from-skillmatch-primary-green to-emerald-500 text-white",
+                "bg-signal text-ink",
                 profileType === "company" &&
-                  "bg-gradient-to-br from-skillmatch-primary-blue to-blue-300"
+                  "bg-cobalt text-bone"
               )}
             >
               {name
@@ -114,9 +114,9 @@ export default function ProfilePopover({ userType }: Props) {
             />
             <AvatarFallback
               className={cn(
-                "bg-gradient-to-br from-skillmatch-primary-green to-emerald-500 text-white",
+                "bg-signal text-ink",
                 profileType === "company" &&
-                  "bg-gradient-to-br from-skillmatch-primary-blue to-blue-300"
+                  "bg-cobalt text-bone"
               )}
             >
               {name

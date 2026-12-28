@@ -3,5 +3,5 @@ export default function RowContainer({
 }: {
   children: React.ReactNode;
 }) {
-  return <div className="flex gap-4">{children}</div>;
+  return <div className="flex flex-col sm:flex-row gap-4">{children}</div>;
 }

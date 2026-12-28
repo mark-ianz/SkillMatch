@@ -1,0 +1,28 @@
+/* Onboarding rail on ink: its step chip pairs the accent with a light chip;
+   use the light-scope accent there (5.6:1 on the chip). */
+.rail :global(.text-skillmatch-primary-green) {
+  color: #b33410;
+}
+
+/* Example applicant cards in A's palette (light scope; every pair AA). */
+.cards :global([data-slot="avatar-fallback"]) {
+  background-color: #0c0c0e;
+  color: #efebe3;
+}
+.cards :global([data-slot="badge"]) {
+  border-color: rgba(12, 12, 14, 0.3);
+  background-color: #efebe3;
+  color: #0c0c0e;
+}
+.cards :global([data-slot="badge"]:has(svg.lucide-target)) {
+  border-color: #0c0c0e;
+  background-color: #ff4f1a;
+  color: #0c0c0e;
+}
+.cards :global([class*="bg-indigo-50"]) {
+  background-color: #efebe3;
+  border-color: rgba(12, 12, 14, 0.2);
+}
+.cards :global([class*="text-indigo-"]) {
+  color: #0c0c0e;
+}

@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { formatDate, formatDistanceToNow } from "date-fns";
 import {
@@ -14,6 +15,16 @@ type Props = {
 
 export default function DateDifference({ date, className }: Props) {
   const parsedDate = new Date(date);
+  const [relativeTime, setRelativeTime] = useState("recently");
+
+  useEffect(() => {
+    try {
+      setRelativeTime(formatDistanceToNow(new Date(date), { addSuffix: true }));
+    } catch {
+      setRelativeTime("recently");
+    }
+  }, [date]);
+
   return (
     <TooltipProvider>
       <Tooltip delayDuration={200}>
@@ -24,7 +35,7 @@ export default function DateDifference({ date, className }: Props) {
               className
             )}
           >
-            {formatDistanceToNow(parsedDate, { addSuffix: true })}
+            {relativeTime}
           </p>
         </TooltipTrigger>
         <TooltipContent>

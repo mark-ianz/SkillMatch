@@ -1,29 +1,18 @@
-import ApplicantCTA from "@/components/page_specific/landing_page/applicant/ApplicantCTA";
-import ApplicantFeatures from "@/components/page_specific/landing_page/applicant/ApplicantFeatures";
-import ApplicantHeroSection from "@/components/page_specific/landing_page/applicant/ApplicantHeroSection";
-import ApplicantHotItWorksSection from "@/components/page_specific/landing_page/applicant/ApplicantHotItWorksSection";
-import ApplicantStatsSection from "@/components/page_specific/landing_page/applicant/ApplicantStatsSection";
 import type { Metadata } from "next";
+import Landing from "@/components/landing/Landing";
 
 export const metadata: Metadata = {
-  title: "Find Your Perfect OJT",
+  title: { absolute: "SkillMatch — OJT matching for QCU students" },
   description:
-    "QCU students: Launch your career with top companies. Search internships and OJT opportunities that match your skills and interests.",
+    "The OJT board for Quezon City University students. Every post shows how it fits your course and skills. Apply and track every stage in one place.",
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Find Your Perfect OJT - SkillMatch for QCU Students",
-    description:
-      "Connect with 200+ partner companies. Discover OJT opportunities exclusive to Quezon City University students.",
+    title: "SkillMatch — your skills, matched",
+    description: "OJT openings for QCU students, scored against your course and skills.",
+    url: "/",
   },
 };
 
 export default function ApplicantLandingPage() {
-  return (
-    <div className="min-h-screen bg-background w-full">
-      <ApplicantHeroSection />
-      <ApplicantStatsSection />
-      <ApplicantHotItWorksSection />
-      <ApplicantFeatures />
-      <ApplicantCTA />
-    </div>
-  );
+  return <Landing />;
 }

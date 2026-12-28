@@ -23,7 +23,7 @@ export function CompanyPreview({
   return (
     <div
       className={cn(
-        "flex gap-5 group cursor-pointer rounded-lg border bg-background p-5 hover:border-skillmatch-primary-green hover:shadow-sm hover:scale-[1.01] transition-all ",
+        "flex gap-5 group cursor-pointer rounded-lg border bg-background p-5 hover:border-skillmatch-primary-green hover:shadow-sm hover:scale-[1.01] transition-all overflow-hidden",
         isSelected && "border-skillmatch-primary-green",
         className
       )}
@@ -41,7 +41,7 @@ export function CompanyPreview({
         )}
       </div>
 
-      <div className="flex-1 min-w-0 space-y-3">
+      <div className="flex-1 min-w-0 space-y-3 overflow-hidden">
         <div>
           <h3 className="text-lg font-semibold text-foreground mb-1 group-hover:text-primary transition-colors line-clamp-1">
             {company.company_name}
@@ -50,7 +50,7 @@ export function CompanyPreview({
         </div>
 
         {company.industry && company.industry.length > 0 && (
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-1.5 sm:gap-2">
             {company.industry.slice(0, 3).map((ind, idx) => (
               <Badge
                 key={idx}

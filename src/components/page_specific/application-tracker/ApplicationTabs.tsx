@@ -32,47 +32,49 @@ export function ApplicationTabs({
 
   return (
     <AnimatedTabsRoot value={activeTab} onValueChange={onTabChange} className="w-full">
-      <AnimatedTabsList className="grid w-full grid-cols-3 lg:grid-cols-6 mb-6">
-        <AnimatedTabsTrigger value="ALL">
-          All
-          <Badge variant="secondary" className="ml-2">
-            {applications.length}
-          </Badge>
-        </AnimatedTabsTrigger>
-        <AnimatedTabsTrigger value="8">
-          Applied
-          <Badge variant="secondary" className="ml-2">
-            {applications.filter((a) => a.application_status_id === 8).length}
-          </Badge>
-        </AnimatedTabsTrigger>
-        <AnimatedTabsTrigger value="9">
-          Interview
-          <Badge variant="secondary" className="ml-2">
-            {
-              applications.filter((a) => a.application_status_id === 9)
-                .length
-            }
-          </Badge>
-        </AnimatedTabsTrigger>
-        <AnimatedTabsTrigger value="10">
-          Selected
-          <Badge variant="secondary" className="ml-2">
-            {applications.filter((a) => a.application_status_id === 10).length}
-          </Badge>
-        </AnimatedTabsTrigger>
-        <AnimatedTabsTrigger value="11">
-          Accepted
-          <Badge variant="secondary" className="ml-2">
-            {applications.filter((a) => a.application_status_id === 11).length}
-          </Badge>
-        </AnimatedTabsTrigger>
-        <AnimatedTabsTrigger value="3">
-          Rejected
-          <Badge variant="secondary" className="ml-2">
-            {applications.filter((a) => a.application_status_id === 3).length}
-          </Badge>
-        </AnimatedTabsTrigger>
-      </AnimatedTabsList>
+      <div className="overflow-x-auto scrollbar-hide pb-2 -mx-1 px-1">
+        <AnimatedTabsList className="flex w-max gap-1 lg:grid lg:w-full lg:grid-cols-6 mb-6">
+          <AnimatedTabsTrigger value="ALL" className="text-xs sm:text-sm px-2 sm:px-3 min-w-fit">
+            All
+            <Badge variant="secondary" className="ml-1 sm:ml-2 text-xs scale-90 sm:scale-100">
+              {applications.length}
+            </Badge>
+          </AnimatedTabsTrigger>
+          <AnimatedTabsTrigger value="8" className="text-xs sm:text-sm px-2 sm:px-3 min-w-fit">
+            Applied
+            <Badge variant="secondary" className="ml-1 sm:ml-2 text-xs scale-90 sm:scale-100">
+              {applications.filter((a) => a.application_status_id === 8).length}
+            </Badge>
+          </AnimatedTabsTrigger>
+          <AnimatedTabsTrigger value="9" className="text-xs sm:text-sm px-2 sm:px-3 min-w-fit">
+            Interview
+            <Badge variant="secondary" className="ml-1 sm:ml-2 text-xs scale-90 sm:scale-100">
+              {
+                applications.filter((a) => a.application_status_id === 9)
+                  .length
+              }
+            </Badge>
+          </AnimatedTabsTrigger>
+          <AnimatedTabsTrigger value="10" className="text-xs sm:text-sm px-2 sm:px-3 min-w-fit">
+            Selected
+            <Badge variant="secondary" className="ml-1 sm:ml-2 text-xs scale-90 sm:scale-100">
+              {applications.filter((a) => a.application_status_id === 10).length}
+            </Badge>
+          </AnimatedTabsTrigger>
+          <AnimatedTabsTrigger value="11" className="text-xs sm:text-sm px-2 sm:px-3 min-w-fit">
+            Accepted
+            <Badge variant="secondary" className="ml-1 sm:ml-2 text-xs scale-90 sm:scale-100">
+              {applications.filter((a) => a.application_status_id === 11).length}
+            </Badge>
+          </AnimatedTabsTrigger>
+          <AnimatedTabsTrigger value="3" className="text-xs sm:text-sm px-2 sm:px-3 min-w-fit">
+            Rejected
+            <Badge variant="secondary" className="ml-1 sm:ml-2 text-xs scale-90 sm:scale-100">
+              {applications.filter((a) => a.application_status_id === 3).length}
+            </Badge>
+          </AnimatedTabsTrigger>
+        </AnimatedTabsList>
+      </div>
 
       <AnimatedTabsContent value={activeTab} className="mt-0">
         {filteredApplications.length === 0 ? (

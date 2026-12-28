@@ -47,7 +47,7 @@ export default function EditJobPostPage() {
         <div className="flex flex-col container max-w-3xl">
           <div className="mb-8">
             <Skeleton className="h-10 w-64 mb-2" />
-            <Skeleton className="h-5 w-96" />
+            <Skeleton className="h-5 w-full max-w-96" />
           </div>
           <Skeleton className="h-96 w-full" />
         </div>
@@ -60,12 +60,12 @@ export default function EditJobPostPage() {
   }
 
   return (
-    <MainLayout className="items-center w-full" wrapperClassName="w-full py-0">
+    <MainLayout className="items-center w-full" wrapperClassName="w-full py-4 sm:py-0 px-4 sm:px-6">
       <div className="flex flex-col container max-w-3xl">
         <GoBackButton />
-        <div className="mt-4 mb-8">
-          <h1 className="text-3xl font-bold">Edit Job Post</h1>
-          <p className="text-muted-foreground mt-2">
+        <div className="mt-4 mb-6 sm:mb-8">
+          <h1 className="text-2xl sm:text-3xl font-bold">Edit Job Post</h1>
+          <p className="text-sm sm:text-base text-muted-foreground mt-2">
             Update your job posting details
           </p>
         </div>

@@ -26,7 +26,7 @@ export default function SkipStep() {
   }
 
   return (
-    <Button className="w-24" variant={"outline"} onClick={handleSkip}>
+    <Button className="w-full sm:w-24" variant={"outline"} onClick={handleSkip}>
       Skip
     </Button>
   );

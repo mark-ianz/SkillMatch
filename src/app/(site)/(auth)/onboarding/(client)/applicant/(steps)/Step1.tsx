@@ -84,7 +84,7 @@ export default function Step1() {
           label="First Name"
           id="first_name"
           placeholder="Enter your first name"
-          value={first_name}
+          value={first_name ?? ""}
           onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
             setFirstName(e.target.value)
           }
@@ -108,7 +108,7 @@ export default function Step1() {
           label="Last Name"
           id="last_name"
           placeholder="Enter your last name"
-          value={last_name}
+          value={last_name ?? ""}
           onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
             setLastName(e.target.value)
           }
@@ -122,7 +122,7 @@ export default function Step1() {
           label="Phone Number"
           id="phone_number"
           placeholder="Enter your phone number"
-          value={phone_number}
+          value={phone_number ?? ""}
           onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
             setPhoneNumber(e.target.value)
           }
@@ -145,7 +145,7 @@ export default function Step1() {
       <RowContainer>
         <SelectWithLabel
           required={true}
-          containerClassName="w-1/2"
+          containerClassName="w-full sm:w-1/2"
           selectTriggerClassName="w-full"
           id="gender"
           label="Gender"
@@ -159,7 +159,7 @@ export default function Step1() {
         />
         <InputWithLabel
           required={true}
-          containerClassName="w-1/2"
+          containerClassName="w-full sm:w-1/2"
           label="Birthdate"
           id="birthdate"
           type="date"
@@ -175,7 +175,7 @@ export default function Step1() {
       <Button
         disabled={isPending}
         type="button"
-        className="ml-auto w-24"
+        className="w-full sm:w-24 sm:ml-auto"
         onClick={handleNextStep}
       >
         Next

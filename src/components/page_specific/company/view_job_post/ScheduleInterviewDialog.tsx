@@ -186,10 +186,10 @@ export function ScheduleInterviewDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[550px]">
+      <DialogContent className="sm:max-w-[550px] max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>Schedule Interview</DialogTitle>
-          <DialogDescription>
+          <DialogTitle className="text-lg sm:text-xl">Schedule Interview</DialogTitle>
+          <DialogDescription className="text-sm">
             Schedule an interview with {applicantName}
           </DialogDescription>
         </DialogHeader>
@@ -242,19 +242,21 @@ export function ScheduleInterviewDialog({
           </div>
 
           {/* Date and Time */}
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-2">
               <Label>Interview Date</Label>
               <Popover>
                 <PopoverTrigger asChild>
                   <Button
                     variant="outline"
-                    className="w-full justify-start text-left font-normal"
+                    className="w-full justify-start text-left font-normal text-sm"
                   >
-                    <CalendarIcon className="mr-2 h-4 w-4" />
-                    {selectedDate
-                      ? format(selectedDate, "MMM dd, yyyy")
-                      : "Select date"}
+                    <CalendarIcon className="mr-2 h-4 w-4 shrink-0" />
+                    <span className="truncate">
+                      {selectedDate
+                        ? format(selectedDate, "MMM dd, yyyy")
+                        : "Select date"}
+                    </span>
                   </Button>
                 </PopoverTrigger>
                 <PopoverContent className="w-auto p-0" align="start">
@@ -282,19 +284,21 @@ export function ScheduleInterviewDialog({
           {interviewType === "virtual" && (
             <div className="space-y-2">
               <Label htmlFor="meet-link">Google Meet Link</Label>
-              <div className="flex gap-2">
+              <div className="flex flex-col sm:flex-row gap-2">
                 <Input
                   id="meet-link"
                   placeholder="https://meet.google.com/..."
                   value={meetLink}
                   onChange={(e) => setMeetLink(e.target.value)}
                   readOnly={!!meetingCode}
+                  className="flex-1"
                 />
                 <Button
                   type="button"
                   variant="outline"
                   onClick={generateGoogleMeetLink}
                   disabled={isCreatingMeeting}
+                  className="w-full sm:w-auto shrink-0"
                 >
                   {isCreatingMeeting ? "Creating..." : "Generate"}
                 </Button>
@@ -338,8 +342,8 @@ export function ScheduleInterviewDialog({
           </div>
         </div>
 
-        <DialogFooter>
-          <Button variant="outline" onClick={() => onOpenChange(false)}>
+        <DialogFooter className="flex-col sm:flex-row gap-2">
+          <Button variant="outline" onClick={() => onOpenChange(false)} className="w-full sm:w-auto">
             Cancel
           </Button>
           <Button
@@ -352,6 +356,7 @@ export function ScheduleInterviewDialog({
               (interviewType === "in-person" && !location)
             }
             variant="default_employer"
+            className="w-full sm:w-auto"
           >
             {isSubmitting ? "Scheduling..." : "Schedule Interview"}
           </Button>

@@ -125,7 +125,7 @@ export default function Step5() {
 
       <Button
         disabled={isPending}
-        className="ml-auto w-24"
+        className="w-full sm:w-24 sm:ml-auto"
         type="button"
         variant={"default_employer"}
         onClick={handleNext}

@@ -7,16 +7,16 @@ import React from "react";
 
 export default function CreatePostPage() {
   return (
-    <MainLayout className="items-center" wrapperClassName="w-full py-10">
+    <MainLayout className="items-center" wrapperClassName="w-full py-6 sm:py-10 px-4 sm:px-6">
       <div className="flex-col container max-w-5xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3 }}
-          className="mb-8"
+          className="mb-6 sm:mb-8"
         >
-          <h1 className="text-3xl font-bold">Create Post</h1>
-          <p className="text-muted-foreground mt-2">
+          <h1 className="text-2xl sm:text-3xl font-bold">Create Post</h1>
+          <p className="text-sm sm:text-base text-muted-foreground mt-2">
             Create a new post for your company
           </p>
         </motion.div>

@@ -66,7 +66,7 @@ export default function NavigationMenuUnauthenticated() {
         )}
         <NavigationMenuItem>
           <NavigationMenuLink
-            href={`${isCompanyRoute ? "/company#how-it-works" : "/#how-it-works"}`}
+            href={`${isCompanyRoute ? "/company#how-it-works" : "/#match"}`}
             className="bg-transparent"
           >
             How It Works
@@ -75,6 +75,11 @@ export default function NavigationMenuUnauthenticated() {
         <NavigationMenuItem>
           <NavigationMenuLink href={isCompanyRoute ? "/" : "/company"} className="bg-transparent">
             For {isCompanyRoute ? "Applicants" : "Companies"}
+          </NavigationMenuLink>
+        </NavigationMenuItem>
+        <NavigationMenuItem>
+          <NavigationMenuLink href="/contact" className="bg-transparent">
+            Contact
           </NavigationMenuLink>
         </NavigationMenuItem>
       </NavigationMenuList>

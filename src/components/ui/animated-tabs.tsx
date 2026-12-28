@@ -63,8 +63,9 @@ const AnimatedTabsTrigger = React.forwardRef<
   React.ElementRef<typeof TabsPrimitive.Trigger>,
   React.ComponentPropsWithoutRef<typeof TabsPrimitive.Trigger> & {
     activeBgColor?: string;
+    disableMotion?: boolean;
   }
->(({ className, value, activeBgColor, ...props }, ref) => {
+>(({ className, value, activeBgColor, disableMotion = false, ...props }, ref) => {
   const context = React.useContext(TabsContext);
   const isActive = context.value === value;
 
@@ -79,13 +80,15 @@ const AnimatedTabsTrigger = React.forwardRef<
       )}
       {...props}
     >
-      {isActive && (
+      {isActive && (disableMotion ? (
+        <div className={cn("absolute inset-0 rounded-md bg-background shadow", activeBgColor)} />
+      ) : (
         <motion.div
           layoutId="active-tab"
-          className={cn("absolute inset-0 bg-background rounded-md shadow", activeBgColor)}
+          className={cn("absolute inset-0 rounded-md bg-background shadow", activeBgColor)}
           transition={{ type: "spring", stiffness: 500, damping: 30, mass: 1 }}
         />
-      )}
+      ))}
       <span className="relative z-10">{props.children}</span>
     </TabsPrimitive.Trigger>
   );

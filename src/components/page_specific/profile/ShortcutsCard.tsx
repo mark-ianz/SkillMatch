@@ -45,7 +45,7 @@ export default function ShortcutsCard({
   return (
     <div
       className={cn(
-        "bg-white rounded-lg shadow-md p-6 w-full max-w-md",
+        "bg-card rounded-lg shadow-md p-6 w-full max-w-md",
         className
       )}
     >

@@ -82,10 +82,11 @@ export default function Step6() {
           required
         />
       </div>
-      <div className="flex items-center justify-end gap-2">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2">
         <Button
           type="button"
           variant={"outline"}
+          className="w-full sm:w-auto"
           onClick={async () => {
             // finalize on server then advance locally and redirect
             if (!userId) return;
@@ -107,7 +108,7 @@ export default function Step6() {
         >
           Skip
         </Button>
-        <Button disabled={isPending || password.trim() === ""} type="button" onClick={handleNext} className="w-24">
+        <Button disabled={isPending || password.trim() === ""} type="button" onClick={handleNext} className="w-full sm:w-24">
           {isPending ? "Saving..." : "Next"}
         </Button>
       </div>
