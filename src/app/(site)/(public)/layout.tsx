@@ -1,4 +1,5 @@
 import Footer from "@/components/global/Footer";
+import SmoothScroll from "@/components/site/SmoothScroll";
 import UniversalHeader from "@/components/global/header/UniversalHeader";
 import { authConfig } from "@/lib/auth";
 import { getRoleName } from "@/lib/utils";
@@ -17,6 +18,7 @@ export default async function LayoutPublic({
 
   return (
     <>
+      <SmoothScroll />
       <UniversalHeader role={role} />
       {children}
       <Footer />
