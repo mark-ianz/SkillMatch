@@ -1,10 +1,10 @@
 import { cn } from "@/lib/utils";
+import { ARROW, DOT, FULL_BOX, ORBIT, TURN } from "./mark";
 
 /**
- * SkillMatch mark: a tick made of two pieces that meet — a short stroke (the
- * student's skills) and a long vermilion stroke (the opening) — on an ink tile.
- * Colours follow the theme: the tile is the foreground ink, so it inverts in
- * dark mode. Flat, no gradients.
+ * SkillMatch mark: the student's arrow and the company's arrow going both ways round
+ * one dot, the match. Colours follow the theme: the ink arrow inverts in dark mode,
+ * the vermilion one stays.
  */
 export default function LogoMark({
   className,
@@ -16,17 +16,19 @@ export default function LogoMark({
 }) {
   return (
     <svg
-      viewBox="0 0 32 32"
-      className={cn("size-8 shrink-0", className)}
+      viewBox={FULL_BOX}
+      className={cn("size-9 shrink-0", className)}
       role={title ? "img" : undefined}
       aria-hidden={title ? undefined : true}
       aria-label={title}
     >
-      <rect width="32" height="32" rx="7" fill="var(--foreground)" />
-      {/* short piece */}
-      <path d="M8.5 16.5 L13.5 21.5" stroke="var(--background)" strokeWidth="3.6" strokeLinecap="square" fill="none" />
-      {/* long piece, meets the short one at the notch */}
-      <path d="M15.8 19.2 L24 11" stroke="var(--brand)" strokeWidth="3.6" strokeLinecap="square" fill="none" />
+      <path d={ARROW} fill="var(--foreground)" />
+      <path d={ARROW} fill="var(--brand)" transform={TURN} />
+      <circle {...DOT} className="fill-cobalt dark:fill-butter" />
+      <g fill="none" stroke="var(--foreground)" strokeWidth="44" strokeLinecap="round" strokeLinejoin="round">
+        <path d={ORBIT} />
+        <path d={ORBIT} transform={TURN} />
+      </g>
     </svg>
   );
 }

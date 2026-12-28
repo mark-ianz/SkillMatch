@@ -71,7 +71,7 @@ export default function AdminSidebar() {
     <>
       <div className="mb-8">
         <div className="flex items-center gap-2 mb-2">
-          <LogoMark className="size-7" />
+          <LogoMark className="size-8" />
           <Wordmark />
         </div>
         <p className="flex items-center gap-1.5 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-muted-foreground">
@@ -132,7 +132,7 @@ export default function AdminSidebar() {
       {/* Mobile Header with Menu */}
       <div data-theme="dark" className="md:hidden fixed top-0 left-0 right-0 z-50 bg-ink text-bone border-b border-bone/15 px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <LogoMark className="size-6" />
+          <LogoMark className="size-7" />
           <span className="font-semibold tracking-[-0.01em]">Admin</span>
         </div>
         <Sheet open={isOpen} onOpenChange={setIsOpen}>

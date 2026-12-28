@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { ARROW, DOT, FULL_BOX, ORBIT, TURN } from "@/components/global/brand/mark";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
@@ -66,10 +67,14 @@ export async function ogCard({
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-          <svg width="60" height="60" viewBox="0 0 32 32">
-            <rect width="32" height="32" rx="7" fill={tone === "ink" ? BONE : INK} />
-            <path d="M8.5 16.5 L13.5 21.5" stroke={tone === "ink" ? INK : BONE} strokeWidth="3.6" strokeLinecap="square" fill="none" />
-            <path d="M15.8 19.2 L24 11" stroke={SIGNAL} strokeWidth="3.6" strokeLinecap="square" fill="none" />
+          <svg width="76" height="76" viewBox={FULL_BOX}>
+            <path d={ARROW} fill={t.fg} />
+            <path d={ARROW} fill={tone === "signal" ? BONE : SIGNAL} transform={TURN} />
+            <circle {...DOT} fill={tone === "ink" || tone === "cobalt" ? BUTTER : COBALT} />
+            <g fill="none" stroke={t.fg} strokeWidth="38" strokeLinecap="round" strokeLinejoin="round">
+              <path d={ORBIT} />
+              <path d={ORBIT} transform={TURN} />
+            </g>
           </svg>
           <div style={{ display: "flex", fontFamily: font ? "Archivo" : undefined, fontSize: 44, letterSpacing: -1 }}>
             SKILL<span style={{ color: tone === "signal" ? INK : SIGNAL }}>MATCH</span>

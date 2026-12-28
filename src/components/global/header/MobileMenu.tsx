@@ -86,7 +86,7 @@ export default function MobileMenu() {
         <div className="p-4 border-b border-border">
           <SheetHeader className="text-left">
             <div className="flex items-center gap-3">
-              <LogoSkillMatch className="[&_svg]:size-8 [&>span]:text-[1.35rem]" />
+              <LogoSkillMatch className="[&_svg]:size-9 [&>span]:text-[1.35rem]" />
               <SheetTitle className="sr-only">SkillMatch menu</SheetTitle>
             </div>
           </SheetHeader>

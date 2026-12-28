@@ -39,7 +39,7 @@ export default function Footer() {
       <div className="mx-auto grid max-w-[1400px] gap-10 border-t border-bone/15 px-4 py-12 sm:grid-cols-2 sm:px-8 lg:grid-cols-[1.4fr_1fr_1fr_1.4fr]">
         <div>
           <Link href="/" aria-label="SkillMatch home" className="inline-flex items-center gap-2 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal">
-            <LogoMark className="size-8" />
+            <LogoMark className="size-10" />
             <span className="font-display text-xl font-extrabold uppercase tracking-[-0.02em] [font-variation-settings:'wdth'_75]">
               Skill<span className="text-signal">Match</span>
             </span>
@@ -89,7 +89,7 @@ export default function Footer() {
       </div>
       <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-2 px-4 py-6 text-xs text-bone/70 sm:px-8">
         <div className="flex items-center gap-3">
-          <p>Â© {year} SkillMatch</p>
+          <p>© {year} SkillMatch</p>
           <ThemeToggle className="size-8 border-bone/30" />
         </div>
         <p>A student project for Quezon City University.</p>

@@ -7,7 +7,7 @@ import Wordmark from "./brand/Wordmark";
 export default function LogoSkillMatch({ className }: { className?: string }) {
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)} role="img" aria-label="SkillMatch">
-      <LogoMark className="size-10" />
+      <LogoMark className="size-12" />
       <Wordmark className="text-[1.75rem]" />
     </span>
   );
