@@ -1,3 +1,4 @@
+import { ServiceError } from "@/lib/errors";
 import { db } from "@/lib/db";
 import bcrypt from "bcrypt";
 import { RowDataPacket, ResultSetHeader } from "mysql2";
@@ -88,26 +89,19 @@ export async function updatePassword(
   newPassword: string,
   currentPassword?: string
 ) {
-  // If currentPassword is provided, verify it first
-  if (currentPassword) {
-    const [rows] = await db.execute<RowDataPacket[]>(
-      `SELECT password_hash FROM account WHERE user_id = ?`,
-      [userId]
-    );
+  const [rows] = await db.execute<RowDataPacket[]>(
+    `SELECT password_hash FROM account WHERE user_id = ?`,
+    [userId]
+  );
 
-    if (rows.length === 0) {
-      throw new Error("Account not found");
-    }
+  if (rows.length === 0) {
+    throw new ServiceError("Account not found", 404);
+  }
 
-    const existingHash = rows[0].password_hash;
-
-    // If password exists, verify current password
-    if (existingHash) {
-      const isValid = await bcrypt.compare(currentPassword, existingHash);
-      if (!isValid) {
-        throw new Error("Current password is incorrect");
-      }
-    }
+  // Someone who signed up with Google has no password yet. Everyone else must know the current one.
+  const { password_hash } = rows[0];
+  if (password_hash && !(await bcrypt.compare(currentPassword ?? "", password_hash))) {
+    throw new ServiceError("Current password is incorrect", 400);
   }
 
   // Hash new password

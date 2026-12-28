@@ -44,8 +44,6 @@ export const adminCredentialsProvider = CredentialsProvider({
         admin.password_hash
       );
 
-      console.log({ admin });
-
       if (!isPasswordValid) {
         throw new Error("Invalid credentials");
       }

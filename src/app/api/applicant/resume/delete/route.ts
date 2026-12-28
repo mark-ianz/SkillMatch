@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
+import { getSessionUserId } from "@/lib/session";
 import ResumeService from "@/services/resume.services";
 
-export async function POST(request: Request) {
+export async function POST() {
   try {
-    const body = await request.json();
-    const user_id = Number(body.user_id);
-    if (!user_id || isNaN(user_id)) {
-      return NextResponse.json({ error: "Invalid user_id" }, { status: 400 });
+    const user_id = await getSessionUserId();
+    if (!user_id) {
+      return NextResponse.json({ error: "Please sign in first" }, { status: 401 });
     }
 
     const ok = await ResumeService.delete_resume(user_id);

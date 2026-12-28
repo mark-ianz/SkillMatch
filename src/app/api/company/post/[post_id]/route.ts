@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getSessionCompanyId } from "@/lib/session";
 import { CompanyPostServices } from "@/services/company-post.services";
 import { companyPostSchema } from "@/schema/company-post.schema";
 import { formatZodError } from "@/lib/utils";
@@ -47,11 +48,10 @@ export async function PUT(
       );
     }
 
-    const company_id =
-      typeof body.company_id === "string" ? body.company_id : null;
+    const company_id = await getSessionCompanyId();
     if (!company_id) {
       return NextResponse.json(
-        { error: "Missing company_id" },
+        { error: "Please sign in as a company first" },
         { status: 401 }
       );
     }
@@ -90,17 +90,16 @@ export async function PUT(
 }
 
 export async function DELETE(
-  request: Request,
+  _request: Request,
   { params }: { params: { post_id: string } }
 ) {
   try {
     const { post_id } = params;
-    const { searchParams } = new URL(request.url);
-    const company_id = searchParams.get("company_id");
+    const company_id = await getSessionCompanyId();
 
     if (!company_id) {
       return NextResponse.json(
-        { error: "Missing company_id" },
+        { error: "Please sign in as a company first" },
         { status: 401 }
       );
     }

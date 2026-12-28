@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getSessionCompanyId } from "@/lib/session";
 import { CompanyPostServices } from "@/services/company-post.services";
 import { companyPostSchema } from "@/schema/company-post.schema";
 import { formatZodError } from "@/lib/utils";
@@ -46,13 +47,10 @@ export async function POST(request: Request) {
       );
     }
 
-    // TODO: determine company_id from auth/session
-    // for now require in body
-    const company_id =
-      typeof body.company_id === "string" ? body.company_id : null;
+    const company_id = await getSessionCompanyId();
     if (!company_id) {
       return NextResponse.json(
-        { error: "Missing company_id" },
+        { error: "Please sign in as a company first" },
         { status: 401 }
       );
     }

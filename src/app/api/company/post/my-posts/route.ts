@@ -1,15 +1,15 @@
 import { NextResponse } from "next/server";
+import { getSessionCompanyId } from "@/lib/session";
 import { CompanyPostServices } from "@/services/company-post.services";
 
-export async function GET(request: Request) {
+export async function GET() {
   try {
-    const { searchParams } = new URL(request.url);
-    const company_id = searchParams.get("company_id");
+    const company_id = await getSessionCompanyId();
 
     if (!company_id) {
       return NextResponse.json(
-        { error: "Missing company_id" },
-        { status: 400 }
+        { error: "Please sign in as a company first" },
+        { status: 401 }
       );
     }
 

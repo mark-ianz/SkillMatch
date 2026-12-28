@@ -179,22 +179,19 @@ export const CompanySettingsServices = {
     try {
       await connection.beginTransaction();
 
-      // If current password provided, verify it
-      if (currentPassword) {
-        const [rows] = await connection.query<RowDataPacket[]>(
-          `SELECT password FROM account WHERE company_id = ?`,
-          [company_id]
-        );
+      const [rows] = await connection.query<RowDataPacket[]>(
+        `SELECT password_hash FROM account WHERE company_id = ?`,
+        [company_id]
+      );
 
-        if (rows.length === 0) {
-          throw new ServiceError("Account not found", 404);
-        }
+      if (rows.length === 0) {
+        throw new ServiceError("Account not found", 404);
+      }
 
-        const isValid = await bcrypt.compare(currentPassword, rows[0].password);
-
-        if (!isValid) {
-          throw new ServiceError("Current password is incorrect", 401);
-        }
+      // Someone who signed up with Google has no password yet. Everyone else must know the current one.
+      const { password_hash } = rows[0];
+      if (password_hash && !(await bcrypt.compare(currentPassword ?? "", password_hash))) {
+        throw new ServiceError("Current password is incorrect", 401);
       }
 
       // Hash new password
@@ -202,7 +199,7 @@ export const CompanySettingsServices = {
 
       // Update password
       const [result] = await connection.query<ResultSetHeader>(
-        `UPDATE account SET password = ? WHERE company_id = ?`,
+        `UPDATE account SET password_hash = ? WHERE company_id = ?`,
         [hashedPassword, company_id]
       );
 
