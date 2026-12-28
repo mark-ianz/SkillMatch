@@ -1,0 +1,2 @@
+# Old uploads stay off the live site. New ones are kept in the database.
+public/uploads
